@@ -30,6 +30,7 @@ import { REGIONS } from "../lib/regions";
 import { tr } from "../lib/i18n";
 import { maskName, useMask } from "../lib/mask";
 import { cx, EmptyState, ErrorState, GlassCard, SkeletonRows } from "../components/ui";
+import { KinshipCheck } from "../components/KinshipCheck";
 import {
   IconArrowRight,
   IconBuilding,
@@ -255,6 +256,8 @@ function Cabinet({ role }: { role: Role }) {
       <Header role={role} data={data} loading={firstLoad} />
 
       {isCommission && <CustomerBar value={customer} name={customerName} onPick={pickCustomer} />}
+
+      {(who === "agency" || who === "commission") && <KinshipCheck who={who} />}
 
       <FunctionTabs
         role={role}
