@@ -77,7 +77,7 @@ export function FamilyTiles({ d, families, neutral, onPick }: { d: LotDetail; fa
           <button
             key={f}
             type="button"
-            onClick={() => (needsLink && !neutral ? nav("/#malumot-oqimi") : onPick(f))}
+            onClick={() => (needsLink && !neutral ? nav("/reestr#malumot-oqimi") : onPick(f))}
             title={needsLink ? tr("IP, ta’sischi, qarindoshlik — integratsiya bilan ochiladi") : undefined}
             className={cx(
               "group flex min-w-0 items-center gap-3 rounded-[20px] border p-3.5 text-left transition-transform hover:-translate-y-0.5 sm:p-4",
@@ -170,7 +170,7 @@ export function SignalDetails({ d, families, open, setOpen, inspector, hideText 
                   !d.registry &&
                   (d.connectors ?? []).map((k) => (
                     <li key={k.code} className="rounded-2xl border border-dashed border-[#c3cfe6] bg-white/40 px-4 py-3">
-                      <Link to="/#malumot-oqimi" className="float-right text-[13px] font-semibold text-primary hover:underline">
+                      <Link to="/reestr#malumot-oqimi" className="float-right text-[13px] font-semibold text-primary hover:underline">
                         {tr("Ma’lumot oqimi →")}
                       </Link>
                       <div className="flex items-center gap-2">

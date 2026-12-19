@@ -53,6 +53,7 @@ app.include_router(agent_feed.router)
 from app.api.map_events import router as map_router; app.include_router(map_router)  # noqa: E402,E702 — /api/map/events
 from app.api.risks import router as risks_router; app.include_router(risks_router)  # noqa: E402,E702 — /api/risks (reestr usuli)
 from app.api.open_data import router as open_router; app.include_router(open_router)  # noqa: E402,E702 — /api/open/* (ochiq ma'lumotlar)
+from app.api.roles import router as roles_router; app.include_router(roles_router)  # noqa: E402,E702 — /api/role/* (3 ta rol kabineti)
 from app.api import points  # noqa: E402 — ochiq ball tizimi (g'olib va 2-o'rindagi firma juftligi)
 
 

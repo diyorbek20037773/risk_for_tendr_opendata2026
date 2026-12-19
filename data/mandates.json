@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-12-19",
+  "agency": {
+    "name": "O'zbekiston Respublikasi Korrupsiyaga qarshi kurashish agentligi",
+    "short": "Korrupsiyaga qarshi kurashish agentligi",
+    "legal_basis": [
+      {
+        "title": "O'zbekiston Respublikasi Prezidentining \"O'zbekiston Respublikasida korrupsiyaga qarshi kurashish tizimini takomillashtirish bo'yicha qo'shimcha chora-tadbirlar to'g'risida\"gi Farmoni (Agentlikni tashkil etish, 1-band)",
+        "number": "PF-6013",
+        "date": "2020-06-29",
+        "url": "https://lex.uz/docs/-4875784",
+        "verified": true
+      },
+      {
+        "title": "O'zbekiston Respublikasining \"Korrupsiyaga qarshi kurashish to'g'risida\"gi Qonuni",
+        "number": "O'RQ-419",
+        "date": "2017-01-03",
+        "url": "https://lex.uz/docs/3088008",
+        "verified": true
+      },
+      {
+        "title": "O'zbekiston Respublikasining \"Manfaatlar to'qnashuvi to'g'risida\"gi Qonuni",
+        "number": "O'RQ-931",
+        "date": "2024-06-05",
+        "url": "https://lex.uz/docs/-6952742",
+        "verified": true
+      },
+      {
+        "title": "Vazirlar Mahkamasining \"Davlat xaridlarida manfaatlar to'qnashuvi, affillanganlik, raqobatga qarshi kelishuvlarni aniqlash va bartaraf etish chora-tadbirlari to'g'risida\"gi qarori (1-ilova: manfaatlar to'qnashuvi va affillanganlik holatlarini aniqlash tartibi to'g'risida Nizom)",
+        "number": "653",
+        "date": "2026-12-01",
+        "url": "https://lex.uz/uz/docs/-8644613",
+        "verified": true
+      }
+    ],
+    "functions": [
+      {
+        "id": "conflict_of_interest",
+        "title": "Manfaatlar to'qnashuvini aniqlash va oldini olish",
+        "description": "Agentlik manfaatlar to'qnashuvi sohasidagi maxsus vakolatli davlat organi sifatida buyurtmachi mansabdor shaxslari yoki ularning yaqin qarindoshlari (ota-ona, aka-uka, opa-singil, farzandlar, er-xotin) bilan ishtirokchi o'rtasidagi ehtimoliy manfaatlar to'qnashuvi holatlarini aniqlaydi va choralar ko'radi.",
+        "legal_ref": "'Manfaatlar to'qnashuvi to'g'risida'gi Qonun (O'RQ-931), 3-modda (tushunchalar, yaqin qarindoshlar), 9-modda (Agentlik vakolatlari); PF-6013, 8-band 'g' kichik bandi",
+        "url": "https://lex.uz/docs/-6952742",
+        "verified": true
+      },
+      {
+        "id": "affiliation",
+        "title": "Affillanganlik va yakuniy benefitsiarlarni tekshirish",
+        "description": "Manfaatlar to'qnashuvini aniqlashda tijorat tashkilotlarining affillangan shaxslari va yakuniy benefitsiarlari ro'yxatlari, davlat xaridlari takliflari va xarid komissiyasi bayonnomalaridan foydalaniladi; xarid ishtirokchilarining oxirgi benefitsiar egalariga taalluqli manfaatlar to'qnashuvi ehtimoli masofadan monitoring qilinadi.",
+        "legal_ref": "'Manfaatlar to'qnashuvi to'g'risida'gi Qonun (O'RQ-931), 20-modda; PF-6013, 8-band 'g' kichik bandi; VM 653-son qarori, 1-ilova",
+        "url": "https://lex.uz/docs/-6952742",
+        "verified": true
+      },
+      {
+        "id": "corruption_risk",
+        "title": "Davlat xaridlarida korrupsiyaviy xavf-xatarlarni tahlil qilish va monitoring",
+        "description": "Agentlik davlat xaridlari sohasida korrupsiyaga qarshi nazorat tizimining samaradorligini tahlil qiladi, korrupsiyaga oid xavf-xatarlari yuqori bo'lgan sohalarni aniqlaydi hamda zamonaviy AKT asosida korrupsiyaga qarshi monitoring olib boradi.",
+        "legal_ref": "PF-6013, 2-band; 'Korrupsiyaga qarshi kurashish to'g'risida'gi Qonun (O'RQ-419), 8-1-modda (Agentlik vakolatlari), 19-1-modda (korrupsiyaga oid xavf-xatarlarni aniqlash va baholash), 23-modda (davlat xaridlari)",
+        "url": "https://lex.uz/docs/-4875784",
+        "verified": true
+      }
+    ]
+  },
+  "antimonopoly": {
+    "name": "O'zbekiston Respublikasi Raqobatni rivojlantirish va iste'molchilar huquqlarini himoya qilish qo'mitasi",
+    "short": "Raqobat qo'mitasi",
+    "legal_basis": [
+      {
+        "title": "O'zbekiston Respublikasining \"Raqobat to'g'risida\"gi Qonuni",
+        "number": "O'RQ-850",
+        "date": "2023-07-03",
+        "url": "https://lex.uz/docs/6518381",
+        "verified": true
+      },
+      {
+        "title": "Vazirlar Mahkamasining \"Davlat xaridlarida manfaatlar to'qnashuvi, affillanganlik, raqobatga qarshi kelishuvlarni aniqlash va bartaraf etish chora-tadbirlari to'g'risida\"gi qarori (2-ilova: raqobatni cheklashga olib keladigan harakatlarni va raqobatga qarshi kelishuvlarni aniqlash tartibi to'g'risida Nizom)",
+        "number": "653",
+        "date": "2026-12-01",
+        "url": "https://lex.uz/uz/docs/-8644613",
+        "verified": true
+      }
+    ],
+    "functions": [
+      {
+        "id": "anticompetitive_agreement",
+        "title": "Tenderlardagi raqobatga qarshi kelishuvlar (til biriktirish)",
+        "description": "Qo'mita tender, auksion va boshqa savdolarda narxlarni oshirish, pasaytirish yoki ushlab turishga qaratilgan raqobatga qarshi kelishuvlar va muvofiqlashtirilgan harakatlarni, shuningdek boshqa ishtirokchining g'olib bo'lishiga ko'maklashish uchun taklif berish ehtimolini aniqlaydi va baholaydi.",
+        "legal_ref": "'Raqobat to'g'risida'gi Qonun (O'RQ-850), 19-modda, 29-modda; VM 653-son qarori, 2-ilova",
+        "url": "https://lex.uz/docs/6518381",
+        "verified": true
+      },
+      {
+        "id": "restrictive_requirements",
+        "title": "Raqobatni cheklovchi talablar va shartlar",
+        "description": "Qo'mita savdo hujjatlariga raqobatni cheklovchi talablar kiritilishi, aniq ishlab chiqaruvchini ko'rsatish, lotga bog'liq bo'lmagan tovarlarni qo'shish va ishtirokchilarga (shu jumladan malakaga) asossiz talablar qo'yish ehtimolini tekshiradi.",
+        "legal_ref": "'Raqobat to'g'risida'gi Qonun (O'RQ-850), 29-modda; VM 653-son qarori, 2-ilova (xavf indikatorlari 1-3, 12-13)",
+        "url": "https://lex.uz/docs/6518381",
+        "verified": true
+      },
+      {
+        "id": "procedure_violation",
+        "title": "Savdo tartibini buzish, asossiz rad etish va chetlatish",
+        "description": "Qo'mita savdolarni o'tkazish tartibi buzilishi, hujjatlarni asossiz qabul qilmaslik, ishtirokchilarni asossiz chetlatish yoki sonini cheklash holatlarini aniqlaydi; zarurat bo'lganda savdo natijalari va shartnomalarni haqiqiy emas deb topish uchun sudga murojaat qiladi.",
+        "legal_ref": "'Raqobat to'g'risida'gi Qonun (O'RQ-850), 29-modda, 30-modda (vakolatlar), 32-modda (axborot olish huquqi); VM 653-son qarori, 2-ilova (xavf indikatorlari 5-7, 25)",
+        "url": "https://lex.uz/docs/6518381",
+        "verified": true
+      }
+    ],
+    "vm653": {
+      "title": "Vazirlar Mahkamasining \"Davlat xaridlarida manfaatlar to'qnashuvi, affillanganlik, raqobatga qarshi kelishuvlarni aniqlash va bartaraf etish chora-tadbirlari to'g'risida\"gi 653-son qarori",
+      "number": "653",
+      "date": "2026-12-01",
+      "url": "https://lex.uz/uz/docs/-8644613",
+      "verified": true,
+      "note": "2026-yil 2-dekabrdan kuchga kirgan. 2-ilova Nizomiga ilovada 'Davlat xaridlarida raqobatni cheklashga olib keladigan harakatlarni hamda raqobatga qarshi kelishuvlarni aniqlashga doir XAVF INDIKATORLARI' (25 ta) berilgan; ular raqobat sohasidagi vakolatli davlat organi tomonidan baholanadi. Quyidagi indikatorlar matni qisqartirilgan bayon (rasmiy matn emas).",
+      "indicators": [
+        {"n": 1, "text": "Xarid hujjatlarida tovarning aniq ishlab chiqaruvchisi yoki xizmat ko'rsatuvchisi nomini ko'rsatish"},
+        {"n": 2, "text": "Xarid predmeti ko'rsatkichlarini faqat bitta ishlab chiqaruvchi yoki xizmat ko'rsatuvchiga moslab belgilash"},
+        {"n": 3, "text": "Ishtirokchilarga asossiz talablar qo'yish va raqobatni cheklovchi shartlar kiritish"},
+        {"n": 4, "text": "Ishonchsiz yoki buzib ko'rsatilgan axborot berish, xarid ma'lumotidan foydalanishni asossiz cheklash"},
+        {"n": 5, "text": "Takliflarni hujjatlarga zid tarzda baholash yoki ishtirokchilarni asossiz chetlatish"},
+        {"n": 6, "text": "Ishtirokchilardan hujjatlarni asossiz qabul qilmaslik yoki topshirilishiga to'sqinlik qilish"},
+        {"n": 7, "text": "Ishtirokchilar sonini asossiz cheklash"},
+        {"n": 8, "text": "Manfaatlar to'qnashuvi, affillanganlik va o'zaro manfaatdorlik mavjudligi"},
+        {"n": 9, "text": "Boshqa ishtirokchi g'olib bo'lishi uchun sharoit yaratish maqsadida savdolarda qatnashish"},
+        {"n": 10, "text": "Raqobatli usulda o'tkazilishi kerak bo'lgan xaridlarni to'g'ridan-to'g'ri shartnomalar orqali amalga oshirish"},
+        {"n": 11, "text": "Taklif hujjatlarini soxtalashtirish yoki avtomatik baholashga noto'g'ri ma'lumot kiritish"},
+        {"n": 12, "text": "Bir nechta tovar yoki xizmatni bitta lotda (ofertada) joylashtirish"},
+        {"n": 13, "text": "Tovar (ish, xizmat) tasnifi va boshqa ko'rsatkichlarining nomiga mos kelmasligi"},
+        {"n": 14, "text": "Mahalliy ishlab chiqaruvchilar uchun ajratilgan sahifalarda mahalliy bo'lmagan ishtirokchilarning qatnashishi"},
+        {"n": 15, "text": "Insofsiz ijrochilarning yagona reyestridagi ishtirokchilarning qatnashishi"},
+        {"n": 16, "text": "Soliq qarzi yoki bajarilmagan sud qarorlari bo'lgan ishtirokchilarning qatnashishi"},
+        {"n": 17, "text": "To'lovga qobiliyatsizlik tartib-taomillari joriy etilgan ishtirokchilarning qatnashishi"},
+        {"n": 18, "text": "Tegishli sertifikat, litsenziya yoki ruxsatnomaga ega bo'lmagan ishtirokchilar bilan shartnoma tuzish"},
+        {"n": 19, "text": "Moliyalashtirish manbai yo'q yoki ajratilgan mablag'dan ortiq xarid qilish"},
+        {"n": 20, "text": "Ishtirokchilarning bir-biridan bevosita yoki bilvosita moliyaviy yordam olishi"},
+        {"n": 21, "text": "Turli manzildagi ishtirokchilar hujjatlarining bir manzil yoki bitta IP-manzildan yuborilishi"},
+        {"n": 22, "text": "O'zaro bog'liq bo'lmagan ishtirokchilarning takliflari bir shaxs tomonidan berilishi"},
+        {"n": 23, "text": "Buyurtmachi va ishtirokchilarning yuridik manzili, telefon yoki elektron pochtasining bir xilligi"},
+        {"n": 24, "text": "Ishtirokchilarning taklif hujjatlari bir xil yoki o'xshash tarzda tayyorlanishi"},
+        {"n": 25, "text": "G'olib taklifni asossiz qabul qilmaslik yoki shartnoma tuzishdan asossiz bosh tortish"}
+      ]
+    }
+  },
+  "commission": {
+    "name": "Davlat buyurtmachisining xarid komissiyasi",
+    "short": "Xarid komissiyasi",
+    "legal_basis": [
+      {
+        "title": "O'zbekiston Respublikasining \"Davlat xaridlari to'g'risida\"gi Qonuni",
+        "number": "O'RQ-684",
+        "date": "2021-04-22",
+        "url": "https://lex.uz/docs/-5382974",
+        "verified": true
+      },
+      {
+        "title": "Vazirlar Mahkamasining \"Davlat xaridlarida manfaatlar to'qnashuvi, affillanganlik, raqobatga qarshi kelishuvlarni aniqlash va bartaraf etish chora-tadbirlari to'g'risida\"gi qarori",
+        "number": "653",
+        "date": "2026-12-01",
+        "url": "https://lex.uz/uz/docs/-8644613",
+        "verified": true
+      }
+    ],
+    "functions": [
+      {
+        "id": "requirements",
+        "title": "Talablar raqobatni cheklamasligi",
+        "description": "Xarid predmeti tavsifida aniq tovar belgisi, model yoki ishlab chiqaruvchi ko'rsatilmasligi, ishtirokchilarga (shu jumladan malakasiga) oshirib yuborilgan talablar qo'yilmasligi, ishtirokchilar kamsitilmasligi va soni asossiz cheklanmasligi kerak; komissiya o'z lotlarida bunday ehtimolni oldindan tekshiradi.",
+        "legal_ref": "'Davlat xaridlari to'g'risida'gi Qonun (O'RQ-684), 10-modda (raqobat va xolislik prinsipi), 34-modda, 46-modda",
+        "url": "https://lex.uz/docs/-5382974",
+        "verified": true
+      },
+      {
+        "id": "affiliation",
+        "title": "Ishtirokchilar o'rtasida affillanganlik",
+        "description": "Affillanganlik holatlari aniqlansa, ishtirokchi xarid tartib-taomilidan chetlatiladi; tender, takliflar so'rovi va ikki bosqichli xaridlarda affillangan ishtirokchilar chetlatiladi, buyurtmachi esa ishtirokchilar to'g'risidagi ma'lumotlarni o'rganadi.",
+        "legal_ref": "'Davlat xaridlari to'g'risida'gi Qonun (O'RQ-684), 42-modda; VM 653-son qarori, 1-ilova, 18- va 25-bandlar",
+        "url": "https://lex.uz/docs/-5382974",
+        "verified": true
+      },
+      {
+        "id": "conflict",
+        "title": "Komissiya a'zosi va ishtirokchi o'rtasida manfaatlar to'qnashuvi",
+        "description": "Xarid komissiyasi a'zolari xolis bo'lishi va g'olibni tanlashdan shaxsan manfaatdor bo'lmasligi kerak; ishtirokchilar bilan affillanganlik xususiyatidagi aloqalar yoki yaqin qarindoshlik (tanish-bilishchilik) ehtimoli bo'lsa, bu haqda xabar berilib, manfaatlar to'qnashuvi tartibga solinadi.",
+        "legal_ref": "'Davlat xaridlari to'g'risida'gi Qonun (O'RQ-684), 14-modda, 20-modda, 45-modda, 46-modda; VM 653-son qarori, 1-ilova, 11- va 15-bandlar",
+        "url": "https://lex.uz/docs/-5382974",
+        "verified": true
+      }
+    ]
+  }
+}

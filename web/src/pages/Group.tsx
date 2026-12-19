@@ -61,7 +61,7 @@ export function firmLabel(name: string, letter: string) {
 
 export default function GroupPage() {
   const { groupId = "" } = useParams();
-  const { role } = useRole();
+  const { apiRole: role } = useRole();
   if (role !== "inspector")
     return (
       <GlassCard className="mx-auto mt-2 max-w-xl">

@@ -1,6 +1,9 @@
 // Mirrors app/API_CONTRACT.md (v1). Do not diverge — the lead owns the contract.
 export type Family = "narx" | "ishtirok" | "vaqt" | "boglanish";
-export type Role = "inspector" | "commission";
+/** UI roles. "agency" = Korrupsiyaga qarshi kurashish agentligi (uses inspector-level data on shared pages). */
+export type Role = "inspector" | "commission" | "agency";
+/** Roles the existing backend endpoints accept (see api.ts apiRole). */
+export type ApiRole = "inspector" | "commission";
 
 export interface SignalChip {
   code: string;

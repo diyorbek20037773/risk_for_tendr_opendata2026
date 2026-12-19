@@ -21,7 +21,7 @@ const FAMILY_LINE: Record<Family, string> = {
 /** tr("Qanday hisoblanadi?") (screen8, light). Every number comes from /api/methodology. */
 export function MethodologyDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const { role } = useRole();
+  const { apiRole: role } = useRole();
 
   useEffect(() => {
     const d = ref.current;

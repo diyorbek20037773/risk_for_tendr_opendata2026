@@ -1,11 +1,11 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
-import { ROLE_LABEL, useRole } from "../context/RoleContext";
+import { ROLE_HINT, ROLE_LABEL, ROLE_SHORT, ROLES, useRole } from "../context/RoleContext";
 import type { Role } from "../types";
 import { cx, DemoPill } from "./ui";
 import { search, type SearchResult } from "../api";
 import { clean } from "../lib/format";
-import { IconCheck, IconChevronDown, IconDoc, IconHome, IconList, IconNetwork, IconSearch, IconShield, IconUser, IconUsers } from "./Icons";
+import { IconBuilding, IconCheck, IconChevronDown, IconDoc, IconHome, IconList, IconNetwork, IconSearch, IconShield, IconUser, IconUsers } from "./Icons";
 import { setLang, tr, useLang } from "../lib/i18n";
 import { maskName, setMask, useMask } from "../lib/mask";
 
@@ -29,25 +29,37 @@ function Logo() {
   );
 }
 
-/** Inspector: Bosh sahifa · Navbat · Tarmoq. Commission: Bosh sahifa · Lotlarim. Group detail pages belong to Tarmoq. */
+type NavItem = { to: string; label: string; icon: typeof IconHome; end?: boolean };
+
+/**
+ * Each role sees only its own items; "/" is the role cabinet (pages/RoleCabinet.tsx).
+ * Agency: Kabinet · Tarmoq · Ochiq ma'lumot. Raqobat qo'mitasi: Kabinet · Reestr · Navbat · Tarmoq · Fuqarolar · Ochiq ma'lumot.
+ * Commission: Kabinet · Lotlarim · Umumiy · Fuqarolar · Ochiq ma'lumot. Group detail pages belong to Tarmoq.
+ */
 function useNavItems() {
   const { role } = useRole();
   const loc = useLocation();
-  const items =
-    role === "inspector"
-      ? [
-          { to: "/", label: tr("Bosh sahifa"), icon: IconHome, end: true },
-          { to: "/navbat", label: tr("Navbat"), icon: IconList },
-          { to: "/tarmoq", label: tr("Tarmoq"), icon: IconNetwork },
-          { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
-          { to: "/ochiq-malumot", label: tr("Ochiq ma’lumot"), icon: IconDoc },
-        ]
-      : [
-          { to: "/", label: tr("Bosh sahifa"), icon: IconHome, end: true },
-          { to: "/navbat", label: tr("Lotlarim"), icon: IconList },
-          { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
-          { to: "/ochiq-malumot", label: tr("Ochiq ma’lumot"), icon: IconDoc },
-        ];
+  const cabinet: NavItem = { to: "/", label: tr("Kabinet"), icon: IconBuilding, end: true };
+  const open: NavItem = { to: "/ochiq-malumot", label: tr("Ochiq ma’lumot"), icon: IconDoc };
+  const items: NavItem[] =
+    role === "agency"
+      ? [cabinet, { to: "/tarmoq", label: tr("Tarmoq"), icon: IconNetwork }, open]
+      : role === "inspector"
+        ? [
+            cabinet,
+            { to: "/reestr", label: tr("Reestr"), icon: IconHome },
+            { to: "/navbat", label: tr("Navbat"), icon: IconList },
+            { to: "/tarmoq", label: tr("Tarmoq"), icon: IconNetwork },
+            { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
+            open,
+          ]
+        : [
+            cabinet,
+            { to: "/navbat", label: tr("Lotlarim"), icon: IconList },
+            { to: "/komissiya-umumiy", label: tr("Umumiy"), icon: IconHome },
+            { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
+            open,
+          ];
   // group pages belong to Tarmoq; the Agent jurnali (no own tab) belongs to Navbat
   const on = (to: string, isActive: boolean) =>
     isActive || (to === "/tarmoq" && loc.pathname.startsWith("/guruh/")) || (to === "/navbat" && loc.pathname === "/agent");
@@ -279,14 +291,14 @@ function RoleSwitcher() {
           <IconUser size={19} />
         </span>
         <span className="max-w-[9.5rem] truncate">
-          <span className="sm:hidden">{role === "inspector" ? "Inspektor" : tr("Komissiya")}</span>
+          <span className="sm:hidden">{ROLE_SHORT[role]}</span>
           <span className="hidden sm:inline">{ROLE_LABEL[role]}</span>
         </span>
         <IconChevronDown size={16} className={cx("text-muted transition-transform", open && "rotate-180")} />
       </button>
       {open && (
-        <ul role="listbox" aria-label={tr("Rolni tanlang")} className="glass-strong fade-up absolute right-0 z-50 mt-2 w-64 p-1.5">
-          {(["inspector", "commission"] as Role[]).map((r) => (
+        <ul role="listbox" aria-label={tr("Rolni tanlang")} className="glass-strong fade-up absolute right-0 z-50 mt-2 w-[min(20rem,calc(100vw-2rem))] p-1.5">
+          {ROLES.map((r) => (
             <li key={r}>
               <button
                 type="button"
@@ -301,14 +313,12 @@ function RoleSwitcher() {
                 <span className="mt-0.5 w-4 text-primary">{role === r && <IconCheck size={16} />}</span>
                 <span>
                   <span className="block text-[14px] font-semibold text-ink">{ROLE_LABEL[r]}</span>
-                  <span className="block text-[12px] leading-snug text-muted">
-                    {r === "inspector" ? tr("Hamma signallar, ball va tarmoq") : tr("Faqat o‘z lotidagi ochiq faktlar, ball yo‘q")}
-                  </span>
+                  <span className="block text-[12px] leading-snug text-muted">{ROLE_HINT[r]}</span>
                 </span>
               </button>
             </li>
           ))}
-          {role === "inspector" && (
+          {role !== "commission" && (
             <li className="mt-1 border-t border-[#e6ebf5] pt-1">
               <button
                 type="button"
@@ -407,13 +417,14 @@ function TabBar() {
           end={end}
           className={({ isActive }) =>
             cx(
-              "flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-center text-[12px] font-semibold leading-tight transition-colors",
+              "flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-center font-semibold leading-tight transition-colors",
+              items.length > 5 ? "text-[11px]" : "text-[12px]",
               on(to, isActive) ? "bg-gradient-to-b from-[#2a66ff] to-[#1846d1] text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.8)]" : "text-ink-2 hover:bg-white/70",
             )
           }
         >
-          <I size={21} />
-          {label}
+          <I size={21} className="shrink-0" />
+          <span className="line-clamp-2 max-w-full px-0.5 [overflow-wrap:anywhere]">{label}</span>
         </NavLink>
       ))}
     </nav>

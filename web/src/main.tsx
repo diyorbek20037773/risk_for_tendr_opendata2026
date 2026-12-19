@@ -10,6 +10,8 @@ import Queue from "./pages/Queue";
 import { NotFound } from "./pages/Placeholders";
 import GroupPage from "./pages/Group";
 import DemoRegistry from "./pages/DemoRegistry";
+import RoleCabinet from "./pages/RoleCabinet";
+import { CommissionHome } from "./pages/CommissionHome";
 import LotPage from "./pages/Lot";
 
 // Tarmoq (react-force-graph) is heavy: load it only when the inspector opens /tarmoq.
@@ -26,8 +28,11 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            {/* inspector: reestr usuli (Risks); commission: its own home (RisksIndex routes by role) */}
-            <Route index element={<RisksIndex />} />
+            {/* "/" = role cabinet: agency / Raqobat qo'mitasi (inspector) / xarid komissiyasi, each only its own mandate */}
+            <Route index element={<RoleCabinet />} />
+            {/* former home pages, kept reachable: inspector reestr usuli (Risks); commission overview */}
+            <Route path="reestr" element={<RisksIndex />} />
+            <Route path="komissiya-umumiy" element={<CommissionHome />} />
             <Route path="umumiy" element={<Home />} />
             <Route path="navbat" element={<Queue />} />
             <Route path="fuqaro" element={<Suspense fallback={lazyFallback}><FuqaroPage /></Suspense>} />

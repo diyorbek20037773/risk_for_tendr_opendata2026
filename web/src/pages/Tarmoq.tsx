@@ -765,7 +765,7 @@ function PairLots({
 
 /* ---------------- page ---------------- */
 export default function TarmoqPage() {
-  const { role } = useRole();
+  const { apiRole: role } = useRole();
   if (role !== "inspector")
     return (
       <GlassCard className="mx-auto mt-2 max-w-xl">

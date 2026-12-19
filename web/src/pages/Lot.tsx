@@ -41,7 +41,7 @@ import { tr } from "../lib/i18n";
 
 export default function LotPage() {
   const { lotId = "" } = useParams();
-  const { role } = useRole();
+  const { apiRole: role } = useRole(); // agency sees the inspector-level lot view
   // keyed: a role switch must never render one role's payload in the other role's view
   return <LotLoader key={`${role}-${lotId}`} lotId={lotId} role={role} />;
 }

@@ -1,4 +1,4 @@
-import type { CommissionAction, DecisionAction, Eda, GroupDetail, GroupSummary, Health, LotDetail, Methodology, Overview, QueueFilters, QueueItem, Role } from "./types";
+import type { ApiRole, CommissionAction, DecisionAction, Eda, GroupDetail, GroupSummary, Health, LotDetail, Methodology, Overview, QueueFilters, QueueItem, Role } from "./types";
 import { mockCommissionReport, mockDecision, mockLot, mockReported } from "./mock/lotMock";
 import { mockGroup, mockGroups } from "./mock/groupMock";
 import mockOverview from "./mock/overview.json";
@@ -91,9 +91,16 @@ async function withFallback<T>(path: string, mock: () => T): Promise<T> {
   return mock();
 }
 
+/* ---------------- UI role -> API role (single place) ----------------
+ * The existing backend endpoints only know role=inspector|commission. The anti-corruption agency
+ * ("agency") works with the full inspector-level data on the shared pages (lot, search, tarmoq), so every
+ * existing call maps agency -> inspector here. The role cabinets use their own endpoints (lib/roleApi.ts).
+ */
+export const apiRole = (r: Role): ApiRole => (r === "commission" ? "commission" : "inspector");
+
 /* ---------------- role guard (defence in depth; backend must do this too) ---------------- */
-export function sanitizeItem(item: QueueItem, role: Role): QueueItem {
-  if (role === "inspector") return item;
+export function sanitizeItem(item: QueueItem, r: Role): QueueItem {
+  if (apiRole(r) === "inspector") return item;
   return {
     ...item,
     score: null,
@@ -113,7 +120,8 @@ function qs(params: Record<string, string | number | boolean | null | undefined>
 }
 
 /* ---------------- endpoints ---------------- */
-export async function getOverview(role: Role): Promise<Overview> {
+export async function getOverview(r: Role): Promise<Overview> {
+  const role = apiRole(r);
   const data = await withFallback<Overview>(`/api/overview${qs({ role })}`, () => {
     const o = clone(mockOverview as Overview);
     if (role === "commission") {
@@ -131,11 +139,11 @@ export async function getOverview(role: Role): Promise<Overview> {
 /* stale-while-revalidate queue store: /navbat renders cached rows instantly, refreshes in the background */
 const queueStore = new Map<string, QueueItem[]>();
 const queueInflight = new Map<string, Promise<QueueItem[]>>();
-const queuePath = (role: Role, f: QueueFilters) =>
+const queuePath = (role: ApiRole, f: QueueFilters) =>
   `/api/queue${qs({ role, region: f.region, sector: f.sector, family: f.family, from_commission: f.from_commission ? 1 : undefined })}`;
 
-export function peekQueue(role: Role, f: QueueFilters = {}): QueueItem[] | null {
-  return queueStore.get(queuePath(role, f)) ?? null;
+export function peekQueue(r: Role, f: QueueFilters = {}): QueueItem[] | null {
+  return queueStore.get(queuePath(apiRole(r), f)) ?? null;
 }
 
 /** Fire-and-forget warm-up (called from the home page). */
@@ -147,7 +155,8 @@ export function invalidateQueue() {
   queueStore.clear();
 }
 
-export function getQueue(role: Role, f: QueueFilters = {}): Promise<QueueItem[]> {
+export function getQueue(r: Role, f: QueueFilters = {}): Promise<QueueItem[]> {
+  const role = apiRole(r);
   const path = queuePath(role, f);
   const running = queueInflight.get(path);
   if (running) return running;
@@ -161,7 +170,7 @@ export function getQueue(role: Role, f: QueueFilters = {}): Promise<QueueItem[]>
   return p;
 }
 
-async function fetchQueue(role: Role, f: QueueFilters, path: string): Promise<QueueItem[]> {
+async function fetchQueue(role: ApiRole, f: QueueFilters, path: string): Promise<QueueItem[]> {
   const data = await withFallback<QueueItem[]>(path, () => {
     let base = clone((role === "commission" ? mockCommissionQueue : mockQueue) as QueueItem[]);
     if (role === "inspector") {
@@ -190,7 +199,8 @@ export async function findLot(role: Role, lotId: string): Promise<QueueItem | nu
   return all.find((q) => q.lot_id === lotId) ?? null;
 }
 
-export async function getMethodology(role: Role): Promise<Methodology> {
+export async function getMethodology(r: Role): Promise<Methodology> {
+  const role = apiRole(r);
   const data = await withFallback<Methodology>(`/api/methodology${qs({ role })}`, () => clone(mockMethodology as Methodology));
   if (role === "inspector") return data;
   // commission: no weights, no inspector-only / customer–firm signals
@@ -215,7 +225,8 @@ export class ApiError extends Error {
 
 export class NotFoundError extends Error {}
 
-export async function getLot(role: Role, lotId: string): Promise<LotDetail> {
+export async function getLot(r: Role, lotId: string): Promise<LotDetail> {
+  const role = apiRole(r);
   const path = `/api/lots/${encodeURIComponent(lotId)}${qs({ role })}`;
   if (await apiAvailable()) {
     try {
@@ -239,7 +250,7 @@ export async function getLot(role: Role, lotId: string): Promise<LotDetail> {
 }
 
 /** Defence in depth: commission never gets score / customer–firm signals / inspector-only fields. */
-function sanitizeLot(d: LotDetail, role: Role): LotDetail {
+function sanitizeLot(d: LotDetail, role: ApiRole): LotDetail {
   if (role === "inspector") return d;
   const { score: _s, pool_rank: _p, in_queue: _q, in_watch: _w, from_commission: _f, top_reasons: _t, groups: _g, connectors: _c, decision: _d, ...rest } = d;
   void _s; void _p; void _q; void _w; void _f; void _t; void _g; void _c; void _d;
@@ -345,7 +356,8 @@ export interface SearchResult {
 const norm = (s: string) => s.toLowerCase().replace(/[\u2018\u2019\u02bb\u02bc`']/g, "'");
 
 /** Live endpoint when available; otherwise (404 / offline) a client-side search over the cached queue. */
-export async function search(q: string, role: Role, signal?: AbortSignal): Promise<SearchResult> {
+export async function search(q: string, r: Role, signal?: AbortSignal): Promise<SearchResult> {
+  const role = apiRole(r);
   const term = q.trim();
   if (term.length < 2) return { lots: [], firms: [] };
   if (await apiAvailable()) {
@@ -385,9 +397,10 @@ export async function getEda(): Promise<Eda> {
   return (await res.json()) as Eda;
 }
 
-let methodologyCache: { role: Role; p: Promise<Methodology> } | null = null;
+let methodologyCache: { role: ApiRole; p: Promise<Methodology> } | null = null;
 /** Cached methodology (score bands, thresholds, VM-653) for the lot page. */
-export function getMethodologyCached(role: Role): Promise<Methodology> {
+export function getMethodologyCached(r: Role): Promise<Methodology> {
+  const role = apiRole(r);
   if (!methodologyCache || methodologyCache.role !== role) {
     const p = getMethodology(role).catch((e) => {
       methodologyCache = null;

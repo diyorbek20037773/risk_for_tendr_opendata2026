@@ -58,6 +58,9 @@ SIGNAL_MAP = {
     "registry_link": [8, 21],
     "info_leak": [9],
     "lot_splitting": [10],
+    # Runtime indikatorlar (api/roles.py xotirada hisoblaydi, parquet fayllar o'zgarmaydi):
+    "brand_in_title": [1],                 # lot nomida brend/ishlab chiqaruvchi, "ekvivalent"siz
+    "mass_disqualification": [6],          # bayonnomada >=2 ishtirokchi chetlatilgan (5-band bilan ham bog'liq)
 }
 INDIRECT = {("info_leak", 9), ("lot_splitting", 10), ("near_simultaneous", 22), ("name_similarity", 23), ("price_clustering", 24), ("captured_customer", 8),
             ("name_similarity", 8)}
@@ -72,12 +75,14 @@ CONNECTOR_REFS = [21, 22, 23]
 
 # Qamrov: bizning signallar to'plami bo'yicha halol baho
 COVERAGE = {
-    1: ("qamrab olinmagan", "Tovar qatorlari matni tahlil qilinmaydi."),
+    1: ("qisman", "Lot nomida brend yoki ishlab chiqaruvchi nomi ('ekvivalent'siz) qidiriladi; ta'mir, ehtiyot qism, "
+                  "xizmat va mavjud uskunaga moslik kontekstlari chiqarib tashlanadi. Texnik topshiriq matni tahlil qilinmaydi."),
     2: ("integratsiya kerak", "Texnik topshiriq hujjatlari kerak."),
     3: ("qamrab olinmagan", "Malaka talablari ma'lumotda yo'q."),
     4: ("qamrab olinmagan", "Ochiq ma'lumotdan aniqlab bo'lmaydi."),
     5: ("qisman", "'Texnik ball hal qildi': g'olib eng arzon emas, ekspert ballari ustunlik bergan va takrorlangan (faqat NeoTech bayonnomalarida mezon ballari bor)."),
-    6: ("qamrab olinmagan", "Chetlatish sabablari signalga aylantirilmagan."),
+    6: ("qisman", "Bayonnomada kamida 2 ishtirokchi chetlatilgan lotlar, chetlatish sababi bilan (faqat bayonnomasi bor "
+                  "lotlar). Chetlatilganlarning narxi ma'lumotda yo'q, shuning uchun 'eng arzon taklif chetlatildi' tekshirilmaydi."),
     7: ("qisman", "Natija ko'rinadi (<=2 ishtirokchi, narx tushmagan), cheklash sababi emas."),
     8: ("qisman", "Reestr bog'lanishi (umumiy ta'sischi/rahbar, orginfo.uz, hozircha namunada) va bilvosita belgilar: buyurtmachi ulushi, nom o'xshashligi; NeoTech v2 dan komissiya konsentratsiyasi va "
                   "yangi firma g'olib (reyestr). Affillanganlik reyestrlari ulanmagan."),
@@ -87,7 +92,7 @@ COVERAGE = {
     11: ("qisman", "Faqat QQS anomaliyasi (zaif belgi)."),
     12: ("qamrab olinmagan", "Tovar qatorlari soni tahlil qilinmaydi."),
     13: ("qamrab olinmagan", "Klassifikator kodi ma'lumotda yo'q."),
-    14: ("qamrab olinmagan", "Mahalliy ishlab chiqaruvchi maydoni bor, lekin tekshirilmaydi."),
+    14: ("qamrab olinmagan", "Mahalliy ishlab chiqaruvchi maydoni barcha lotlarda bo'sh (False): tekshirib bo'lmaydi."),
     15: ("integratsiya kerak", "Insofsiz ijrochilar reyestri kerak."),
     16: ("integratsiya kerak", "Soliq va MIB ma'lumotlari kerak."),
     17: ("integratsiya kerak", "Bankrotlik reyestri kerak."),
@@ -120,6 +125,10 @@ CHECK_GENERIC = {
     "tech_decided": "Ekspert mezonlari bo'yicha ballar asosini va baholagan a'zolar izohlarini bayonnomadan solishtiring.",
     "info_leak": "Takliflar ochilishidan oldin boshqa takliflarga kim kirish huquqiga ega bo'lganini va g'olib oxirgi taklifini qaysi IP'dan yuborganini UZEX'dan so'rang.",
     "lot_splitting": "Lotlar bitta ehtiyojga tegishli-yo'qligini va nega bo'lib e'lon qilinganini buyurtmachidan so'rang.",
+    "brand_in_title": "Texnik topshiriqda 'yoki ekvivalent' iborasi bor-yo'qligini va brendni ko'rsatish asosini (mavjud "
+                      "uskunaga moslik, kafolat) buyurtmachidan so'rang.",
+    "mass_disqualification": "Chetlatilgan ishtirokchilarning hujjatlarini va chetlatish sababini xarid hujjatlaridagi "
+                             "talablar bilan solishtiring: talab qonuniy va hammaga bir xil qo'llanganmi.",
 }
 
 

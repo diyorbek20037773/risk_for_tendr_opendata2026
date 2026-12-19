@@ -71,7 +71,7 @@ function Select({
 }
 
 export default function Queue() {
-  const { role } = useRole();
+  const { apiRole: role } = useRole();
   const [params, setParams] = useSearchParams();
   const [methodOpen, setMethodOpen] = useState(false);
   const region = params.get("region") ?? "";
