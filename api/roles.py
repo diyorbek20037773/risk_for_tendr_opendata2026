@@ -432,7 +432,9 @@ def _build(doc):
             "winner_key", "region", "region_name", "amount_som", "n_participants", "protocol_date", "lot_url"]
     rows = {}
     for r in L[cols].itertuples(index=False):
-        d = r._asdict()
+        # NaN -> None: pandas versiyasiga qarab bo'sh satr NaN (float) bo'lib keladi; NaN rost qiymat sifatida
+        # `or` dan o'tib ketadi va JSON'da 500 beradi (serverdagi Python 3.11 / pandas'da shunday bo'ldi)
+        d = {k: (None if isinstance(v, float) and v != v else v) for k, v in r._asdict().items()}
         d["customer"] = d["customer_masked"] or d["customer_name"] or ""
         d["ckey"] = str(d["customer_stir"]) if d["customer_stir"] else (d["customer_name"] or "")
         rows[d["lot_id"]] = d
