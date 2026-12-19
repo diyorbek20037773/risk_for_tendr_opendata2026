@@ -39,7 +39,7 @@ FAMILIES = ["narx", "ishtirok", "vaqt", "boglanish"]
 DEFAULT_N = 20
 
 app = FastAPI(title="Risk API", version="1.0",
-              description="AI-10: tenderlarda til biriktirish xavfini skrining qilish. Signal, ayblov emas.")
+              description="Risk (Open Data Challenge 2026): ochiq ma'lumotlar asosida davlat xaridlaridagi xavf signallari. Signal, ayblov emas.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:4400", "http://localhost:4400"],
                    allow_methods=["*"], allow_headers=["*"])
 
@@ -52,6 +52,7 @@ from app.api import agent_feed  # noqa: E402 — /api/agent/feed, /api/agent/cas
 app.include_router(agent_feed.router)
 from app.api.map_events import router as map_router; app.include_router(map_router)  # noqa: E402,E702 — /api/map/events
 from app.api.risks import router as risks_router; app.include_router(risks_router)  # noqa: E402,E702 — /api/risks (reestr usuli)
+from app.api.open_data import router as open_router; app.include_router(open_router)  # noqa: E402,E702 — /api/open/* (ochiq ma'lumotlar)
 from app.api import points  # noqa: E402 — ochiq ball tizimi (g'olib va 2-o'rindagi firma juftligi)
 
 

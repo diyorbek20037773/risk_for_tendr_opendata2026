@@ -16,6 +16,8 @@ import LotPage from "./pages/Lot";
 const TarmoqPage = lazy(() => import("./pages/Tarmoq"));
 // Agent jurnali (NeoTech agent feed): no nav tab — reached from the Bosh sahifa card and the Navbat header.
 const AgentJurnal = lazy(() => import("./pages/AgentJurnal"));
+const FuqaroPage = lazy(() => import("./pages/Fuqaro"));
+const OchiqMalumotPage = lazy(() => import("./pages/OchiqMalumot"));
 const lazyFallback = <div className="skeleton mx-auto mt-2 h-[480px] max-w-[1480px] !rounded-[22px]" aria-busy="true" />;
 
 createRoot(document.getElementById("root")!).render(
@@ -28,6 +30,8 @@ createRoot(document.getElementById("root")!).render(
             <Route index element={<RisksIndex />} />
             <Route path="umumiy" element={<Home />} />
             <Route path="navbat" element={<Queue />} />
+            <Route path="fuqaro" element={<Suspense fallback={lazyFallback}><FuqaroPage /></Suspense>} />
+            <Route path="ochiq-malumot" element={<Suspense fallback={lazyFallback}><OchiqMalumotPage /></Suspense>} />
             <Route path="lot/:lotId" element={<LotPage />} />
             {/* Guruhlar now live inside Tarmoq ("Halqalar"); Tahlil facts moved to Bosh sahifa */}
             <Route path="guruhlar" element={<Navigate to="/tarmoq?view=halqalar" replace />} />

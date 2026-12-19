@@ -64,7 +64,7 @@ function InspectorHome() {
       <h1 className="sr-only">{tr("Bosh sahifa — Qo‘mita inspektori")}</h1>
       <div className="order-0 -mb-1 lg:hidden">
         <p className="font-display text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-ink">{tr("Davlat xaridlaridagi xavf signallari")}</p>
-        <p className="mt-1 text-[15px] text-ink-2">{tr("Raqobat qo‘mitasi uchun analitik platforma")}</p>
+        <p className="mt-1 text-[15px] text-ink-2">{tr("Ochiq ma’lumotlar asosida davlat xaridlari nazorati")}</p>
       </div>
 
       {/* KPI row (below the map on phones) */}

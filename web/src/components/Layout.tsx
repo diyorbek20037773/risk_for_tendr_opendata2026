@@ -5,7 +5,7 @@ import type { Role } from "../types";
 import { cx, DemoPill } from "./ui";
 import { search, type SearchResult } from "../api";
 import { clean } from "../lib/format";
-import { IconCheck, IconChevronDown, IconHome, IconList, IconNetwork, IconSearch, IconShield, IconUser, IconUsers } from "./Icons";
+import { IconCheck, IconChevronDown, IconDoc, IconHome, IconList, IconNetwork, IconSearch, IconShield, IconUser, IconUsers } from "./Icons";
 import { setLang, tr, useLang } from "../lib/i18n";
 import { maskName, setMask, useMask } from "../lib/mask";
 
@@ -39,10 +39,14 @@ function useNavItems() {
           { to: "/", label: tr("Bosh sahifa"), icon: IconHome, end: true },
           { to: "/navbat", label: tr("Navbat"), icon: IconList },
           { to: "/tarmoq", label: tr("Tarmoq"), icon: IconNetwork },
+          { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
+          { to: "/ochiq-malumot", label: tr("Ochiq ma’lumot"), icon: IconDoc },
         ]
       : [
           { to: "/", label: tr("Bosh sahifa"), icon: IconHome, end: true },
           { to: "/navbat", label: tr("Lotlarim"), icon: IconList },
+          { to: "/fuqaro", label: tr("Fuqarolar"), icon: IconUsers },
+          { to: "/ochiq-malumot", label: tr("Ochiq ma’lumot"), icon: IconDoc },
         ];
   // group pages belong to Tarmoq; the Agent jurnali (no own tab) belongs to Navbat
   const on = (to: string, isActive: boolean) =>
@@ -53,7 +57,7 @@ function useNavItems() {
 function NavItems() {
   const { items, on } = useNavItems();
   return (
-    <nav aria-label={tr("Asosiy menyu")} className="flex items-center gap-1 lg:gap-2">
+    <nav aria-label={tr("Asosiy menyu")} className="flex items-center gap-1 2xl:gap-2">
       {items.map(({ to, label, icon: I, end }) => (
         <NavLink
           key={to}
@@ -61,7 +65,7 @@ function NavItems() {
           end={end}
           className={({ isActive }) =>
             cx(
-              "relative flex h-11 items-center gap-2 whitespace-nowrap rounded-full px-4 text-[15px] font-semibold transition-colors min-[1400px]:px-5",
+              "relative flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14.5px] font-semibold transition-colors 2xl:gap-2 2xl:px-5 2xl:text-[15px]",
               on(to, isActive)
                 ? "bg-gradient-to-b from-[#2a66ff] to-[#1846d1] text-white shadow-[0_8px_20px_-8px_rgba(31,91,240,0.75)]"
                 : "text-ink-2 hover:bg-white/60 hover:text-ink",
@@ -352,22 +356,22 @@ function TopBar() {
   return (
     <header className="relative z-40 mx-auto w-full max-w-[1480px] px-4 pt-4 sm:px-6 lg:px-8 lg:pt-5">
       {/* Desktop */}
-      <div className="hidden items-center gap-6 lg:flex">
+      <div className="hidden items-center gap-4 xl:flex 2xl:gap-6">
         <div className="flex items-center gap-3">
           <Logo />
           <DemoPill />
         </div>
-        <div className="ml-4 xl:ml-8">
+        <div className="ml-1 2xl:ml-6">
           <NavItems />
         </div>
-        <SearchBox className="ml-auto w-full max-w-[420px] xl:max-w-[440px]" />
-        <div className="ml-auto flex items-center gap-5">
+        <SearchBox className="ml-auto hidden w-full max-w-[230px] min-[1440px]:block min-[1680px]:max-w-[380px]" />
+        <div className="ml-auto flex items-center gap-3 2xl:gap-5">
           <RoleSwitcher />
           <LangSwitch />
         </div>
       </div>
       {/* Mobile / tablet */}
-      <div className="flex flex-col gap-3 lg:hidden">
+      <div className="flex flex-col gap-3 xl:hidden">
         <div className="flex items-center gap-2">
           <Logo />
           <DemoPill />
@@ -395,7 +399,7 @@ export function Footer() {
 function TabBar() {
   const { items, on } = useNavItems();
   return (
-    <nav aria-label={tr("Asosiy menyu (mobil)")} className="no-print glass-strong fixed inset-x-3 bottom-3 z-40 flex gap-1 !rounded-[22px] p-1.5 lg:hidden" style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
+    <nav aria-label={tr("Asosiy menyu (mobil)")} className="no-print glass-strong fixed inset-x-3 bottom-3 z-40 flex gap-1 !rounded-[22px] p-1.5 xl:hidden" style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
       {items.map(({ to, label, icon: I, end }) => (
         <NavLink
           key={to}
@@ -431,13 +435,13 @@ export function Layout() {
         {tr("Asosiy mazmunga o‘tish")}
       </a>
       <TopBar />
-      <main id="main" className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-24 pt-5 lg:pb-4 sm:px-6 lg:px-8 lg:pt-6">
+      <main id="main" className="mx-auto w-full max-w-[1480px] flex-1 px-4 pb-24 pt-5 xl:pb-4 sm:px-6 lg:px-8 lg:pt-6">
         <div key={`${lang}-${masked ? 1 : 0}`} className="contents">
           <Outlet />
         </div>
       </main>
       <Footer />
-      <div className="h-24 lg:hidden" aria-hidden />
+      <div className="h-24 xl:hidden" aria-hidden />
       {!onLot && <TabBar />}
     </div>
   );

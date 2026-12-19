@@ -7,7 +7,8 @@ type Member = {
   name: string;
   role: string;
   badge?: string;
-  org?: { name: string; logo?: string };
+  /** logo: rasm; label: logoda nom yozilmagan bo'lsa yonida ko'rsatiladigan matn */
+  orgs?: { name: string; logo: string; label?: boolean }[];
   photo?: string;
   initials: string;
   linkedin: string;
@@ -19,6 +20,8 @@ const MEMBERS: Member[] = [
     name: "Shermamatova Maftuna",
     role: "Loyiha menejeri (PM)",
     badge: "PhD",
+    orgs: [{ name: "Uzbekistan Lawyers Association", logo: "/team/ula.png", label: true }],
+    photo: "/team/maftuna.jpg",
     initials: "MS",
     linkedin: "https://www.linkedin.com/in/maftuna-shermamatova-664579286/",
     tint: "#9a6cf5",
@@ -26,7 +29,10 @@ const MEMBERS: Member[] = [
   {
     name: "Ibragimov Diyorbek",
     role: "AI muhandis",
-    org: { name: "Bojxona qo‘mitasi", logo: "/team/bojxona.png" },
+    orgs: [
+      { name: "Bojxona qo‘mitasi", logo: "/team/bojxona.png", label: true },
+      { name: "LexLab", logo: "/team/lexlab.png" },
+    ],
     photo: "/team/diyorbek.jpg",
     initials: "DI",
     linkedin: "https://www.linkedin.com/in/diyorbek-ibragimov-757830338/",
@@ -35,6 +41,7 @@ const MEMBERS: Member[] = [
   {
     name: "Musayev Eldor",
     role: "Full-stack dasturchi",
+    orgs: [{ name: "Kiberxavfsizlik DM", logo: "/team/kiberxavfsizlik.png", label: true }],
     photo: "/team/eldor.jpg",
     initials: "EM",
     linkedin: "https://www.linkedin.com/in/eldor-musayev-366884331/",
@@ -86,11 +93,15 @@ function MemberCard({ m }: { m: Member }) {
         <p className="mt-0.5 text-[14px] font-semibold" style={{ color: m.tint }}>
           {tr(m.role)}
         </p>
-        {m.org && (
-          <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-muted">
-            {m.org.logo && <img src={m.org.logo} alt="" width={16} height={16} className="size-4 object-contain" />}
-            <span className="truncate">{tr(m.org.name)}</span>
-          </p>
+        {m.orgs && (
+          <ul className="mt-1.5 flex flex-wrap items-center gap-1.5" aria-label={tr("Tashkilotlar")}>
+            {m.orgs.map((o) => (
+              <li key={o.name} title={tr(o.name)} className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e6ebf5] bg-white px-1.5">
+                <img src={o.logo} alt={o.label ? "" : tr(o.name)} height={22} loading="lazy" className="h-[22px] w-auto max-w-[96px] object-contain" />
+                {o.label && <span className="whitespace-nowrap pr-0.5 text-[12px] font-semibold text-ink-2">{tr(o.name)}</span>}
+              </li>
+            ))}
+          </ul>
         )}
         <a
           href={m.linkedin}

@@ -4,7 +4,21 @@
 
 > Natijalar xavf signali, ayblov emas. Tizim g'olibni belgilamaydi. Yakuniy qarorni inson qabul qiladi.
 
-AI Competition & Consumer Protection Challenge 2026 · AI-10 "Tenderdagi til biriktirishni aniqlash" · NeoTech jamoasi ichidagi muqobil UI va oqim.
+**Open Data Challenge 2026** · yo'nalish: korrupsiyaga qarshi yechimlar · NeoTech jamoasi. Loyiha avval AI Competition & Consumer Protection Challenge (AI-10) uchun inspektor vositasi sifatida qurilgan; Open Data Challenge uchun fuqarolar sahifasi, ochiq to'plamlar va ochiq API qo'shildi.
+
+### Ochiq ma'lumot: oldik → tahlil qildik → qaytardik
+
+| Sahifa / API | Nima beradi |
+|---|---|
+| `/fuqaro` | Fuqaro va jurnalistlar uchun: tekshirishga arziydigan 121 lot, har biri uchun oddiy tildagi AI tushuntirish (uz/ru) va "o'zingiz tekshiring" qadamlari |
+| `/ochiq-malumot` | Yuklab olinadigan to'plamlar (CSV/JSON, CC BY 4.0), ochiq API, manbalar |
+| `GET /api/open/catalog` | To'plamlar katalogi |
+| `GET /api/open/lots.csv` | Barcha 86 851 lot: ochiq faktlar va ochiq signallar (yakka tadbirkorlar taxallusda) |
+| `GET /api/open/risk-lots.csv` | Tekshirishga arziydigan lotlar, ochiq ball bilan (firmalar "Firma A / B") |
+| `GET /api/open/regions.csv`, `/api/open/signals.csv` | Viloyatlar kesimi, signallar lug'ati |
+| `GET /api/open/explanations/{lot_id}` | Bitta lot uchun AI tushuntirish |
+
+AI tushuntirishlar `pipeline/explain_gpt.py` bilan bir marta (offline) yaratiladi va `data/explanations.json` ga saqlanadi: modelga faqat niqoblangan ochiq faktlar yuboriladi, ishlayotgan sayt OpenAI'ga murojaat qilmaydi va serverda API kaliti saqlanmaydi. Qayta yaratish: `.env` ga `OPENAI_API_KEY=...` yozing va `python pipeline/explain_gpt.py --force`.
 
 ## Open Data Challenge 2026
 
