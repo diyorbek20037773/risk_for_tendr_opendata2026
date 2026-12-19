@@ -4,13 +4,46 @@ import { Link } from "react-router";
 import { getGroup, getGroups } from "../api";
 import { useAsync } from "../lib/useAsync";
 import type { GroupDetail, GroupKind, GroupSummary } from "../types";
-import { clean, fmtInt, fmtSom, uz } from "../lib/format";
+import { clean, fmtInt, fmtSom } from "../lib/format";
 import { regionShort } from "../lib/regions";
-import { maskName, maskText, registerFirms, useMask } from "../lib/mask";
+import { firmLetter, maskName, registerFirms, useMask } from "../lib/mask";
 import { tr } from "../lib/i18n";
-import { KIND_LABEL } from "../pages/Group";
+import { DESCRIPTIVE, groupFirmOrder, groupType, KIND_LABEL, SET_NAME, TYPE_LINE } from "../pages/Group";
 import { Button, cx, EmptyState, ErrorState, GlassCard, SkeletonRows } from "./ui";
 import { IconArrowRight, IconBuilding, IconCoins, IconCycle, IconInfo, IconLink, IconNetwork, IconPin, IconShield, IconUsers, IconX } from "./Icons";
+import { netGet } from "./NetCanvas";
+
+/** /api/network/rings: plain ring type from the real edges between members + registry-link flag. */
+type RingInfo = { kind_plain: "refusal" | "cobid" | "mixed"; text: string; registry_members: number; registry_inside: number; registry_fields: string[]; handoff_edges: number; cobid_edges: number };
+type RingsInfo = { rings: Record<string, RingInfo>; available: boolean };
+let ringsCache: Promise<RingsInfo> | null = null;
+const getRingsInfo = () => {
+  ringsCache ??= netGet<RingsInfo>("/api/network/rings?role=inspector").catch((e) => {
+    ringsCache = null;
+    throw e;
+  });
+  return ringsCache;
+};
+const PLAIN_LABEL: Record<RingInfo["kind_plain"], string> = { refusal: "G‘olib o‘zgargan lotlar", cobid: "Birga qatnashgan juftliklar", mixed: "Aralash" };
+/** One plain line: what kind of ring it is. */
+const PLAIN_LINE: Record<RingInfo["kind_plain"], string> = {
+  refusal: "G‘olib o‘zgargan, lot to‘plamdagi boshqa firmaga o‘tgan",
+  cobid: "Bir lotlarda birga qatnashgan, kuzatilgan natija takrorlangan",
+  mixed: "G‘olib o‘zgargan lotlar ham, birga qatnashish ham bor",
+};
+
+function RegBadge({ info }: { info?: RingInfo }) {
+  if (!info || info.registry_members <= 0) return null;
+  return (
+    <span
+      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#5b21b6] px-2 py-0.5 text-[11.5px] font-bold text-white"
+      title={info.registry_fields.length ? `${tr("Reestr maydoni mos")}: ${info.registry_fields.join(" / ")}` : tr("A’zolardan birining boshqa firma bilan reestr maydoni mos")}
+    >
+      {tr("Reestr maydoni mos")}
+      {info.registry_members > 1 ? ` · ${info.registry_members}` : ""}
+    </span>
+  );
+}
 
 const KIND_ICON: Record<string, typeof IconLink> = { refusal: IconLink, always_loser: IconUsers, rotation: IconCycle, community: IconNetwork };
 const KIND_HINT: Record<string, string> = {
@@ -44,7 +77,7 @@ function MiniRing({ ids, edges }: { ids: string[]; edges: { from: string; to: st
   );
   const arcs = edges.filter((e) => pos.has(e.from) && pos.has(e.to) && e.from !== e.to);
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr("Halqa sxemasi: harflar — firmalar, strelka — lot kimdan kimga o‘tgan")} className="mx-auto shrink-0">
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr("Sxema: harflar — firmalar, strelka — lot kimdan kimga o‘tgan")} className="mx-auto shrink-0">
       <defs>
         <marker id="rv-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
           <path d="M0,0 L10,5 L0,10 Z" fill="#2f6bff" />
@@ -86,7 +119,7 @@ function MiniRing({ ids, edges }: { ids: string[]; edges: { from: string; to: st
   );
 }
 
-function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => void; onShowInGraph: (groupId: string, center: string) => void }) {
+function Preview({ id, info, onClose, onShowInGraph }: { id: string; info?: RingInfo; onClose: () => void; onShowInGraph: (groupId: string, center: string) => void }) {
   const { data: g, error, reload } = useAsync(() => getGroup(id), [id]);
   const masked = useMask();
   if (error && !g) return <ErrorState message={error.message} onRetry={reload} />;
@@ -96,18 +129,20 @@ function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => vo
         <SkeletonRows n={5} h={40} />
       </div>
     );
-  const firms = [...g.firms].sort((a, b) => b.lots_out + b.lots_in - (a.lots_out + a.lots_in));
-  // Demo niqobi: same letters as the ring (A = most active)
-  registerFirms(firms.map((f, i) => [f.name, `Firma ${String.fromCharCode(65 + (i % 26))}`] as [string, string]));
+  const firms = groupFirmOrder(g); // same letters as the group page
+  // Demo niqobi: same letters as the group page
+  registerFirms(firms.map((f, i) => [f.name, `Firma ${firmLetter(i)}`] as [string, string]));
   const center = ringCenter(g);
   const inGraph = g.firms.filter((f) => f.net_id).length;
-  const expl = (g as GroupDetail & { explanation?: string }).explanation;
   return (
     <div className="flex flex-col gap-4 p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold text-muted">{KIND_LABEL[g.kind] ?? g.kind}</p>
-          <h2 className="font-display text-[22px] font-extrabold leading-tight text-ink">Guruh {g.group_id}</h2>
+          <p className="text-[13px] font-semibold text-muted">{tr(TYPE_LINE[groupType(g)])}</p>
+          <h2 className="font-display text-[22px] font-extrabold leading-tight text-ink">
+            {tr(SET_NAME)} {g.group_id}
+          </h2>
+          <p className="mt-1 w-fit rounded-full border border-[#dfe5f2] bg-white/80 px-2.5 py-0.5 text-[12px] font-semibold text-ink-2">{tr(DESCRIPTIVE)}</p>
           {g.regions.length > 0 && (
             <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-ink-2">
               <IconPin size={14} className="shrink-0 text-primary" /> {g.regions.map((r) => regionShort(r)).join(", ")}
@@ -118,12 +153,28 @@ function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => vo
           <IconX size={20} />
         </button>
       </div>
+      {info && (
+        <div className="flex flex-col gap-1 rounded-xl border border-white bg-white/75 px-3 py-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[13.5px] font-bold text-ink">{tr(PLAIN_LABEL[info.kind_plain])}</span>
+            <RegBadge info={info} />
+          </div>
+          <p className="text-[13px] leading-snug text-ink-2">{tr(PLAIN_LINE[info.kind_plain])}</p>
+          <p className={cx("text-[12.5px] font-semibold leading-snug", info.registry_members > 0 ? "text-[#4c1d95]" : "text-muted")}>
+            {info.registry_members > 0
+              ? info.registry_inside > 0
+                ? `${tr("To‘plam ichida reestr maydoni mos")}: ${info.registry_fields.join(", ")}`
+                : tr("{n} ta a’zoning reestr maydoni boshqa firma bilan mos (grafda binafsha)", { n: info.registry_members })
+              : tr("Reestr mosligi topilmadi — to‘plam yolg‘iz dalil emas")}
+          </p>
+        </div>
+      )}
       <MiniRing ids={firms.map((f) => f.id)} edges={g.edges} />
       <dl className="grid grid-cols-3 gap-2 text-center text-[12.5px]">
         {[
           [fmtInt(g.n_firms), tr("firma")],
-          [fmtInt(g.n_lots), tr("lot")],
-          [fmtSom(g.total_amount_som), tr("jami")],
+          [fmtInt(g.n_lots), tr("noyob lot")],
+          [fmtSom(g.total_amount_som), tr("lot summasi")],
         ].map(([v, l]) => (
           <div key={l} className="flex flex-col-reverse rounded-xl border border-white bg-white/70 px-1 py-2">
             <dt className="text-muted">{l}</dt>
@@ -131,15 +182,10 @@ function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => vo
           </div>
         ))}
       </dl>
-      {expl && (
-        <p className="rounded-xl bg-[#eef3ff] px-3 py-2 text-[13.5px] leading-snug text-[#1d47b8]" lang="uz">
-          {maskText(uz(expl))}
-        </p>
-      )}
       <ul className="flex flex-col gap-1 text-[13.5px]">
         {firms.slice(0, 8).map((f, i) => (
           <li key={f.id} className="flex items-center gap-2">
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[11px] font-extrabold text-ink shadow-sm">{String.fromCharCode(65 + (i % 26))}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[11px] font-extrabold text-ink shadow-sm">{firmLetter(i)}</span>
             <span className="min-w-0 flex-1 truncate text-ink" title={masked ? undefined : clean(f.name)}>
               {maskName(clean(f.name))}
             </span>
@@ -157,7 +203,7 @@ function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => vo
           </Button>
         )}
         <Link to={`/guruh/${encodeURIComponent(g.group_id)}`} className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-white bg-gradient-to-b from-[#f0f5ff] to-[#e2ebff] text-[14.5px] font-semibold text-primary shadow-[inset_0_1px_0_#fff] hover:from-[#e7efff] hover:to-[#d8e4ff]">
-          {tr("Halqani batafsil ochish")} <IconArrowRight size={16} />
+          {tr("To‘plamni batafsil ochish")} <IconArrowRight size={16} />
         </Link>
         {center && inGraph < g.firms.length && (
           <p className="text-[12px] text-muted">
@@ -175,6 +221,8 @@ function Preview({ id, onClose, onShowInGraph }: { id: string; onClose: () => vo
 
 export function RingsView({ selected, onSelect, onShowInGraph }: { selected: string | null; onSelect: (id: string | null) => void; onShowInGraph: (groupId: string, center: string) => void }) {
   const { data, loading, error, reload } = useAsync(() => getGroups(), []);
+  const { data: infoData } = useAsync(() => getRingsInfo().catch(() => null), []);
+  const info = useMemo(() => infoData?.rings ?? {}, [infoData]);
   const [kind, setKind] = useState<GroupKind | "">("");
   const [shown, setShown] = useState(15);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -183,7 +231,14 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
     (data ?? []).forEach((g) => c.set(g.kind, (c.get(g.kind) ?? 0) + 1));
     return [...c.entries()].sort((a, b) => b[1] - a[1]);
   }, [data]);
-  const list = useMemo(() => [...(data ?? [])].filter((g) => !kind || g.kind === kind).sort((a, b) => b.amount_som - a.amount_som), [data, kind]);
+  // rings with a registry-linked member first (strongest evidence), then by amount
+  const list = useMemo(
+    () =>
+      [...(data ?? [])]
+        .filter((g) => !kind || g.kind === kind)
+        .sort((a, b) => Number((info[b.group_id]?.registry_members ?? 0) > 0) - Number((info[a.group_id]?.registry_members ?? 0) > 0) || b.amount_som - a.amount_som),
+    [data, kind, info],
+  );
 
   useEffect(() => {
     if (selected && window.innerWidth < 1024) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -194,7 +249,7 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
       <GlassCard className="min-w-0 self-start p-0">
         <div className="flex flex-col gap-3 border-b border-white/80 px-4 py-3 sm:px-5">
           <p className="text-[14px] leading-snug text-ink-2">
-            {tr("Halqa — lotlarni bir-biriga uzatadigan yoki doim birga qatnashadigan firmalar guruhi. Halqani tanlang: firmalari grafda ajratib ko‘rsatiladi.")}
+            {tr("Juftliklar to‘plami — bir lotlarda takror qatnashgan yoki g‘olibi o‘zgargan firmalar. Binafsha belgi — reestrda maydoni mos a’zo bor.")}
           </p>
           <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
             {[["", tr("Hammasi"), data?.length ?? 0] as const, ...kinds.map(([k, n]) => [k, KIND_LABEL[k] ?? k, n] as const)].map(([k, label, n]) => {
@@ -228,12 +283,12 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
         ) : error && !data ? (
           <ErrorState message={error.message} onRetry={reload} />
         ) : list.length === 0 ? (
-          <EmptyState title={tr("Halqa topilmadi")} hint={tr("Boshqa turni tanlang.")} />
+          <EmptyState title={tr("To‘plam topilmadi")} hint={tr("Boshqa turni tanlang.")} />
         ) : (
           <>
             <ul className="divide-y divide-[#e6ebf5] px-2 py-1 sm:px-3">
               {list.slice(0, shown).map((g) => (
-                <RingRow key={g.group_id} g={g} on={selected === g.group_id} onClick={() => onSelect(selected === g.group_id ? null : g.group_id)} />
+                <RingRow key={g.group_id} g={g} info={info[g.group_id]} on={selected === g.group_id} onClick={() => onSelect(selected === g.group_id ? null : g.group_id)} />
               ))}
             </ul>
             {list.length > shown && (
@@ -247,19 +302,19 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
         )}
       </GlassCard>
 
-      <aside ref={panelRef} className="scroll-mt-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto" aria-label={tr("Halqa ma’lumoti")}>
+      <aside ref={panelRef} className="scroll-mt-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto" aria-label={tr("To‘plam ma’lumoti")}>
         <GlassCard className="p-0">
           {selected ? (
-            <Preview key={selected} id={selected} onClose={() => onSelect(null)} onShowInGraph={onShowInGraph} />
+            <Preview key={selected} id={selected} info={info[selected]} onClose={() => onSelect(null)} onShowInGraph={onShowInGraph} />
           ) : (
             <div className="flex gap-3 p-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
                 <IconInfo size={20} />
               </span>
               <div>
-                <h2 className="font-display text-[16px] font-bold text-ink">{tr("Halqani tanlang")}</h2>
+                <h2 className="font-display text-[16px] font-bold text-ink">{tr("To‘plamni tanlang")}</h2>
                 <p className="text-[13.5px] leading-snug text-muted">
-                  {tr("Ro‘yxatdan halqani bosing: firmalar, lotlar soni va summa shu yerda chiqadi. “Grafda ko‘rsatish” uni tarmoqda ajratib beradi.")}
+                  {tr("Firmalar, lotlar va summa shu yerda chiqadi.")}
                 </p>
               </div>
             </div>
@@ -270,7 +325,7 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
   );
 }
 
-function RingRow({ g, on, onClick }: { g: GroupSummary; on: boolean; onClick: () => void }) {
+function RingRow({ g, info, on, onClick }: { g: GroupSummary; info?: RingInfo; on: boolean; onClick: () => void }) {
   const I = KIND_ICON[g.kind] ?? IconUsers;
   return (
     <li>
@@ -284,9 +339,14 @@ function RingRow({ g, on, onClick }: { g: GroupSummary; on: boolean; onClick: ()
           <I size={18} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-[15.5px] font-bold text-ink">Guruh {g.group_id}</span>
-          <span className="block truncate text-[12.5px] text-muted">
-            {KIND_LABEL[g.kind] ?? g.kind} · <IconBuilding size={12} className="inline align-[-1px]" /> {fmtInt(g.n_firms)} {tr("firma")} · {fmtInt(g.lots)} {tr("lot")}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="font-display text-[15.5px] font-bold text-ink">
+              {tr(SET_NAME)} {g.group_id}
+            </span>
+            <RegBadge info={info} />
+          </span>
+          <span className="block truncate text-[12.5px] text-muted" title={info ? tr(PLAIN_LINE[info.kind_plain]) : undefined}>
+            {info ? tr(PLAIN_LABEL[info.kind_plain]) : KIND_LABEL[g.kind] ?? g.kind} · <IconBuilding size={12} className="inline align-[-1px]" /> {fmtInt(g.n_firms)} {tr("firma")} · {fmtInt(g.lots)} {tr("lot")}
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-1 font-display text-[14.5px] font-bold text-ink tabular">

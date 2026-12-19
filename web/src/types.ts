@@ -34,6 +34,9 @@ export interface QueueItem {
   facts_count?: number;
   facts?: unknown[];
   decision?: { action: string; at?: string } | null;
+  /** inspector only (api/points.py): open points of the winner vs 2nd-place pair (max over the package) */
+  points_total?: number;
+  points_band?: string | null;
 }
 
 export interface RegionStat {
@@ -155,7 +158,7 @@ export interface Methodology {
 }
 
 /* ---------------- v2: LotDetail ---------------- */
-export type DecisionAction = "investigate" | "dismiss";
+export type DecisionAction = "investigate" | "info_request" | "dismiss";
 export type CommissionAction = "report" | "no_signal";
 
 export interface Bid {
@@ -282,6 +285,64 @@ export interface LotDetail {
   agent_only?: boolean;
   processed_at?: string | null;
   credit?: string;
+  /** inspector only (api/points.py): transparent points of the winner vs 2nd-place pair */
+  points?: LotPoints | null;
+}
+
+export interface PointsField {
+  field: string;
+  label: string;
+  points: number;
+  /** null = not checked (registry not fetched / pair unknown) */
+  match: boolean | null;
+}
+
+export interface PointsGroup {
+  key: "A" | "B" | "C" | "D";
+  label: string;
+  points: number;
+  max: number;
+  status: "matched" | "none" | "unchecked";
+  matched: string[];
+  fields: PointsField[];
+  note: string | null;
+  new_pair_info?: { winner_prior_wins: number; reserve_prior_wins: number } | null;
+}
+
+export interface PointsFirm {
+  individual: boolean;
+  known: boolean;
+  orginfo_url: string | null;
+}
+
+export interface LotPoints {
+  total: number;
+  band: { key: "review" | "watch"; label: string } | null;
+  groups: PointsGroup[];
+  unchecked: string[];
+  registry_checked: boolean;
+  registry_source: string | null;
+  registry_checked_at: string | null;
+  pair_known: boolean;
+  firms: { winner: PointsFirm; reserve: PointsFirm };
+  etender_url: string | null;
+  protocol_url: string | null;
+  disclaimer: string;
+  cap: number;
+  /** "2 firma solishtirildi: g'olib va 2-o'rindagi firma" (3rd/4th bidders are not compared) */
+  compared?: { n: number; n_participants: number | null; text: string } | null;
+  /** how many firms in our registry share the matched address / phone / email (counts only, no raw values) */
+  frequency?: {
+    n_firms: number;
+    as_of: string | null;
+    cross_role: "winner_director" | "reserve_director" | "both" | null;
+    items: { field: string; n: number; n_firms: number; shared: boolean; text: string; note: string | null }[];
+  } | null;
+  registry_as_of?: string | null;
+  protocol_date?: string | null;
+  next_step?: { group: "A" | "B" | "C" | "D"; text: string } | null;
+  /** graph node ids for /tarmoq?pair=a,b */
+  net_pair?: { a: string; b: string; url: string } | null;
 }
 
 export interface LotAgentSignal {

@@ -131,9 +131,9 @@ export function KeyFactsSection({ onMethod }: { onMethod: () => void }) {
               title={tr("Lotni bir-biriga uzatish")}
               foot={
                 <>
-                  {tr("G‘olib rad etadi, lot zahiradagi firmaga o‘tadi. Takrorlansa — tekshirishga arziydi.")}{" "}
+                  {tr("G‘olib rad etadi, lot 2-o‘rindagi firmaga o‘tadi. Takrorlansa — tekshirishga arziydi.")}{" "}
                   <Link to="/tarmoq?view=halqalar" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-                    {tr("Halqalarni ko‘rish")} <IconArrowRight size={14} />
+                    {tr("Juftliklar to‘plamini ko‘rish")} <IconArrowRight size={14} />
                   </Link>
                 </>
               }
@@ -142,7 +142,7 @@ export function KeyFactsSection({ onMethod }: { onMethod: () => void }) {
                 {[
                   [rcLots, tr("lotda rad etish")],
                   [num(rc?.repeated_pairs), tr("takroriy juftlik")],
-                  [num(rc?.cycles), tr("yopiq halqa")],
+                  [num(rc?.cycles), tr("yopiq zanjir")],
                 ].map(([v, l]) => (
                   <div key={String(l)} className="flex flex-col-reverse rounded-xl bg-[#f3f6fc] px-1 py-3">
                     <dt className="mt-1 text-[12px] leading-tight text-ink-2">{l}</dt>

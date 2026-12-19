@@ -262,7 +262,7 @@ export function AgentOnlyLot({ d }: { d: LotDetail }) {
                 )}
                 {a.reserve_stir && (
                   <span>
-                    {tr("Zahira")}: <b className="text-ink-2">{masked ? "Firma B" : `STIR ${a.reserve_stir}`}</b>
+                    {tr("2-o‘rin")}: <b className="text-ink-2">{masked ? "Firma B" : `STIR ${a.reserve_stir}`}</b>
                   </span>
                 )}
               </div>

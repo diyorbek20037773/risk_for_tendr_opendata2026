@@ -5,11 +5,11 @@ import { cx, ErrorState, GlassCard } from "./ui";
 import { IconShield, IconX } from "./Icons";
 
 /*
- * "Ma'lumot oqimi" on Bosh sahifa. Every tile is either
- *   Ishlayapti — data flows today and feeds a working signal (the result is printed on the tile), or
+ * "Bizning tahlil sxemasi" on Bosh sahifa: OUR pipeline and which external data it takes.
+ *   Ishlayapti — data flows today, in pipeline order: etender bayonnoma -> orginfo reestr -> solishtirish -> xavf;
  *   Ulanmagan  — not connected yet; tapping opens a plain card: Nima olamiz / Bu nima beradi / Kimdan.
- * Source list: public/integrations/catalog.json (Integratsiya katalogi, NeoTech/Risk) + two open sources we use today
- * (orginfo.uz, Telegram). Plain-language copy lives in PLAIN below; numbers come from data/metrics.json.
+ * Source list: public/integrations/catalog.json (Integratsiya katalogi, NeoTech/Risk) + orginfo.uz (open registry
+ * pages we read ourselves). Plain-language copy lives in PLAIN below; numbers come from data/metrics.json.
  */
 
 /* ---------------- data ---------------- */
@@ -66,90 +66,101 @@ interface Plain {
 }
 
 /** Sources whose data flows into the app today. */
-const WORKING = new Set(["orginfo", "telegram", "uzex", "icppa"]);
+const WORKING = new Set(["orginfo", "uzex", "icppa"]);
 
 const PLAIN: Record<string, Plain> = {
   orginfo: {
-    name: "Ochiq reyestr (orginfo.uz)",
-    from: "orginfo.uz — yuridik shaxslar reyestridagi ochiq sahifalar",
-    get: "G‘olib va zahira firmaning ta’sischisi, direktori, manzili, telefoni va emaili.",
-    result: "Reestr bog‘liqligi: 21% vs 1%",
+    name: "orginfo reestr",
+    from: "orginfo.uz (agregator); rasmiy manba — O‘zbekiston Respublikasi Adliya vazirligi reyestri",
+    get: "G‘olib va 2-o‘rindagi firmaning ta’sischisi, rahbari, manzili, telefoni, emaili.",
+    result: "2. Reestr bog‘liqligi: 21% vs 1%",
     resultLong:
-      "Jurnalistlar tekshirgan lotlarning 21% ida g‘olib va zahira firma reestrda bog‘liq chiqdi (bir manzil, ta’sischi, direktor, telefon yoki email), oddiy lotlarda — 1%. Bu ~20 baravar farq: eng kuchli signalimiz (qonunbuzarlik isboti emas).",
-    note: "Hozircha 208 ta lotda tekshirilgan (jurnalist holatlari va ularga o‘xshash oddiy lotlar).",
+      "G‘olib va 2-o‘rindagi firma reestrda bog‘liqmi (bir manzil, ta’sischi, rahbar, telefon, email). Ma’lum holatlarda 21%, nazorat lotlarida 1% — eng kuchli signalimiz.",
     icon: "building",
   },
-  telegram: {
-    name: "Telegram: @revizor_uzb",
-    from: "Telegram kanali @revizor_uzb — mustaqil jurnalist tekshiruvlari",
-    get: "Lot raqami, buyurtmachi, ishtirokchi firmalar, sxema tavsifi va post havolasi.",
-    result: "Jurnalist holatlari: 115 lot, tekshiruv uchun",
-    resultLong:
-      "Jurnalistlar topgan 115 ta lot — tizimni haqiqiy holatlarda tekshiradigan yagona to‘plamimiz. Reestr bog‘liqligi usuli aynan shu kanal jurnalistlari holatlarni qanday topishini o‘rganib olingan.",
-    note: "Bu yorliqlar taxminiy: jurnalist tekshiruvi sud qarori emas.",
-  },
   uzex: {
-    name: "UZEX savdo operatori",
-    from: "O‘zbekiston Respublika tovar-xom ashyo birjasi (UZEX) — elektron savdo operatori",
-    get: "Bayonnomalardan: har bir taklifning narxi, QQS summasi, topshirilgan vaqti, g‘olib va zahira firma.",
-    result: "Paket qopqog‘i, QQS, vaqt: navbatda 10 holat",
-    resultLong:
-      "Paket ichidagi qopqoq takliflar, QQS anomaliyasi va bir vaqtda topshirish — bugungi navbatdagi 10 holatni shular to‘ldiradi. Ular ishlaydi, lekin haqiqiy holatlarda hali tasdiqlanmagan.",
-    note: "Hali ulanmagan qismi: taklif yuborilgan IP manzil, elektron imzo egasi va qurilma izi. Ulansa, bir kompyuterdan yuborilgan takliflar ko‘rinadi.",
+    name: "etender bayonnoma",
+    from: "O‘zbekiston Respublikasi tovar-xom ashyo birjasi (UZEX) — etender.uzex.uz",
+    get: "Har lotning g‘olibi va 2-o‘rindagi firmasi, takliflar narxi, QQS, topshirilgan vaqti.",
+    result: "1. G‘olib va 2-o‘rindagi firma juftligi",
+    resultLong: "Reestr solishtirish shu juftlik uchun qilinadi; qopqoq taklif, QQS va vaqt signallari ham shundan.",
   },
   icppa: {
     name: "Davlat xaridlari portali",
-    from: "Sanoat kooperatsiyasi va davlat xaridlari agentligi — Davlat xaridlari portali (xarid.icppa.uz)",
-    get: "Lot va reja-jadval, tovar kodi, viloyat va tuman, texnik topshiriq, malaka talablari.",
+    from: "Davlat xaridlari agentligi — xarid.icppa.uz",
+    get: "Lot, tovar kodi, viloyat va tuman.",
     result: "Xarita va bozor: 86 851 lot",
-    resultLong:
-      "Har bir lot qaysi viloyat va qaysi bozorga tegishli ekanini beradi. Xaritadagi past raqobat ulushi va “Egallangan buyurtmachi” belgisi shundan hisoblanadi.",
+    resultLong: "Har lot qaysi hudud va bozorga tegishli — xarita va “Egallangan buyurtmachi” belgisi shundan.",
   },
   registry: {
-    name: "Adliya vazirligi reyestri",
-    from: "O‘zbekiston Respublikasi Adliya vazirligi — yuridik shaxslarning yagona davlat reyestri (my.gov.uz)",
-    get: "Har bir firmaning ta’sischilari va ulushlari, rahbari, ro‘yxatdan o‘tgan sanasi, manzili va bular qachon o‘zgargani.",
-    gives: "Eng kuchli usul — g‘olib va zahira bog‘liqligi — hozir 208 lotda qo‘lda tekshirilgan; ulansa har bir lotda avtomatik tekshiriladi.",
-    teaser: "Reestr tekshiruvi hamma lotda",
+    name: "myorg.uz reyestri",
+    from: "O‘zbekiston Respublikasi Adliya vazirligi — yuridik shaxslar yagona davlat reyestri (myorg.uz)",
+    get: "Ta’sischi va rahbar o‘zgarishlari tarixi, ulushlar, manzil.",
+    gives: "Reestr solishtirish 208 lotdan hamma lotga o‘tadi; “oldin bog‘liq bo‘lganmi” ham ko‘rinadi.",
+    teaser: "Ta’sischi va rahbar tarixi",
   },
   tax: {
-    name: "Soliq qo‘mitasi",
-    from: "Soliq qo‘mitasi — elektron hisob-faktura (e-faktura) tizimi va soliq to‘lovchilar reyestri",
-    get: "Elektron hisob-fakturalar (kim kimga, qancha summaga sotgan), firmaning xodimlari soni va aylanmasi, kontakt telefoni.",
-    gives: "G‘olib keyin yutqazgan raqibiga pul o‘tkazsa (subpudrat) yoki firma xodimsiz “qog‘oz firma” bo‘lsa — ko‘rinadi.",
-    teaser: "G‘olib → raqibga pul",
+    name: "Davlat soliq qo‘mitasi",
+    from: "O‘zbekiston Respublikasi Davlat soliq qo‘mitasi (integratsiya)",
+    get: "Soliq qarzi, e-fakturalar (kim kimga sotgan), xodimlar soni, aylanma.",
+    gives: "Qarzdor yoki “qog‘oz firma” g‘olib, g‘olibdan raqibga pul — ko‘rinadi.",
+    teaser: "Soliq qarzi, g‘olib → raqib",
+  },
+  stat: {
+    name: "registr.stat.uz",
+    from: "O‘zbekiston Respublikasi Milliy statistika qo‘mitasi — statistik registr",
+    get: "OKED (faoliyat turi), firma faolmi yoki tugatilganmi.",
+    gives: "Faoliyati lotga mos kelmagan yoki tugatilgan firma ishtiroki — ko‘rinadi.",
+    teaser: "OKED, faol / tugatilgan",
+    icon: "doc",
+  },
+  license: {
+    name: "license.gov.uz",
+    from: "Litsenziya beruvchi davlat organlari — yagona litsenziyalar reyestri (license.gov.uz)",
+    get: "Litsenziyalar, ularning manzillari va amal qilish muddati.",
+    gives: "Litsenziyasiz g‘olib yoki raqiblar bitta manzildagi litsenziya bilan — ko‘rinadi.",
+    teaser: "Litsenziya va manzil",
+    icon: "scale",
+  },
+  shaffof: {
+    name: "shaffofqurilish.uz",
+    from: "O‘zbekiston Respublikasi Qurilish va uy-joy kommunal xo‘jaligi vazirligi",
+    get: "Pudratchilar reytingi va bajarilgan obyektlar.",
+    gives: "Qurilish lotlarida tajribasiz g‘olib yoki reytingi past firma — ko‘rinadi.",
+    teaser: "Pudratchi reytingi",
+    icon: "building",
   },
   committee: {
     name: "Raqobat qo‘mitasi ishlari",
-    from: "Raqobatni rivojlantirish va iste’molchilar huquqlarini himoya qilish qo‘mitasi — ko‘rilgan ishlar va qarorlar bazasi",
-    get: "Qo‘mita ko‘rgan ishlar: qaysi lot va firmalar, qaror (tasdiqlangan yoki rad etilgan), jarima, sxema turi.",
-    gives: "Tizim qanchalik to‘g‘ri topayotganini haqiqiy qarorlarda o‘lchaymiz va usullarni shu bo‘yicha sozlaymiz. Eng muhim manba.",
+    from: "Raqobat qo‘mitasi — ko‘rilgan ishlar bazasi",
+    get: "Ko‘rilgan ishlar: lot, firmalar, qaror, jarima.",
+    gives: "Aniqlikni haqiqiy qarorlarda o‘lchaymiz va usullarni sozlaymiz.",
     teaser: "Aniqlikni o‘lchash",
   },
   portal_rejections: {
     name: "Rad etilgan takliflar jurnali",
-    from: "Sanoat kooperatsiyasi va davlat xaridlari agentligi — Davlat xaridlari portali",
-    get: "Portal affillanganlik sababli rad etgan takliflar: lot, firma, sabab (umumiy ulush, rahbar yoki qarindoshlik), sana.",
-    gives: "Portalning o‘zi tasdiqlagan bog‘liqlik holatlari — usullarimizni tekshirish uchun bepul va sifatli namuna.",
+    from: "Davlat xaridlari agentligi — portal",
+    get: "Affillanganlik sababli rad etilgan takliflar: lot, firma, sabab.",
+    gives: "Tasdiqlangan bog‘liqlik holatlari — usullarni tekshirish namunasi.",
     teaser: "Tasdiqlangan holatlar",
   },
   labor: {
     name: "Mehnat tizimi",
-    from: "Bandlik va kambag‘allikni qisqartirish vazirligi — Yagona milliy mehnat tizimi",
-    get: "Kim qaysi firmada ishlaydi: xodim, ish beruvchi, lavozim, ishga kirgan va chiqqan sana.",
-    gives: "Raqobatchi firmalarda bitta buxgalter ishlasa yoki komissiya a’zosi ishtirokchi firmada ishlagan bo‘lsa — ko‘rinadi.",
+    from: "Bandlik vazirligi — Yagona milliy mehnat tizimi",
+    get: "Kim qaysi firmada, qaysi lavozimda ishlaydi.",
+    gives: "Raqiblarda bitta buxgalter yoki komissiya a’zosi ishlagan bo‘lsa — ko‘rinadi.",
   },
   customs: {
     name: "Bojxona deklaratsiyalari",
-    from: "Bojxona qo‘mitasi — yuk bojxona deklaratsiyalari",
-    get: "Import deklaratsiyalari: importchi, bojxona brokeri, xorijiy yetkazib beruvchi, tovar kodi, bojxona qiymati.",
-    gives: "Taklif narxi import narxidan bir necha baravar yuqori bo‘lsa yoki raqiblar bitta broker orqali ishlasa — ko‘rinadi.",
+    from: "Bojxona qo‘mitasi — yuk deklaratsiyalari",
+    get: "Importchi, broker, tovar kodi, bojxona qiymati.",
+    gives: "Narx importdan ancha yuqori bo‘lsa yoki raqiblar bir broker orqali ishlasa — ko‘rinadi.",
   },
   banks: {
     name: "Banklar",
-    from: "O‘zbekiston Respublikasi Markaziy banki va tijorat banklari",
-    get: "Bank kafolati qaysi bank va filialda, qachon berilgani; shartnomadan keyingi to‘lovlar.",
-    gives: "Raqiblar kafolatni bir filialdan bir vaqtda olsa yoki g‘olib yutqazganga pul o‘tkazsa — ko‘rinadi. Bank siri: alohida qonuniy asos kerak.",
+    from: "Markaziy bank va tijorat banklari",
+    get: "Bank kafolati (qaysi filial, qachon), shartnomadan keyingi to‘lovlar.",
+    gives: "Raqiblar kafolatni bir filialdan olsa yoki g‘olib yutqazganga pul o‘tkazsa — ko‘rinadi.",
   },
 };
 
@@ -170,13 +181,16 @@ const DROPPED = new Set(["complaints"]);
 interface Source {
   id: string;
   status: Status;
+  /** open public site: not connected yet, but needs no agreement ("ochiq — qo'shiladi") */
+  soon?: boolean;
   plain: Plain;
   legal?: string;
   icon_hint?: string;
 }
 
 const ORGINFO: Source = { id: "orginfo", status: "ishlayapti", plain: PLAIN.orginfo, icon_hint: "building", legal: "ochiq manba" };
-const TELEGRAM: Source = { id: "telegram", status: "ishlayapti", plain: PLAIN.telegram, legal: "ochiq manba — jurnalist tekshiruvlari" };
+/** Open public sites the journalists also use: next to be connected. */
+const OPEN_SOON: Source[] = (["stat", "license", "shaffof"] as const).map((id) => ({ id, status: "ulanmagan", soon: true, plain: PLAIN[id], icon_hint: PLAIN[id].icon, legal: "ochiq manba" }));
 
 function toSource(s: CatSource): Source {
   const p = PLAIN[s.id] ?? { name: s.agency.split("—")[0].trim(), from: s.agency, get: s.fields.join(", "), gives: s.need_reason };
@@ -249,7 +263,6 @@ function useLogo(id: string): { src: string | null | undefined; aspect: number }
 /** White glass tile; logo at ~60% of the tile (wide marks keep the same height so they read the same size). */
 function Logo({ s, size = 44 }: { s: Source; size?: number }) {
   const { src, aspect } = useLogo(s.id);
-  if (s.id === "telegram") return <TelegramLogo size={size} />;
   if (src === undefined) return <span className="shrink-0 rounded-xl bg-white/70" style={{ width: size, height: size }} aria-hidden />;
   if (!src) return <Monogram s={s} size={size} />;
   const inner = Math.round(size * 0.62);
@@ -289,18 +302,14 @@ function Monogram({ s, size = 36 }: { s: Source; size?: number }) {
   );
 }
 
-function TelegramLogo({ size }: { size: number }) {
-  return (
-    <span className="grid shrink-0 place-items-center rounded-xl border border-white bg-white shadow-[0_6px_14px_-8px_rgba(31,90,224,0.45)]" style={{ width: size, height: size }} aria-hidden>
-      <svg width={size * 0.66} height={size * 0.66} viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="12" fill="#2AABEE" />
-        <path d="M5.4 11.7 17 7.2c.55-.2 1.03.13.85.95l-2 9.4c-.15.67-.55.83-1.1.52l-3.05-2.25-1.47 1.42c-.16.16-.3.3-.62.3l.22-3.1 5.64-5.1c.25-.22-.05-.34-.38-.12l-6.97 4.39-3-.94c-.65-.2-.66-.65.14-.97z" fill="#fff" />
-      </svg>
-    </span>
-  );
-}
-
-function StatusChip({ st }: { st: Status }) {
+function StatusChip({ st, soon }: { st: Status; soon?: boolean }) {
+  if (st === "ulanmagan" && soon)
+    return (
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e7eeff] px-1.5 py-px text-[10.5px] font-bold text-[#1d47b8]">
+        <span className="size-1.5 rounded-full border border-[#2f6bff]" aria-hidden />
+        {tr("Ochiq — qo‘shiladi")}
+      </span>
+    );
   return st === "ishlayapti" ? (
     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e2f7ee] px-1.5 py-px text-[10.5px] font-bold text-[#0f7a4f]">
       <span className="size-1.5 rounded-full bg-[#1fae74]" aria-hidden />
@@ -324,12 +333,20 @@ function buildItems(cat: Catalog) {
   const main = tiles.filter((s) => s.need !== "keyinroq").map(toSource);
   const work = main.filter((s) => s.status === "ishlayapti");
   const off = main.filter((s) => s.status !== "ishlayapti");
-  // strongest source first (top of the ring), then the other working ones, then not connected
-  const items: Item[] = [{ kind: "source", s: ORGINFO }, ...work.map((s) => ({ kind: "source" as const, s })), { kind: "source", s: TELEGRAM }, ...off.map((s) => ({ kind: "source" as const, s }))];
+  // pipeline order (top of the ring, clockwise): 1 etender bayonnoma, 2 orginfo reestr, then context, then not connected
+  const uzex = work.filter((s) => s.id === "uzex");
+  const rest = work.filter((s) => s.id !== "uzex");
+  const items: Item[] = [
+    ...uzex.map((s) => ({ kind: "source" as const, s })),
+    { kind: "source", s: ORGINFO },
+    ...rest.map((s) => ({ kind: "source" as const, s })),
+    ...OPEN_SOON.map((s) => ({ kind: "source" as const, s })),
+    ...off.map((s) => ({ kind: "source" as const, s })),
+  ];
   if (later.length) items.push({ kind: "later", list: later });
   const covered = cat.sources.filter((s) => COVERED_NAME[s.id]).map((s) => COVERED_NAME[s.id]);
-  const nWork = work.length + 2; // + orginfo + telegram
-  const nOff = off.length + later.length;
+  const nWork = work.length + 1; // + orginfo
+  const nOff = off.length + later.length + OPEN_SOON.length;
   return { items, later, covered, nWork, nOff };
 }
 
@@ -345,14 +362,9 @@ export function DataFlowSection() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 id="oqim-title" className="font-display text-[22px] font-extrabold tracking-[-0.01em] text-ink sm:text-[24px]">
-              {tr("Ma’lumot oqimi")}
+              {tr("Bizning tahlil sxemasi: qayerdan nima olamiz")}
             </h2>
-            <p className="text-[14px] text-ink-2">{tr("Qaysi manbalar bugun ishlayapti va qaysilari hali ulanmagan. Ulanmagan manbani bosing — nima berishini ko‘rasiz.")}</p>
-            {cat?.pitch_line && (
-              <p className="mt-1 max-w-[760px] text-[13.5px] font-semibold text-[#1d47b8]" lang="uz">
-                {tr("Portal tekshirayotganini takrorlamaymiz — yashirin bog‘lanishlarni qo‘shamiz")}
-              </p>
-            )}
+            <p className="text-[14px] text-ink-2">{tr("etender bayonnoma → orginfo reestr → solishtirish → xavf. Manbani bosing — nima berishini ko‘rasiz.")}</p>
           </div>
           {built && (
             <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold lg:justify-end">
@@ -429,7 +441,7 @@ function SourceCard({ s, onClose }: { s: Source; onClose: () => void }) {
               {tr(p.name)}
             </h3>
             <div className="mt-1">
-              <StatusChip st={s.status} />
+              <StatusChip st={s.status} soon={s.soon} />
             </div>
           </div>
           <button ref={closeRef} type="button" onClick={onClose} aria-label={tr("Yopish")} className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink-2 hover:text-ink">
@@ -437,23 +449,16 @@ function SourceCard({ s, onClose }: { s: Source; onClose: () => void }) {
           </button>
         </div>
         <div className="mt-4 flex flex-col gap-2.5 overflow-y-auto pr-1">
+          <Block k={tr("Nima olamiz")}>{p.get}</Block>
           {on ? (
-            <>
-              <Block k={tr("Natija")} tone="green">
-                <b className="block">{p.result}</b>
-                {p.resultLong && <span className="mt-1 block text-[14px] text-ink-2">{p.resultLong}</span>}
-              </Block>
-              <Block k={tr("Nima olamiz")}>{p.get}</Block>
-            </>
+            <Block k={tr("Nima beradi")} tone="green">
+              <b className="block">{p.result?.replace(/^\d\.\s*/, "")}</b>
+              {p.resultLong && <span className="mt-1 block text-[14px] text-ink-2">{p.resultLong}</span>}
+            </Block>
           ) : (
-            <>
-              <Block k={tr("Nima olamiz")}>{p.get}</Block>
-              <Block k={tr("Bu nima beradi")}>{p.gives}</Block>
-            </>
+            <Block k={tr("Nima beradi")}>{p.gives}</Block>
           )}
           <Block k={tr("Kimdan")}>{p.from}</Block>
-          {p.note && <p className="rounded-2xl bg-[#fff8e6] px-4 py-3 text-[13.5px] leading-snug text-[#7a5200]" lang="uz">{p.note}</p>}
-          {!on && <p className="px-1 text-[13px] text-muted">{tr("Hozir bu ma’lumot tizimga kelmaydi. Ulanish uchun idora bilan kelishuv kerak.")}</p>}
         </div>
       </aside>
     </div>
@@ -487,7 +492,7 @@ function TileBody({ it, stacked }: { it: Item; stacked?: boolean }) {
           {tr(s.plain.name)}
         </span>
         <span className={cx("mt-1 flex", stacked && "justify-center")}>
-          <StatusChip st={s.status} />
+          <StatusChip st={s.status} soon={s.soon} />
         </span>
         {line && (
           <span className={cx("mt-0.5 line-clamp-2 block text-[11.5px] leading-tight", on ? "font-semibold text-[#0f7a4f]" : "text-muted")} lang="uz">
@@ -524,7 +529,7 @@ function Hub({ items, onOpen, onLater }: { items: Item[]; onOpen: (s: Source) =>
   const W = width;
   const tileW = Math.round(Math.min(214, Math.max(168, W * 0.2)));
   const tileH = 88;
-  const H = 540;
+  const H = items.length > 9 ? 620 : 540;
   const cx0 = W / 2;
   const cy0 = H / 2;
   const coreR = 54;
@@ -641,7 +646,7 @@ function Hub({ items, onOpen, onLater }: { items: Item[]; onOpen: (s: Source) =>
       ) : (
         width > 0 && (
           <div ref={sectionRef} className="relative" style={{ width: W, height: H }}>
-            <svg width={W} height={H} className="absolute inset-0 overflow-visible" role="img" aria-label={tr("Davlat tizimlaridan Risk yadrosiga ma’lumot oqimi: yashil — ishlayapti, kulrang uzuq chiziq — ulanmagan")}>
+            <svg width={W} height={H} className="absolute inset-0 overflow-visible" role="img" aria-label={tr("Bizning tahlil sxemasi: tashqi manbalardan tahlil yadrosiga ma’lumot; yashil — ishlayapti, kulrang uzuq chiziq — ulanmagan")}>
               <defs>
                 <radialGradient id="df-core" cx="50%" cy="40%" r="60%">
                   <stop offset="0" stopColor="#ffffff" />
@@ -785,7 +790,7 @@ function LaterDrawer({ list, onClose, onOpen }: { list: Source[]; onClose: () =>
             <IconX size={18} />
           </button>
         </div>
-        <p className="mt-1 text-[13.5px] text-ink-2">{tr("Foydali, lekin birinchi navbatda emas. Bosing — nima berishini ko‘rasiz.")}</p>
+        <p className="mt-1 text-[13.5px] text-ink-2">{tr("Keyingi bosqich. Bosing — nima berishini ko‘rasiz.")}</p>
         <ul className="mt-3 flex flex-col gap-2">
           {list.map((s) => (
             <li key={s.id}>

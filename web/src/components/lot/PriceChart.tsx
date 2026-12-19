@@ -88,7 +88,7 @@ export function PriceChart({
     const items = priced
       .map((b) => {
         const L = letters.get(b.firm_id) ?? "?";
-        const role = insp ? (b.is_winner ? " · g‘olib" : b.is_reserve ? " · zahira" : "") : "";
+        const role = insp ? (b.is_winner ? " · g‘olib" : b.is_reserve ? " · 2-o‘rin" : "") : "";
         const digits = zoom ? 2 : 1;
         const text = insp ? `${L} firma${role} · ${fmtDec(b.pct_of_start, digits)}%` : `${L} firma — ${fmtDec(b.pct_of_start, digits)}%`;
         const w = text.length * fs * 0.56 + 22;
@@ -244,7 +244,7 @@ export function PriceChart({
                 </span>
               )}
               {insp && b.is_winner && <span className="shrink-0 rounded-full bg-primary-soft px-1.5 text-[12px] font-semibold text-primary">{tr("g‘olib")}</span>}
-              {insp && b.is_reserve && <span className="shrink-0 rounded-full bg-[#eef1f7] px-1.5 text-[12px] font-semibold text-ink-2">{tr("zahira")}</span>}
+              {insp && b.is_reserve && <span className="shrink-0 rounded-full bg-[#eef1f7] px-1.5 text-[12px] font-semibold text-ink-2">{tr("2-o‘rin")}</span>}
               {b.price_total !== null && <span className="ml-auto shrink-0 tabular text-muted">{fmtInt(b.price_total)} so‘m</span>}
             </li>
           ))}

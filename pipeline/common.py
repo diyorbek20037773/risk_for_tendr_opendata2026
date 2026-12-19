@@ -123,7 +123,9 @@ def norm_name(name) -> str:
     return out or s.strip()
 
 
-_IND = re.compile(r"^\s*[\"'«]*\s*(YTT|ЯТТ|YATT|ЯККА ТАРТИБДАГИ|YAKKA TARTIBDAGI|XK|ХК|ИП(?!\s*[\"'«]*\s*(ООО|OOO|АО|AO|MCHJ|МЧЖ|LLC|ЧП|СП|\"|«)))\b",
+# Yakka tadbirkor / xususiy korxona (egasi bitta jismoniy shaxs): YTT, YaTT/YATT (IGNORECASE), ЯТТ, XK, ЧП, ИП.
+# "ЧП ..." (частный предприниматель / частное предприятие) ham egasi ismi bilan keladi: doim taxallus (egasi qarori).
+_IND = re.compile(r"^\s*[\"'«]*\s*(YTT|ЯТТ|YATT|ЯККА ТАРТИБДАГИ|YAKKA TARTIBDAGI|XK|ХК|ЧП|ИП(?!\s*[\"'«]*\s*(ООО|OOO|АО|AO|MCHJ|МЧЖ|LLC|ЧП|СП|\"|«)))\b",
                   re.IGNORECASE)
 
 

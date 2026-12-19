@@ -8,7 +8,7 @@ import { FAMILIES, FAMILY } from "../lib/risk";
 import { REGIONS, regionShort } from "../lib/regions";
 import { fmtInt } from "../lib/format";
 import { Button, cx, EmptyState, ErrorState, GlassCard, SkeletonRows } from "../components/ui";
-import { decisionOf, QueueList } from "../components/QueueRows";
+import { byPlan, decisionOf, PLAN_MIN, PlanList, QueueList, STATUS_META, STATUS_ORDER, statusOf, viewedLots, type CaseStatus } from "../components/QueueRows";
 import { QueueDonut } from "../components/QueueDonut";
 import { AgentGlyph } from "../components/AgentChip";
 import { MethodologyDialog } from "../components/MethodologyDialog";
@@ -81,6 +81,9 @@ export default function Queue() {
   const amount = params.get("summa") ?? "";
   const query = params.get("q") ?? "";
   const customer = params.get("customer") ?? "";
+  const holat = (params.get("holat") ?? "") as CaseStatus | "";
+  // "Ko‘rilmoqda": lots opened on the lot page (this browser); read once per visit
+  const [viewed] = useState(viewedLots);
 
   const filters = { region: region || null, sector: sector || null, family: family || null, from_commission: fromCommission };
   const all = useAsync(() => getQueue(role), [role], () => peekQueue(role));
@@ -104,15 +107,24 @@ export default function Queue() {
     return (list.data ?? []).filter((q) => (!amt || amt.test(q.amount_som)) && matchesQuery(q, query) && (!customer || norm(q.customer).includes(norm(customer))));
   }, [list.data, amount, query, customer]);
 
-  const anyFilter = !!(region || sector || family || fromCommission || amount || query || customer);
   const isInspector = role === "inspector";
+  const anyFilter = !!(region || sector || family || fromCommission || amount || query || customer || (isInspector && holat));
+  const statusCount = useMemo(() => {
+    const c: Record<CaseStatus, number> = { new: 0, viewing: 0, info_request: 0, investigate: 0, dismiss: 0 };
+    items.forEach((q) => c[statusOf(q, viewed)]++);
+    return c;
+  }, [items, viewed]);
+  const shownItems = useMemo(() => (isInspector && holat ? items.filter((q) => statusOf(q, viewed) === holat) : items), [items, isInspector, holat, viewed]);
+  const plan = useMemo(() => shownItems.filter((q) => (q.points_total ?? 0) >= PLAN_MIN).sort(byPlan), [shownItems]);
+  const rest = useMemo(() => shownItems.filter((q) => (q.points_total ?? 0) < PLAN_MIN).sort(byPlan), [shownItems]);
   const visibleFamilies = useMemo(() => FAMILIES.filter((f) => isInspector || f !== "boglanish"), [isInspector]);
 
   // Donut follows the active filters; each lot counted once by its primary (strongest) signal family.
   const slices = useMemo(() => {
     const c: Record<Family, number> = { narx: 0, ishtirok: 0, vaqt: 0, boglanish: 0 };
     items.forEach((q) => {
-      if (decisionOf(q)) return; // donut counts open cases only
+      const dec = decisionOf(q);
+      if (dec && dec !== "info_request") return; // donut counts open cases only (info request keeps the case open)
       const f = q.signals[0]?.family;
       if (f) c[f]++;
     });
@@ -125,9 +137,17 @@ export default function Queue() {
       <div className="min-w-0">
         <header className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <h1 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]">
-              {isInspector ? "Bugungi navbat" : tr("Lotlarim")}
-              {list.data && <> · {fmtInt(items.length)} ta lot</>}
+            <h1 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]" data-testid="plan-title">
+              {isInspector ? (
+                <>
+                  {tr("Bugungi reja")}: {list.data ? <span className="tabular">{fmtInt(plan.length)}</span> : "…"} {tr("ta")}
+                </>
+              ) : (
+                <>
+                  {tr("Lotlarim")}
+                  {list.data && <> · {fmtInt(items.length)} ta lot</>}
+                </>
+              )}
             </h1>
             {isInspector && (
               <Link
@@ -140,7 +160,11 @@ export default function Queue() {
             )}
           </div>
           <p className="text-[15.5px] text-ink-2">
-            {isInspector ? "Shartnoma tuzilgunga qadar ko‘rib chiqing" : tr("Ovoz berishdan oldin ishtirokchilar haqidagi ochiq faktlar")}
+            {isInspector
+              ? list.data
+                ? tr("20 va undan ko‘p ball olgan lotlar · navbatda jami {n} ta lot · shartnoma tuzilgunga qadar ko‘rib chiqing", { n: fmtInt(items.length) })
+                : tr("Shartnoma tuzilgunga qadar ko‘rib chiqing")
+              : tr("Ovoz berishdan oldin ishtirokchilar haqidagi ochiq faktlar")}
           </p>
         </header>
 
@@ -192,6 +216,29 @@ export default function Queue() {
           </div>
         )}
 
+        {/* case status: Yangi → Ko‘rilmoqda → Ma’lumot so‘raldi / Tekshiruvga yuborildi / Yopildi (inspector) */}
+        {isInspector && list.data && (
+          <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label={tr("Holat bo‘yicha filtr")}>
+            <span className="mr-0.5 shrink-0 text-[12.5px] font-semibold uppercase tracking-wide text-muted">{tr("Holat")}</span>
+            <StatusChip on={!holat} onClick={() => set("holat", null)} label={tr("Hammasi")} n={items.length} />
+            {STATUS_ORDER.map((k, i) => (
+              <span key={k} className="flex shrink-0 items-center gap-1.5">
+                {(i === 1 || i === 2) && (
+                  <span aria-hidden className="text-[13px] text-faint">
+                    →
+                  </span>
+                )}
+                {i > 2 && (
+                  <span aria-hidden className="text-[13px] text-faint">
+                    /
+                  </span>
+                )}
+                <StatusChip on={holat === k} onClick={() => set("holat", holat === k ? null : k)} label={tr(STATUS_META[k].label)} n={statusCount[k]} cls={STATUS_META[k].cls} />
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="mt-4">
           {list.loading && !list.data ? (
             <GlassCard className="p-4">
@@ -201,8 +248,12 @@ export default function Queue() {
             <GlassCard>
               <ErrorState message={list.error.message} onRetry={list.reload} />
             </GlassCard>
-          ) : items.length > 0 ? (
-            <QueueList items={items} />
+          ) : shownItems.length > 0 ? (
+            isInspector ? (
+              <PlanList plan={plan} rest={rest} viewed={viewed} />
+            ) : (
+              <QueueList items={items} />
+            )
           ) : (
             <GlassCard>
               <EmptyState
@@ -249,5 +300,24 @@ export default function Queue() {
 
       <MethodologyDialog open={methodOpen} onClose={() => setMethodOpen(false)} />
     </div>
+  );
+}
+
+function StatusChip({ on, onClick, label, n, cls }: { on: boolean; onClick: () => void; label: string; n: number; cls?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      className={cx(
+        "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors",
+        on ? "bg-ink text-white" : cls ? `${cls} hover:brightness-[0.97]` : "bg-white/80 text-ink-2 hover:bg-white",
+      )}
+    >
+      {label}
+      <span className={cx("tabular text-[12px]", on ? "text-white/70" : "opacity-70")}>
+        {n} {tr("ta")}
+      </span>
+    </button>
   );
 }

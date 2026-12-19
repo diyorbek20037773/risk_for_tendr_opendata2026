@@ -78,7 +78,7 @@ export function familyValue(d: LotDetail, f: Family): string | null {
     if (p?.together) return `${p.together} tadan ${p.together} yutqazgan`;
     const pr = by("perennial_runner_up");
     const fm = (ev(pr).firms as { prior_reserve?: number; prior_wins?: number }[] | undefined)?.[0];
-    if (fm?.prior_reserve !== undefined) return `zahira ${fm.prior_reserve} · yutgan ${fm.prior_wins ?? 0}`;
+    if (fm?.prior_reserve !== undefined) return `2-o‘rinda ${fm.prior_reserve} · yutgan ${fm.prior_wins ?? 0}`;
     const rc = by("refusal_chain");
     const pt = (ev(rc).partners as { prior_refusals?: number }[] | undefined)?.[0];
     if (pt?.prior_refusals) return `${pt.prior_refusals} marta rad etib o‘tkazgan`;

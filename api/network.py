@@ -14,6 +14,7 @@ Qoidalar:
 """
 from __future__ import annotations
 
+import json
 import logging
 import math
 import re
@@ -35,8 +36,20 @@ router = APIRouter(prefix="/api/network", tags=["network"])
 CREDIT = "Tarmoq tahlili: NeoTech (Risk)"
 NODE_TYPES = ("supplier", "customer", "category", "region")
 CORE_TYPES = ("supplier", "customer")
-EDGE_TYPES = ("contract", "cobid", "handoff", "sells", "located")
-CORE_EDGES = ("contract", "cobid", "handoff")
+EDGE_TYPES = ("contract", "cobid", "handoff", "sells", "located", "registry")
+CORE_EDGES = ("contract", "cobid", "handoff", "registry")
+REG_CODE = EDGE_TYPES.index("registry")
+REG_WEIGHT = 50.0  # reestr bog'lanishi har doim eng kuchli hamkor sifatida saralanadi va min_weight bilan yashirilmaydi
+AGENT_CASES = DATA / "agent" / "agent_cases.json"
+# reestr moslik maydonlari -> oddiy so'z (shaxs ma'lumoti emas, faqat qaysi maydon mos kelgani)
+REG_FIELDS = {
+    "same_address_exact": "bir manzil", "same_address_house": "bir manzil", "same_founder": "bir ta’sischi",
+    "same_director": "bir rahbar", "cross_role": "rahbar–ta’sischi kesishuvi",
+    "founder_chain": "uchinchi firma orqali ta’sischi", "same_phone": "bir telefon",
+    "same_email": "bir email",
+}
+REG_ORDER = ["same_address_exact", "same_address_house", "same_founder", "same_director", "cross_role",
+             "founder_chain", "same_phone", "same_email"]
 CTX_EDGES = ("sells", "located")
 GRAPH_FILES = ("graph_nodes", "graph_edges", "graph_clusters", "graph_timeline")
 DEFAULT_LIMIT, MAX_LIMIT = 300, 800
@@ -50,7 +63,7 @@ RADAR = [  # (ustun, o'q nomi, izoh)
     ("r_no_drop", "Narx tushmagan", "Narx 1% dan kam pasaygan lotlar ulushi"),
     ("r_concentration", "Konsentratsiya", "Eng katta hamkorga to'g'ri keladigan shartnomalar ulushi"),
     ("r_repeat", "Takroriy juftlik", "Avval ham shartnoma tuzgan juftlikka tegishli lotlar ulushi"),
-    ("r_handoff", "Lotni topshirish", "Rad etish → zaxira g'olib zanjirlarida ishtirok (lotga nisbatan)"),
+    ("r_handoff", "Lotni topshirish", "Rad etish → 2-o'rindagi firmaga o'tish zanjirlarida ishtirok (lotga nisbatan)"),
     ("r_cobid", "Birga qatnashish", "Hamkor bilan birga qatnashish o'xshashligi (Jaccard, eng yuqori)"),
 ]
 TYPE_UZ = {"supplier": "yetkazib beruvchi", "customer": "buyurtmachi", "category": "tovar guruhi", "region": "hudud"}
@@ -104,6 +117,93 @@ def _obj(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+# ---------------------------------------------------------------- reestr bog'lanishlari
+def _reg_fields(flags: dict) -> list[str]:
+    """Mos kelgan bog'lanish maydonlari (faqat maydon nomi; manzil, ism, telefon qiymati emas)."""
+    return [k for k in REG_ORDER if flags.get(k)]
+
+
+def _registry_links() -> list[dict]:
+    """G'olib–zaxira reestr bog'lanishlari: registry.parquet (orginfo, biz tekshirgan lotlar) va agent ishlari
+    (agent_cases.json, links{}). Juftlik bo'yicha yig'iladi. Har bir uch: "S:<STIR>" yoki "P:<YTT taxallusi>"."""
+    pairs: dict[tuple[str, str], dict] = {}
+    amounts: dict[str, float] = {}
+    winner_key: dict[str, str] = {}
+    lp = DATA / "lots.parquet"
+    if lp.exists():
+        L = pd.read_parquet(lp, columns=["lot_id", "winner_key", "amount_som"])
+        amounts = dict(zip(L["lot_id"].astype(str), L["amount_som"].astype(float)))
+        winner_key = dict(zip(L["lot_id"].astype(str), L["winner_key"].astype(str)))
+
+    def end(stir: Any, lot: str | None = None) -> str | None:
+        v = "" if stir is None else re.sub(r"\D", "", str(stir))
+        if v:
+            return "S:" + v
+        k = winner_key.get(lot or "", "")
+        return k if k[:2] in ("S:", "P:") else None
+
+    freq = {}
+    fp = DATA / "registry_freq.json"
+    if fp.exists():
+        try:
+            freq = json.loads(fp.read_text(encoding="utf-8")).get("lots", {})
+        except (OSError, ValueError):
+            freq = {}
+
+    def add(lot: str, w: str | None, r: str | None, fields: list[str], names: tuple, source: str,
+            as_of: str | None = None) -> None:
+        if not (w and r and fields) or w == r:
+            return
+        e = pairs.setdefault((w, r), {"winner": w, "reserve": r, "fields": set(), "lots": set(), "names": names,
+                                      "sources": set(), "as_of": None, "cross_dir": None})
+        e["fields"].update(fields)
+        e["lots"].add(lot)
+        e["sources"].add(source)
+        if as_of and (e["as_of"] is None or as_of > e["as_of"]):
+            e["as_of"] = as_of
+        e["cross_dir"] = e["cross_dir"] or (freq.get(lot) or {}).get("cross_role")
+
+    rp = DATA / "registry.parquet"
+    if rp.exists():
+        for x in pd.read_parquet(rp).itertuples(index=False):
+            try:
+                d = json.loads(x.registry)
+            except (TypeError, ValueError):
+                continue
+            flags = {m["field"]: bool(m.get("match")) for m in d.get("matches", []) if m.get("link")}
+            win, res = d.get("winner") or {}, d.get("reserve") or {}
+            add(str(x.lot_id), end(win.get("stir"), str(x.lot_id)), end(res.get("stir")), _reg_fields(flags),
+                (win.get("name"), res.get("name")), "registry", str(d.get("checked_at") or "")[:10] or None)
+    if AGENT_CASES.exists():
+        try:
+            cases = json.loads(AGENT_CASES.read_text(encoding="utf-8")).get("cases", [])
+        except (OSError, ValueError, AttributeError):
+            cases = []
+        for c in cases:
+            links = c.get("links") or {}
+            if not links.get("any_link"):
+                continue
+            lot = str(c.get("lot_id"))
+            add(lot, end(c.get("winner_stir"), lot), end(c.get("reserve_stir")), _reg_fields(links),
+                (None, None), "agent")
+    out = []
+    for e in pairs.values():
+        lots = sorted(e["lots"])
+        out.append({**e, "fields": _reg_fields({k: True for k in e["fields"]}), "lots": lots,
+                    "amount": float(sum(amounts.get(x, 0.0) or 0.0 for x in lots)), "sources": sorted(e["sources"])})
+    return out
+
+
+def _stub_node(stir: str, name: str | None, cluster: int) -> dict:
+    """Grafda yo'q zaxira firma (savdoda yutmagan): reestr bog'lanishini ko'rsatish uchun minimal tugun."""
+    return {"id": "s:" + stir, "type": "supplier", "name": name or f"2-o'rindagi firma (STIR {stir})", "stir": stir,
+            "is_person": False, "region": "", "cluster": cluster, "degree": 1, "weighted_degree": REG_WEIGHT,
+            "n_lots": 0, "n_lots_etender": 0, "n_bids": 0, "n_protocol_wins": 0, "n_handoff": 0, "total_amount": 0.0,
+            "n_scored": 0, "red_lots": 0, "red_share": 0.0, "risk_mean": 0.0, "risk_max": 0.0, "risk_score": 0.0,
+            "risk_level": "yashil", "pagerank": 0.0, "betweenness": 0.0, "r_low_comp": 0.0, "r_no_drop": 0.0,
+            "r_concentration": 0.0, "r_repeat": 0.0, "r_handoff": 0.0, "r_cobid": 0.0}
+
+
 # ---------------------------------------------------------------- ma'lumot
 @dataclass
 class Net:
@@ -126,6 +226,21 @@ class Net:
 def _build() -> Net:
     tabs = {n: pd.read_parquet(DATA / f"{n}.parquet") for n in GRAPH_FILES}
     nodes = _obj(tabs["graph_nodes"].copy()).reset_index(drop=True)
+    try:
+        reg = _registry_links()
+    except Exception as e:  # reestr fayli buzilgan bo'lsa graf baribir ishlasin
+        log.warning("registry links failed: %r", e)
+        reg = []
+    have = set(nodes["id"])
+    clu_of = dict(zip(nodes["id"], nodes["cluster"]))
+    stubs = []
+    for e in reg:
+        for k, other, nm in ((e["winner"], e["reserve"], e["names"][0]), (e["reserve"], e["winner"], e["names"][1])):
+            if k.startswith("S:") and "s:" + k[2:] not in have:
+                stubs.append(_stub_node(k[2:], nm, int(clu_of.get("s:" + other[2:], 0) or 0)))
+                have.add("s:" + k[2:])
+    if stubs:
+        nodes = pd.concat([nodes, _obj(pd.DataFrame(stubs))], ignore_index=True)
     nodes["name"] = nodes["name"].fillna("").astype(str)
     nodes["stir"] = nodes["stir"].fillna("").astype(str)
     nodes["region"] = nodes["region"].fillna("").astype(str)
@@ -153,8 +268,38 @@ def _build() -> Net:
     nodes["_mixed"] = (pr_pct + risk_val.rank(pct=True)) / 2
     pos = dict(zip(nodes["id"], range(len(nodes))))
     ntype = nodes["type"].map({t: i for i, t in enumerate(NODE_TYPES)}).fillna(-1).astype(np.int8).to_numpy()
+    alias_to_pos: dict[str, int] = {}
+    for p in np.flatnonzero(pm):
+        for k in (nodes.at[p, "alias"], nodes.at[p, "mid"]):
+            if k not in alias_to_pos or nodes.at[p, "type"] == "supplier":
+                alias_to_pos[k] = int(p)
 
     edges = _obj(tabs["graph_edges"].copy()).reset_index(drop=True)
+    edges["fields"] = ""
+    edges["lot_ids"] = ""
+    edges["reg_as_of"] = ""
+    edges["reg_source"] = ""
+    edges["cross_dir"] = ""
+
+    def node_of(k: str) -> str | None:
+        if k.startswith("S:"):
+            return "s:" + k[2:] if "s:" + k[2:] in pos else None
+        p = alias_to_pos.get(k[2:].upper())
+        return None if p is None else str(nodes.at[p, "id"])
+
+    reg_rows = []
+    for e in reg:
+        a, b = node_of(e["winner"]), node_of(e["reserve"])
+        if a and b and a != b:
+            reg_rows.append({"source": a, "target": b, "type": "registry", "directed": False, "weight": REG_WEIGHT,
+                             "count": len(e["lots"]), "amount": e["amount"], "n_red": 0, "n_scored": 0,
+                             "n_etender": len(e["lots"]), "jaccard": np.nan, "wins_source": len(e["lots"]),
+                             "wins_target": 0, "never_beat": False, "fields": ",".join(e["fields"]),
+                             "lot_ids": ",".join(e["lots"]), "reg_as_of": e.get("as_of") or "",
+                             "reg_source": "orginfo" if "registry" in e["sources"] else "agent",
+                             "cross_dir": e.get("cross_dir") or ""})
+    if reg_rows:
+        edges = pd.concat([edges, _obj(pd.DataFrame(reg_rows))], ignore_index=True)
     si = edges["source"].map(pos)
     ti = edges["target"].map(pos)
     ok = (si.notna() & ti.notna()).to_numpy()
@@ -172,11 +317,11 @@ def _build() -> Net:
 
     clusters = _obj(tabs["graph_clusters"].copy()).set_index("cluster", drop=False)
     tl = _obj(tabs["graph_timeline"].copy()).sort_values(["node_id", "month"]).reset_index(drop=True)
-    alias_to_pos: dict[str, int] = {}
-    for p in np.flatnonzero(pm):
-        for k in (nodes.at[p, "alias"], nodes.at[p, "mid"]):
-            if k not in alias_to_pos or nodes.at[p, "type"] == "supplier":
-                alias_to_pos[k] = int(p)
+    reg_pos = np.zeros(len(nodes), bool)
+    rm = etype == REG_CODE
+    reg_pos[si[rm]] = True
+    reg_pos[ti[rm]] = True
+    nodes["has_registry"] = reg_pos
     return Net(nodes, pos, ntype, edges, si, ti, etype, w, inc_ptr, inc_idx, clusters, tl,
                tl["node_id"].to_numpy(dtype=object), alias_to_pos)
 
@@ -202,10 +347,18 @@ class _Cache:
             sig.append((n, st.st_mtime_ns, st.st_size))
         return tuple(sig)
 
+    @staticmethod
+    def _extra_sig() -> tuple:
+        out = []
+        for p in (DATA / "registry.parquet", DATA / "lots.parquet", AGENT_CASES):
+            out.append((p.name, p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else (p.name, 0, 0))
+        return tuple(out)
+
     def net(self) -> Net | None:
         sig = self._signature(GRAPH_FILES)
         if sig is None:
             return None
+        sig = sig + self._extra_sig()
         if sig != self._sig:
             with self._lock:
                 if sig != self._sig:
@@ -317,7 +470,7 @@ def _edge_mask(N: Net, tset: set[str], min_weight: float) -> np.ndarray:
     tc = _codes(tset, NODE_TYPES)
     m = np.isin(N.ntype[N.si], tc) & np.isin(N.ntype[N.ti], tc)
     if min_weight > 1:
-        m &= N.w >= min_weight
+        m &= (N.w >= min_weight) | (N.etype == REG_CODE)
     return m
 
 
@@ -361,6 +514,7 @@ def _nodes_out(N: Net, keep: list[int], mask: bool, center: int | None = None) -
         "contract_amount": s["total_amount"].round(0),
         "region": _none_if_empty(s["region"]),
         "masked": s["is_person"] & mask,
+        "registry": s["has_registry"].astype(bool),
     })
     if center is not None:
         out["is_center"] = s.index == center
@@ -376,8 +530,15 @@ def _links_out(N: Net, eidx: np.ndarray, mask: bool) -> list[dict]:
         "amount": E["amount"].round(0).to_numpy(), "red": E["n_red"].astype(int).to_numpy(),
         "jaccard": E["jaccard"].round(3).astype(object).where(E["jaccard"].notna(), None).to_numpy(),
         "never_beat": E["never_beat"].astype(bool).to_numpy(),
+        "fields": [f.split(",") if f else [] for f in E["fields"].fillna("").astype(str)],
     })
-    return out.to_dict("records")
+    recs = out.to_dict("records")
+    # reestr qirrasi: manba va sana (aniq jumla uchun), cross_role yo'nalishi (source = g'olib, target = 2-o'rin)
+    for r, a, src, d in zip(recs, E["reg_as_of"].fillna("").astype(str), E["reg_source"].fillna("").astype(str),
+                            E["cross_dir"].fillna("").astype(str)):
+        if r["type"] == "registry":
+            r.update(as_of=a or None, source_name=src or None, cross_dir=d or None)
+    return recs
 
 
 def _empty(extra: dict | None = None) -> dict:
@@ -491,6 +652,32 @@ def network_view(
     return _graph_payload(N, keep, em, m, {"filters": filters, "truncated": int(cand.sum()) > len(keep)})
 
 
+@router.get("/pair")
+def pair_view(
+    a: str = Query(..., description="birinchi firma tugun idsi (s:<STIR>)"),
+    b: str = Query(..., description="ikkinchi firma tugun idsi (s:<STIR>)"),
+    per_node: int = Query(6, ge=1, le=20),
+    role: Literal["inspector", "commission"] = "inspector",
+    mask: int = Query(1, ge=0, le=1),
+    masked: Optional[int] = Query(None, ge=0, le=1),
+):
+    """Juftlik markazidagi ko'rinish (lot sahifasidagi "Ikki firmaning boshqa lotlari → Tarmoq" havolasi): ikki firma
+    markazda, har birining eng kuchli yetkazib beruvchi/buyurtmachi qo'shnilari atrofida. Reestr qirrasidan boshqa
+    qirralar (shartnoma, birga qatnashish, uzatish) — faqat kontekst."""
+    _guard(role)
+    N = net()
+    m = _is_masked(mask, masked)
+    ca, cb = _resolve(N, a), _resolve(N, b)
+    em = _edge_mask(N, set(CORE_TYPES), 1)
+    keep = [ca, cb] if ca != cb else [ca]
+    for c in (ca, cb):
+        h = _neighbour_weights(N, em, _node_mask(N, [c])).sort_values(ascending=False)
+        keep += [p for p in h.index.tolist() if p not in keep][:per_node]
+    ids = N.nodes["mid" if m else "id"]
+    return _graph_payload(N, keep, em, m, {"center": ids.iat[ca], "pair": [ids.iat[ca], ids.iat[cb]],
+                                           "truncated": False})
+
+
 @router.get("/ego/{node_id}")
 def ego(
     node_id: str,
@@ -529,7 +716,8 @@ def _partners(N: Net, c: int, mask: bool) -> pd.DataFrame:
     eidx = N.inc_idx[N.inc_ptr[c]:N.inc_ptr[c + 1]]
     if not len(eidx):
         return pd.DataFrame(columns=["nb", "edge_type", "weight", "count", "amount", "jaccard", "never_beat",
-                                     "my_wins", "direction", "label", "type", "risk_level", "oid", "cluster"])
+                                     "my_wins", "direction", "fields", "lot_ids", "label", "type", "risk_level",
+                                     "oid", "cluster"])
     E = N.edges.iloc[eidx]
     is_src = N.si[eidx] == c
     P = pd.DataFrame({
@@ -539,6 +727,8 @@ def _partners(N: Net, c: int, mask: bool) -> pd.DataFrame:
         "jaccard": E["jaccard"].to_numpy(), "never_beat": E["never_beat"].to_numpy(),
         "my_wins": np.where(is_src, E["wins_source"], E["wins_target"]),
         "direction": np.where(E["type"] == "handoff", np.where(is_src, "out", "in"), ""),
+        "fields": E["fields"].fillna("").astype(str).to_numpy(),
+        "lot_ids": E["lot_ids"].fillna("").astype(str).to_numpy(),
     })
     P = P[P["nb"] != c].sort_values(["weight", "amount"], ascending=False).reset_index(drop=True)
     nb = N.nodes.iloc[P["nb"].to_numpy()]
@@ -579,9 +769,9 @@ def _explanations(row: pd.Series, partners: pd.DataFrame, mask: bool) -> list[di
             f"Lotlarining {row['r_repeat']:.0%} i avval ham shartnoma tuzgan buyurtmachi–yetkazib beruvchi "
             f"juftligiga tegishli.")
     if row["n_handoff"] > 0:
-        txt = (f"Rad etish → zaxira g'olibga o'tish zanjirlarida {int(row['n_handoff'])} marta ishtirok etgan."
+        txt = (f"Rad etish → 2-o'rindagi firmaga o'tish zanjirlarida {int(row['n_handoff'])} marta ishtirok etgan."
                if typ == "supplier" else
-               f"Ushbu buyurtmachining {int(row['n_handoff'])} ta lotida g'olib rad etib, lot zaxira g'olibga o'tgan.")
+               f"Ushbu buyurtmachining {int(row['n_handoff'])} ta lotida g'olib rad etib, lot 2-o'rindagi firmaga o'tgan.")
         add("handoff", row["r_handoff"], txt)
     cob = partners[(partners["edge_type"] == "cobid") & (partners["count"] >= 2)]
     if typ == "supplier" and len(cob):
@@ -637,7 +827,8 @@ def node_profile(
     row = N.nodes.iloc[c]
     P = _partners(N, c, m)
     partners = []
-    for r in P.head(10).itertuples(index=False):
+    # reestr bog'lanishlari doim ro'yxatda (vazni eng katta), qolganlari vazn bo'yicha
+    for r in P.head(14).itertuples(index=False):
         item = {"id": r.oid, "type": r.type, "label": r.label, "weight": _f(r.weight), "edge_type": r.edge_type,
                 "risk_level": r.risk_level, "count": int(r.count), "amount": _f(r.amount, 0), "cluster": int(r.cluster)}
         if r.edge_type == "handoff":
@@ -645,6 +836,9 @@ def node_profile(
         if r.edge_type == "cobid":
             item["jaccard"] = _f(r.jaccard, 3)
             item["never_beat"] = bool(r.never_beat)
+        if r.edge_type == "registry":
+            item["fields"] = [f for f in r.fields.split(",") if f]
+            item["lot_ids"] = [x for x in r.lot_ids.split(",") if x]
         partners.append(item)
 
     own = int(row["cluster"])
@@ -692,6 +886,219 @@ def node_profile(
         "last_lots": _last_lots(row),
         "signals": expl,
         "explanations": texts,
+        "ladder": _ladder(row, P),
         "disclaimer": DISCLAIMER,
         "credit": CREDIT,
     }
+
+
+# ---------------------------------------------------------------- dalil zinasi
+def _plain_fields(fields: list[str]) -> list[str]:
+    out: list[str] = []
+    for f in fields:
+        t = REG_FIELDS.get(f)
+        if t and t not in out:
+            out.append(t)
+    return out
+
+
+SIGNAL_TAG = {"registry": "Bog‘liqlik (reestr)", "handoff": "Lot uzatish", "cobid": "Birga qatnashish",
+              "concentration": "Bitta buyurtmachiga bog‘liqlik"}
+STRENGTH_LABEL = {"strong": "kuchli signal", "medium": "o‘rta", "weak": "zaif — yolg‘iz o‘zi dalil emas"}
+
+
+def _cp(P: pd.DataFrame, n: int = 3) -> list[dict]:
+    """Bosiladigan hamkorlar (tugun id, nom, tur). Firma nomlari demo niqobini frontend qo'llaydi."""
+    return [{"id": str(r.oid), "label": str(r.label), "type": str(r.type)} for r in P.head(n).itertuples(index=False)]
+
+
+def _ladder(row: pd.Series, P: pd.DataFrame) -> dict:
+    """"Nega tekshirishga arziydi": dalillar kuchi bo'yicha (1) reestr, (2) lot uzatish, (3) takroriy birga
+    qatnashish, (4) bitta buyurtmachiga bog'liqlik. Har qator: nima o'lchangan (what), signal turi (tag), kuchi
+    (strength_label) va bosiladigan hamkor(lar). Ism, manzil, telefon yo'q — faqat mos maydon nomi."""
+    items: list[dict] = []
+
+    def add(key: str, rank: int, strength: str, count: int, what: str, cps: list[dict], **extra) -> None:
+        items.append({"key": key, "rank": rank, "strength": strength, "count": int(count), "tag": SIGNAL_TAG[key],
+                      "strength_label": STRENGTH_LABEL[strength], "what": what, "counterparts": cps,
+                      "label": SIGNAL_TAG[key], "short": what, "text": extra.pop("text", what), **extra})
+
+    reg = P[P["edge_type"] == "registry"] if len(P) else P
+    if len(reg):
+        fields = _plain_fields([f for x in reg["fields"] for f in str(x).split(",") if f])
+        n_lots = len({x for v in reg["lot_ids"] for x in str(v).split(",") if x})
+        add("registry", 1, "strong", len(reg),
+            f"G‘olib va 2-o‘rindagi firma reestrda bog‘liq: {', '.join(fields)} ({n_lots} lotda). Bog‘liq firma:",
+            _cp(reg), fields=fields, badge="kuchli signal",
+            text=(f"{len(reg)} ta firma bilan {n_lots} ta lotda biri g‘olib, biri 2-o‘rinda bo‘lgan. Bu belgi jurnalistlar "
+                  f"tekshirgan lotlarning 21% ida, nazorat lotlarining 1% ida bor."))
+    hand = P[P["edge_type"] == "handoff"] if len(P) else P
+    n_hand = int(row["n_handoff"]) if row["type"] == "supplier" else int(hand["count"].sum()) if len(hand) else 0
+    if n_hand > 0 or len(hand):
+        out_n = int(hand.loc[hand["direction"] == "out", "count"].sum()) if len(hand) else 0
+        in_n = int(hand.loc[hand["direction"] == "in", "count"].sum()) if len(hand) else 0
+        if row["type"] == "supplier" and len(hand):
+            what = f"Yutgan lotini rad etib boshqasiga uzatgan: {out_n} marta; rad etilgan lotni olgan: {in_n} marta. Kim bilan:"
+        elif row["type"] == "supplier":
+            what = f"Rad etish → 2-o‘rindagi firmaga o‘tish zanjirlarida {n_hand} marta qatnashgan."
+        else:
+            what = f"Bu buyurtmachining {n_hand} ta lotida g‘olib rad etgan, lot 2-o‘rindagi firmaga o‘tgan."
+        add("handoff", 2, "medium", max(n_hand, out_n + in_n), what,
+            _cp(hand.sort_values("count", ascending=False)) if len(hand) else [])
+    cob = P[(P["edge_type"] == "cobid") & (P["count"] >= 2)] if len(P) else P
+    if len(cob):
+        cob = cob.sort_values("count", ascending=False)
+        top = int(cob["count"].max())
+        add("cobid", 3, "weak", len(cob),
+            f"{len(cob)} ta firma bilan bir lotlarda 2 va undan ko‘p marta birga qatnashgan (eng ko‘pi {top} marta). Kim bilan:",
+            _cp(cob))
+    con = P[P["edge_type"] == "contract"] if len(P) else P
+    if row["type"] in CORE_TYPES and row["n_lots"] >= 3 and float(row["r_concentration"] or 0) >= 0.5 and len(con):
+        who = "buyurtmachi" if row["type"] == "supplier" else "yetkazib beruvchi"
+        pct = float(row["r_concentration"])
+        add("concentration", 4, "weak", int(round(pct * 100)),
+            f"Shartnomalarining {pct:.0%} i bitta {who} bilan:", _cp(con.sort_values(["count", "amount"], ascending=False), 1),
+            unit="%")
+    strong = any(i["key"] in ("registry", "handoff") for i in items)
+    n_con = int((P["edge_type"] == "contract").sum()) if len(P) else 0
+    n_cob = int((P["edge_type"] == "cobid").sum()) if len(P) else 0
+    note = None if strong else "Bu firmada kuchli signal yo‘q — faqat kontekst."
+    return {"items": items, "weak_only": not strong, "note": note, "contracts": n_con, "cobids": n_cob}
+
+
+@router.get("/registry")
+def registry_view(
+    per_node: int = Query(6, ge=0, le=20, description="har bir reestr firmasi uchun eng kuchli qo'shnilar soni"),
+    role: Literal["inspector", "commission"] = "inspector",
+    mask: int = Query(1, ge=0, le=1),
+    masked: Optional[int] = Query(None, ge=0, le=1),
+):
+    """Standart ko'rinish: reestrda bog'liq g'olib–zaxira firmalar va ularning bevosita qo'shnilari (1-daraja).
+    Tovar guruhi/hudud tugunlari qo'shilmaydi: faqat firma va buyurtmachilar."""
+    _guard(role)
+    N = _net_or_none()
+    if N is None:
+        return _empty({"registry_edges": 0, "registry_firms": []})
+    m = _is_masked(mask, masked)
+    em = _edge_mask(N, set(CORE_TYPES), 1)
+    reg = np.flatnonzero(N.etype == REG_CODE)
+    R = sorted(set(N.si[reg].tolist()) | set(N.ti[reg].tolist()))
+    keep = list(R)
+    kset = set(keep)
+    for c in R:
+        if not per_node:
+            break
+        eidx = N.inc_idx[N.inc_ptr[c]:N.inc_ptr[c + 1]]
+        eidx = eidx[em[eidx] & (N.etype[eidx] != REG_CODE)]
+        if not len(eidx):
+            continue
+        nb = np.where(N.si[eidx] == c, N.ti[eidx], N.si[eidx])
+        order = np.lexsort((-N.edges["amount"].to_numpy()[eidx], -N.w[eidx]))
+        added = 0
+        for p in nb[order]:
+            if added >= per_node:
+                break
+            if int(p) not in kset:
+                keep.append(int(p))
+                kset.add(int(p))
+            added += 1
+    ids = N.nodes["mid" if m else "id"].to_numpy()
+    return _graph_payload(N, keep, em, m, {"registry_edges": int(len(reg)),
+                                           "registry_firms": [str(ids[p]) for p in R], "truncated": False})
+
+
+_RINGS: dict = {"sig": None, "data": None}
+
+
+@router.get("/rings")
+def rings_info(role: Literal["inspector", "commission"] = "inspector"):
+    """Halqalar uchun oddiy izoh: halqa turi (rad etish zanjiri / birga qatnashish / aralash) va a'zolardan
+    birortasi reestrda bog'liqmi. Turi grafdagi a'zolar orasidagi haqiqiy qirralardan aniqlanadi."""
+    _guard(role)
+    N = _net_or_none()
+    gp = DATA / "groups.parquet"
+    if N is None or not gp.exists():
+        return {"rings": {}, "available": False}
+    sig = (id(N), gp.stat().st_mtime_ns)
+    if _RINGS["sig"] == sig:
+        return _RINGS["data"]
+    G = pd.read_parquet(gp, columns=["group_id", "kind", "members"])
+    out: dict[str, dict] = {}
+    reg_flag = N.nodes["has_registry"].to_numpy()
+    for g in G.itertuples(index=False):
+        try:
+            members = [k for k, _ in json.loads(g.members)]
+        except (TypeError, ValueError):
+            members = []
+        P = []
+        for k in members:
+            k = str(k)
+            nid = ("s:" + k[2:]) if k.startswith("S:") else None
+            p = N.pos.get(nid) if nid else N.alias_to_pos.get(k[2:].upper())
+            if p is not None:
+                P.append(int(p))
+        nm = _node_mask(N, P) if P else np.zeros(len(N.nodes), bool)
+        inside = nm[N.si] & nm[N.ti]
+        n_hand = int((inside & (N.etype == EDGE_TYPES.index("handoff"))).sum())
+        cob_e = inside & (N.etype == EDGE_TYPES.index("cobid"))
+        n_cob = int((cob_e & (N.edges["count"].to_numpy() >= 2)).sum())
+        reg_e = inside & (N.etype == REG_CODE)
+        reg_members = int(sum(reg_flag[p] for p in P))
+        fields = _plain_fields([f for x in N.edges.loc[reg_e, "fields"] for f in str(x).split(",") if f])
+        base = "cobid" if g.kind == "always_loser" else "refusal"
+        mixed = (base == "refusal" and n_cob > 0) or (base == "cobid" and n_hand > 0)
+        kind_plain = "mixed" if mixed else base
+        if kind_plain == "refusal":
+            text = ("Rad etish zanjiri: g'olib lotni rad etadi va lot shu guruhdagi boshqa firmaga o'tadi"
+                    + (" (zich bog'langan jamoa)." if g.kind == "community" else "."))
+        elif kind_plain == "cobid":
+            text = "Birga qatnashish: firmalar bir lotlarda qayta-qayta qatnashadi, har safar bir xil firma yutqazadi."
+        else:
+            text = "Aralash: firmalar ham lotni bir-biriga uzatadi, ham bir lotlarda qayta-qayta birga qatnashadi."
+        out[str(g.group_id)] = {"kind_plain": kind_plain, "text": text, "registry_members": reg_members,
+                                "registry_inside": int(reg_e.sum()), "registry_fields": fields,
+                                "handoff_edges": n_hand, "cobid_edges": n_cob}
+    data = {"rings": out, "available": True, "disclaimer": DISCLAIMER}
+    _RINGS.update(sig=sig, data=data)
+    return data
+
+
+@router.get("/registry-pairs")
+def registry_pairs(
+    role: Literal["inspector", "commission"] = "inspector",
+    mask: int = Query(1, ge=0, le=1),
+    masked: Optional[int] = Query(None, ge=0, le=1),
+):
+    """Reestrda bog'liq g'olib–zaxira juftliklari, dalili ko'pidan (rad etish zanjiri, takroriy birga qatnashish,
+    yuqori signalli lotlar) boshlab. Standart "firma atrofi" ko'rinishi birinchi juftlikdan boshlanadi."""
+    _guard(role)
+    N = _net_or_none()
+    if N is None:
+        return {"pairs": [], "available": False}
+    m = _is_masked(mask, masked)
+    nodes = N.nodes
+    ids = nodes["mid" if m else "id"].to_numpy()
+    labels = nodes["mlabel" if m else "name"].to_numpy()
+    cob = (N.etype == EDGE_TYPES.index("cobid")) & (N.edges["count"].to_numpy() >= 2)
+    n_cob = np.bincount(np.concatenate([N.si[cob], N.ti[cob]]), minlength=len(nodes))
+
+    def ev(p: int) -> float:
+        return (3 * (nodes.at[p, "n_handoff"] > 0) + min(int(n_cob[p]), 3) + 2 * (nodes.at[p, "red_lots"] > 0)
+                + min(int(nodes.at[p, "degree"]), 6) / 6)
+
+    out = []
+    for e in np.flatnonzero(N.etype == REG_CODE):
+        a, b = int(N.si[e]), int(N.ti[e])
+        fields = [f for f in str(N.edges.at[e, "fields"]).split(",") if f]
+        out.append({"source": str(ids[a]), "target": str(ids[b]), "source_label": str(labels[a]),
+                    "target_label": str(labels[b]), "source_type": str(nodes.at[a, "type"]),
+                    "fields": fields, "lots": int(N.edges.at[e, "count"]),
+                    "score": round(float(ev(a) + ev(b) + len(_plain_fields(fields))), 2)})
+    # most distinct match types first (founder / director / cross-role beat address-only); a shared address alone
+    # can be a business centre, so address-only pairs go last and never become the default view
+    for x in out:
+        plain = _plain_fields(x["fields"])
+        x["address_only"] = plain == ["bir manzil"]
+        x["n_types"] = len(plain)
+    out.sort(key=lambda x: (x["address_only"], -x["n_types"], -x["score"]))
+    return {"pairs": out, "available": True}

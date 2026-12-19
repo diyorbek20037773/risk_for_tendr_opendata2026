@@ -1,0 +1,83 @@
+{
+ "n_firms": 344,
+ "as_of": "2026-12-02",
+ "source": "orginfo.uz",
+ "n_known": {
+  "address": 344,
+  "phone": 341,
+  "email": 311
+ },
+ "lots": {
+  "24110012363105": {
+   "address": 2,
+   "cross_role": "both"
+  },
+  "24110012365245": {
+   "cross_role": "winner_director"
+  },
+  "24110012400868": {
+   "address": 2
+  },
+  "24120012404105": {
+   "address": 2,
+   "cross_role": "winner_director"
+  },
+  "25110012408954": {
+   "cross_role": "both"
+  },
+  "25110012414657": {
+   "address": 2,
+   "cross_role": "winner_director"
+  },
+  "25110012415515": {
+   "phone": 2,
+   "cross_role": "winner_director"
+  },
+  "25110012415501": {
+   "email": 3
+  },
+  "25110012420770": {
+   "address": 2
+  },
+  "25110012431989": {
+   "phone": 2,
+   "email": 2,
+   "cross_role": "reserve_director"
+  },
+  "25110012433739": {
+   "address": 2
+  },
+  "25120012437977": {
+   "address": 2
+  },
+  "25120012437975": {
+   "address": 2
+  },
+  "25110012441127": {
+   "phone": 2
+  },
+  "25110012443484": {
+   "address": 2
+  },
+  "25110012448451": {
+   "phone": 2
+  },
+  "25110012459925": {
+   "address": 2
+  },
+  "25111006462849": {
+   "phone": 2,
+   "cross_role": "reserve_director"
+  },
+  "26110012496181": {
+   "cross_role": "reserve_director"
+  },
+  "26110012498642": {
+   "address": 2
+  },
+  "26110012502852": {
+   "cross_role": "reserve_director"
+  }
+ },
+ "note": "Faqat sonlar: bizdagi reestr firmalaridan nechtasida shu manzil / telefon / email bor. n_known: shu maydoni ma'lum firmalar soni (chastota maxraji)."
+}

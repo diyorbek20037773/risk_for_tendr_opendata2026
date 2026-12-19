@@ -5,6 +5,7 @@ import "./index.css";
 import { RoleProvider } from "./context/RoleContext";
 import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
+import RisksIndex from "./pages/Risks";
 import Queue from "./pages/Queue";
 import { NotFound } from "./pages/Placeholders";
 import GroupPage from "./pages/Group";
@@ -23,13 +24,15 @@ createRoot(document.getElementById("root")!).render(
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route index element={<Home />} />
+            {/* inspector: reestr usuli (Risks); commission: its own home (RisksIndex routes by role) */}
+            <Route index element={<RisksIndex />} />
+            <Route path="umumiy" element={<Home />} />
             <Route path="navbat" element={<Queue />} />
             <Route path="lot/:lotId" element={<LotPage />} />
             {/* Guruhlar now live inside Tarmoq ("Halqalar"); Tahlil facts moved to Bosh sahifa */}
             <Route path="guruhlar" element={<Navigate to="/tarmoq?view=halqalar" replace />} />
             <Route path="tarmoq" element={<Suspense fallback={lazyFallback}><TarmoqPage /></Suspense>} />
-            <Route path="tahlil" element={<Navigate to="/#faktlar" replace />} />
+            <Route path="tahlil" element={<Navigate to="/umumiy#faktlar" replace />} />
             <Route path="agent" element={<Suspense fallback={lazyFallback}><AgentJurnal /></Suspense>} />
             <Route path="demo/registry" element={<DemoRegistry />} />
             <Route path="guruh/:groupId" element={<GroupPage />} />

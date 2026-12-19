@@ -54,16 +54,24 @@ function ensurePage() {
 }
 const letter = (i: number) => (i < 26 ? String.fromCharCode(65 + i) : `A${i - 25}`);
 
-/** Register page firms with explicit labels (e.g. ["SADIYA … MCHJ", "Firma A"]). Idempotent. */
-export function registerFirms(pairs: [string, string][]) {
+/**
+ * Register page firms with explicit labels (e.g. ["SADIYA … MCHJ", "Firma A"]). Idempotent.
+ * `force`: the page owns the letters (group page) — overwrite labels assigned earlier by maskName().
+ */
+export function registerFirms(pairs: [string, string][], force = false) {
   ensurePage();
   pairs.forEach(([n, l]) => {
     if (!n) return;
     const k = norm(n);
-    if (!labels.has(k)) labels.set(k, l);
+    if (force || !labels.has(k)) labels.set(k, l);
     raws.set(n.trim(), labels.get(k)!);
+    const c = n.replace(/\s+/g, " ").trim();
+    if (c !== n.trim()) raws.set(c, labels.get(k)!);
   });
 }
+
+/** Letter for the i-th firm: A…Z, then A1, A2… (never repeats, unlike i % 26). */
+export const firmLetter = (i: number) => letter(i);
 
 export function maskName(name: string | null | undefined): string {
   if (!name) return name ?? "";
@@ -77,7 +85,7 @@ export function maskName(name: string | null | undefined): string {
 }
 
 /** Legal-form words that may wrap a name in free text: MCHJ "X", "X" MChJ, OOO «X», ЧП X… */
-const FORM = String.raw`(?:MCHJ|MChJ|XK|QK|OK|ICHK|AJ|DUK|YaTT|YTT|OOO|ООО|ЧП|ИП|АО|LLC|Masuliyati cheklangan jamiyati|mas['‘’ʻ]?uliyati cheklangan jamiyati)`;
+const FORM = String.raw`(?:MCHJ|MChJ|МЧЖ|XK|QK|OK|ICHK|AJ|DUK|YaTT|YTT|OOO|ООО|ЧП|ИП|АО|LLC|Masuliyati cheklangan jamiyati|mas['‘’ʻ\x60]?uliyati cheklangan jamiyati?)`;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const FORM_RE = new RegExp(String.raw`(^|\s)${FORM}(?=\s|$)`, "gi");
 
@@ -86,16 +94,28 @@ export function maskText(text: string): string {
   if (!on || !text) return text;
   ensurePage();
   let t = text;
-  // core names (quotes and legal form stripped), longest first, so 'X MCHJ', '"X" MCHJ' and 'MCHJ X' all match
+  // 1) exact spellings first (API text reuses the very same strings), longest first
+  [...raws.entries()]
+    .filter(([raw]) => raw.length >= 4)
+    .sort((a, b) => b[0].length - a[0].length)
+    .forEach(([raw, l]) => {
+      if (t.includes(raw)) t = t.split(raw).join(l);
+    });
+  // 2) core names (quotes and legal form stripped), longest first, so 'X MCHJ', '"X" MCHJ' and 'MCHJ X' all match
   const cores = new Map<string, string>();
   for (const [raw, l] of raws) {
-    const core = raw.replace(QUOTES, " ").replace(FORM_RE, " ").trim().replace(/\s+/g, " ");
+    const core = raw
+      .replace(/mas\S?uliyati\s+cheklangan\s+jamiyati?/gi, " ")
+      .replace(QUOTES, " ")
+      .replace(FORM_RE, " ")
+      .trim()
+      .replace(/\s+/g, " ");
     if (core.length >= 4) cores.set(core, l);
   }
   [...cores.entries()]
     .sort((a, b) => b[0].length - a[0].length)
     .forEach(([core, l]) => {
-      const body = core.split(" ").map(esc).join(String.raw`[\s"'«»“”‘’]+`);
+      const body = core.split(" ").map(esc).join(String.raw`[\s"'\x60«»“”‘’ʻʼ]+`);
       const re = new RegExp(String.raw`(?:${FORM}\s+)?(?:["'«“‘]\s*)?${body}(?:\s*["'»”’])?(?:\s+${FORM})?`, "gi");
       t = t.replace(re, l);
     });

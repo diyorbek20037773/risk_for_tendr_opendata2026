@@ -1,19 +1,21 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import type { QueueItem } from "../types";
 import { clean, fmtHours, fmtInt, fmtSom, isCyrillic } from "../lib/format";
 import { regionShort } from "../lib/regions";
-import { ButtonLink, cx, FamilyIcon, RiskRing, SignalChip } from "./ui";
-import { IconDoc, IconFlag } from "./Icons";
+import { ButtonLink, cx, FamilyIcon, RiskRing } from "./ui";
+import { IconChevronDown, IconDoc, IconFlag } from "./Icons";
 import { tr } from "../lib/i18n";
 import { AgentChip, isAgentItem } from "./AgentChip";
+import { PointsStack } from "./PointsPill";
 
 /** One plain sentence: why a (possibly small) lot ranks high. The score belongs to the whole package. */
 export function whyQueued(item: QueueItem): string | null {
   const codes = item.signals.map((s) => s.code);
   const n = item.batch_size && item.batch_size > 1 ? item.batch_size : 0;
-  if (codes.includes("registry_link")) return tr("G‘olib va zahira reestrda bog‘liq");
+  if (codes.includes("registry_link")) return tr("G‘olib va 2-o‘rindagi firma reestrda bog‘liq");
   if (codes.includes("within_package_cover"))
-    return n ? tr("{n} lotli paketda zahira hamisha bir firma, narxni tushirmaydi", { n: fmtInt(n) }) : tr("Paketda zahira hamisha bir firma, narxni tushirmaydi");
+    return n ? tr("{n} lotli paketda 2-o‘rinda hamisha bir firma, narxni tushirmaydi", { n: fmtInt(n) }) : tr("Paketda 2-o‘rinda hamisha bir firma, narxni tushirmaydi");
   if (codes.includes("vat_anomaly")) return tr("Taklifda QQS g‘ayrioddiy kichik (1% dan kam)");
   if (codes.includes("near_simultaneous")) return n ? tr("{n} lotli paketda takliflar bir necha daqiqa farq bilan", { n: fmtInt(n) }) : tr("Takliflar bir necha daqiqa farq bilan topshirilgan");
   if (item.signals[0]) return item.signals[0].label;
@@ -32,9 +34,9 @@ export function TopQueueRow({ item, last }: { item: QueueItem; last?: boolean })
           "group -mx-2 flex items-center gap-3.5 rounded-2xl px-2 py-2.5 transition-colors hover:bg-white/70",
           !last && "border-b border-[#e6ebf5]",
         )}
-        aria-label={`${clean(item.title)}, ${regionShort(item.region, item.region_name)}, ${fmtSom(item.amount_som)}${item.score !== null ? `, ball ${item.score}` : ""}`}
+        aria-label={`${clean(item.title)}, ${regionShort(item.region, item.region_name)}, ${fmtSom(item.amount_som)}${item.points_total !== undefined ? `, ${item.points_total} ball` : ""}`}
       >
-        <RiskRing score={item.score} size={56} stroke={6} />
+        {item.points_total !== undefined ? <PointsStack total={item.points_total} /> : <RiskRing score={item.score} size={56} stroke={6} />}
         <div className="min-w-0 flex-1">
           <div className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink group-hover:text-primary" title={clean(item.title)}>
             <span lang="uz">{clean(item.title)}</span>
@@ -73,20 +75,60 @@ function BatchChip({ n }: { n: number }) {
   );
 }
 
-/**
- * One airy row of the /navbat list (reference: screen2-navbat-v7, right half).
- * lg+: ring | title+buyer | region/amount | stacked chips | countdown | button
- * below lg: stacked card.
- */
-/** "investigate" | "dismiss" from either `decision.action` or a status string. */
-export function decisionOf(q: QueueItem): "investigate" | "dismiss" | null {
+/** "investigate" | "info_request" | "dismiss" from either `decision.action` or a status string. */
+export function decisionOf(q: QueueItem): "investigate" | "info_request" | "dismiss" | null {
   const a = (q.decision?.action ?? q.status ?? "").toLowerCase();
+  if (a.startsWith("info_request") || a.includes("so‘ral") || a.includes("so'ral")) return "info_request";
   if (a.startsWith("investigat") || a.includes("tekshiruv")) return "investigate";
   if (a.startsWith("dismiss") || a.includes("yopil")) return "dismiss";
   return null;
 }
 
-export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
+/* ---------------- case status: Yangi → Ko‘rilmoqda → Ma’lumot so‘raldi / Tekshiruvga yuborildi / Yopildi ---------------- */
+export type CaseStatus = "new" | "viewing" | "info_request" | "investigate" | "dismiss";
+export const STATUS_ORDER: CaseStatus[] = ["new", "viewing", "info_request", "investigate", "dismiss"];
+export const STATUS_META: Record<CaseStatus, { cls: string; label: string }> = {
+  new: { cls: "bg-[#e3f6ee] text-[#11734c]", label: "Yangi" },
+  viewing: { cls: "bg-[#eef3ff] text-[#1d47b8]", label: "Ko‘rilmoqda" },
+  info_request: { cls: "bg-[#fff3dc] text-[#94530a]", label: "Ma’lumot so‘raldi" },
+  investigate: { cls: "bg-[#e7eeff] text-primary", label: "Tekshiruvga yuborildi" },
+  dismiss: { cls: "bg-[#eef1f7] text-ink-2", label: "Yopildi" },
+};
+
+/** "Ko‘rilmoqda": lots the inspector opened (this browser). Set by the lot page; a decision overrides it. */
+const VIEWED_KEY = "risk:viewed-lots";
+export function viewedLots(): Set<string> {
+  try {
+    const v = JSON.parse(localStorage.getItem(VIEWED_KEY) ?? "[]");
+    return new Set(Array.isArray(v) ? v.map(String) : []);
+  } catch {
+    return new Set();
+  }
+}
+export function markViewed(ids: string[]) {
+  try {
+    const s = viewedLots();
+    ids.forEach((id) => s.add(id));
+    localStorage.setItem(VIEWED_KEY, JSON.stringify([...s].slice(-500)));
+  } catch {
+    /* storage off: status stays "Yangi" */
+  }
+}
+export function statusOf(q: QueueItem, viewed: Set<string>): CaseStatus {
+  const d = decisionOf(q);
+  if (d) return d;
+  const ids = q.batch_lot_ids?.length ? q.batch_lot_ids : [q.lot_id];
+  return ids.some((id) => viewed.has(id)) ? "viewing" : "new";
+}
+
+/** ONE main reason for a row: what gives the points (api/points.py), else the strongest extra signal. */
+export function mainReason(item: QueueItem): string | null {
+  const r = (item as QueueItem & { points_reason?: string | null }).points_reason;
+  if (r && (item.points_total ?? 0) > 0) return r;
+  return whyQueued(item);
+}
+
+export function QueueRow({ item, status }: { item: QueueItem; rank?: number; status?: CaseStatus | null }) {
   const decided = decisionOf(item);
   const commission = item.score === null;
   const urgent = item.hours_to_contract !== null && item.hours_to_contract < 24;
@@ -94,14 +136,21 @@ export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
   const title = clean(item.title);
   const region = regionShort(item.region, item.region_name);
   const href = `/lot/${encodeURIComponent(item.lot_id)}`;
+  const reason = commission ? null : mainReason(item);
+  const st = status ?? (decided ? decided : null);
 
   return (
     <li
-      className={cx("grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-4 sm:px-5 lg:grid-cols-[56px_minmax(0,1.4fr)_minmax(0,0.68fr)_minmax(206px,1.1fr)_minmax(92px,0.5fr)_auto] lg:gap-x-5 lg:py-3.5", decided && "opacity-80")}
+      className={cx(
+        "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-4 sm:px-5 lg:grid-cols-[76px_minmax(0,1.9fr)_minmax(0,0.7fr)_minmax(92px,0.5fr)_auto] lg:gap-x-5 lg:py-3.5",
+        decided && decided !== "info_request" && "opacity-80",
+      )}
     >
-      {/* ring (or neutral doc icon for commission) */}
+      {/* open points (inspector), old ring only for payloads without points, neutral doc icon for commission */}
       <div className="self-start lg:self-center">
-        {item.score !== null ? (
+        {item.points_total !== undefined ? (
+          <PointsStack total={item.points_total} />
+        ) : item.score !== null ? (
           <RiskRing score={item.score} size={54} stroke={5} />
         ) : (
           <span className="grid size-[54px] place-items-center rounded-full bg-white/85 text-primary shadow-[inset_0_0_0_1px_#fff,0_4px_12px_-6px_rgba(25,45,110,0.35)]" aria-hidden>
@@ -110,12 +159,22 @@ export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
         )}
       </div>
 
-      {/* title + buyer + badges */}
+      {/* one main reason (next to the points) + title + buyer + badges */}
       <div className="min-w-0">
-        <div className="mb-0.5 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
-          {tr("Shartnoma predmeti")}
-          {isCyrillic(title) && <span className="rounded bg-[#eef1f7] px-1 py-px text-[10.5px] normal-case tracking-normal" title={tr("Portal tilidagi asl nom")}>{tr("asl nom")}</span>}
-        </div>
+        {reason ? (
+          <div className="mb-1 line-clamp-2 text-[13.5px] font-semibold leading-snug text-[#1d47b8]" lang="uz" title={reason}>
+            {reason}
+          </div>
+        ) : (
+          <div className="mb-0.5 flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">
+            {tr("Shartnoma predmeti")}
+            {isCyrillic(title) && (
+              <span className="rounded bg-[#eef1f7] px-1 py-px text-[10.5px] normal-case tracking-normal" title={tr("Portal tilidagi asl nom")}>
+                {tr("asl nom")}
+              </span>
+            )}
+          </div>
+        )}
         <div className="flex min-w-0 items-start gap-2">
           <Link to={href} className="line-clamp-2 text-[15px] font-bold leading-snug text-ink hover:text-primary" title={title} lang={isCyrillic(title) ? "uz-Cyrl" : "uz"}>
             {title}
@@ -129,17 +188,19 @@ export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
         <div className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted lg:line-clamp-1" title={clean(item.customer)}>
           <span lang="uz">{clean(item.customer)}</span>
         </div>
-        {(item.from_commission || decided || isAgentItem(item)) && (
+        {(item.from_commission || st || isAgentItem(item)) && (
           <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {item.from_commission && <CommissionBadge />}
-            <AgentChip item={item} />
-            {decided && (
-              <span className={cx("inline-flex rounded-full px-2 py-[3px] text-[11.5px] font-semibold leading-none", decided === "investigate" ? "bg-[#e7eeff] text-primary" : "bg-[#eef1f7] text-ink-2")}>
-                {decided === "investigate" ? "Tekshiruvga o‘tkazildi" : tr("Yopildi")}
+            {st && (
+              <span className={cx("inline-flex rounded-full px-2 py-[3px] text-[11.5px] font-semibold leading-none", STATUS_META[st].cls)} title={tr("Holat")}>
+                {tr(STATUS_META[st].label)}
               </span>
             )}
+            {item.from_commission && <CommissionBadge />}
+            {/* source only: where the row came from; it never changes the order */}
+            <AgentChip item={item} />
           </div>
         )}
+        {commission && <div className="mt-1 text-[13px] text-muted">{item.n_participants ? `${item.n_participants} ta ishtirokchi` : tr("Faktlar lot sahifasida")}</div>}
         {/* region · amount inline on small screens */}
         <div className="mt-1 text-[13px] text-ink-2 lg:hidden">
           {region} · <span className="tabular font-semibold">{fmtSom(item.amount_som)}</span>
@@ -152,26 +213,13 @@ export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
         <div className="tabular font-semibold text-ink">{fmtSom(item.amount_som)}</div>
       </div>
 
-      {/* chips */}
-      <div className="col-span-2 flex flex-wrap gap-1.5 lg:col-span-1 lg:flex-col lg:items-start">
-        {commission ? (
-          <span className="text-[13px] text-muted">{item.n_participants ? `${item.n_participants} ta ishtirokchi` : tr("Faktlar lot sahifasida")}</span>
-        ) : item.signals.length > 0 ? (
-          item.signals.slice(0, 3).map((s, i) => <SignalChip key={`${s.code}-${i}`} chip={s} />)
-        ) : (
-          <span className="text-[13px] text-muted">{tr("Signal yo‘q")}</span>
-        )}
-      </div>
-
       {/* countdown + button */}
       <div className="col-span-2 flex items-center justify-between gap-3 border-t border-white/80 pt-3 lg:contents">
         <div className="leading-tight">
           {item.hours_to_contract !== null ? (
             <>
               <div className="text-[13px] text-muted">{tr("Shartnomagacha")}</div>
-              <div className={cx("font-display text-[16px] font-bold tabular", urgent ? "text-[#c2531d]" : "text-ink")}>
-                {fmtHours(item.hours_to_contract)}
-              </div>
+              <div className={cx("font-display text-[16px] font-bold tabular", urgent ? "text-[#c2531d]" : "text-ink")}>{fmtHours(item.hours_to_contract)}</div>
             </>
           ) : (
             <div className="text-[12.5px] text-muted">{item.has_protocol ? "Bayonnoma chiqqan" : tr("Ovoz berish kutilmoqda")}</div>
@@ -185,15 +233,68 @@ export function QueueRow({ item }: { item: QueueItem; rank?: number }) {
   );
 }
 
-/** Glass container with dividers (rows are list items). */
-export function QueueList({ items }: { items: QueueItem[] }) {
-  // open cases first (stable), decided ones below
-  const sorted = [...items].sort((a, b) => Number(!!decisionOf(a)) - Number(!!decisionOf(b)));
+/** Plan threshold: rows with ≥20 open points are today's plan; the rest sit in "Keyingi lotlar". */
+export const PLAN_MIN = 20;
+const closedCase = (q: QueueItem) => {
+  const d = decisionOf(q);
+  return d === "investigate" || d === "dismiss";
+};
+/** Points first, then amount. Closed cases sink; the agent source never affects the order. */
+export const byPlan = (a: QueueItem, b: QueueItem) =>
+  Number(closedCase(a)) - Number(closedCase(b)) || (b.points_total ?? 0) - (a.points_total ?? 0) || (b.amount_som ?? 0) - (a.amount_som ?? 0);
+
+function RowList({ items, viewed }: { items: QueueItem[]; viewed?: Set<string> }) {
   return (
     <ul className="glass divide-y divide-[#e4eaf5] overflow-hidden p-1 sm:p-1.5">
-      {sorted.map((q, i) => (
-        <QueueRow key={`${q.lot_id}-${i}`} item={q} rank={i} />
+      {items.map((q, i) => (
+        <QueueRow key={`${q.lot_id}-${i}`} item={q} rank={i} status={viewed ? statusOf(q, viewed) : null} />
       ))}
     </ul>
+  );
+}
+
+/** Commission (no points): one plain list, open cases first. */
+export function QueueList({ items }: { items: QueueItem[] }) {
+  const byDecision = (a: QueueItem, b: QueueItem) => Number(!!decisionOf(a)) - Number(!!decisionOf(b));
+  return <RowList items={[...items].sort(byDecision)} />;
+}
+
+/** Inspector: today's plan (≥20 points) and the collapsed "Keyingi lotlar" with the rest. */
+export function PlanList({ plan, rest, viewed }: { plan: QueueItem[]; rest: QueueItem[]; viewed: Set<string> }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex flex-col gap-4">
+      {plan.length > 0 ? (
+        <RowList items={plan} viewed={viewed} />
+      ) : (
+        <div className="glass px-5 py-4 text-[14px] text-ink-2">{tr("Bu filtrda 20 va undan ko‘p ball olgan lot yo‘q.")}</div>
+      )}
+      {rest.length > 0 && (
+        <section aria-labelledby="next-lots">
+          <h2 id="next-lots">
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="next-lots-body"
+              className="glass flex w-full items-center gap-3 !rounded-[18px] px-4 py-3 text-left sm:px-5"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-[17px] font-bold text-ink">
+                  {tr("Keyingi lotlar")} · <span className="tabular">{rest.length}</span> {tr("ta lot")}
+                </span>
+                <span className="block text-[12.5px] text-muted">{tr("20 balldan kam: faqat qo‘shimcha signallar (narx, vaqt, ishtirok)")}</span>
+              </span>
+              <IconChevronDown size={20} className={cx("shrink-0 text-primary transition-transform", open && "rotate-180")} />
+            </button>
+          </h2>
+          {open && (
+            <div id="next-lots-body" className="mt-2">
+              <RowList items={rest} viewed={viewed} />
+            </div>
+          )}
+        </section>
+      )}
+    </div>
   );
 }

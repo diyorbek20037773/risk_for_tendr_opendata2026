@@ -8,6 +8,7 @@ import { clean, fmtInt, fmtSom, isCyrillic, uz } from "../lib/format";
 import { Button, ButtonLink, cx, EmptyState, ErrorState, GlassCard, SkeletonRows } from "../components/ui";
 import { AgentGlyph } from "../components/AgentChip";
 import { IconArrowRight, IconChart, IconDoc, IconExternal, IconLink, IconList, IconPlay, IconRefresh, IconSearch } from "../components/Icons";
+import { fixAgentWording, STEP_STATUS, stepStatus, StepStatusChip, type StepStatus } from "../components/lot/AgentSteps";
 
 /* ---------------- API types (API_CONTRACT.md §14) ---------------- */
 type Step = "watch" | "read" | "lookup" | "compare" | "score" | "queue";
@@ -93,11 +94,6 @@ const STEP: Record<Step, { label: string; icon: (p: { size?: number }) => ReactN
   compare: { label: "Solishtirish", icon: IconLink },
   score: { label: "Baholash", icon: IconChart },
   queue: { label: "Navbat qarori", icon: IconList },
-};
-const STATUS: Record<EvStatus, { label: string; tile: string; text: string }> = {
-  ok: { label: "bajarildi", tile: "bg-[#e2f5f2] text-[#16857b] ring-[#2bb3a8]/30", text: "text-ink-2" },
-  skipped: { label: "o‘tkazildi", tile: "bg-[#eef1f7] text-[#5b6785] ring-[#9aa6c2]/30", text: "text-muted" },
-  error: { label: "xato", tile: "bg-[#fdeceb] text-[#c2412f] ring-[#ec5f4f]/35", text: "text-[#a8361f]" },
 };
 const SOURCE: Record<string, string> = {
   live: "jonli manba (5 daqiqada yangilanadi)",
@@ -223,9 +219,14 @@ function AgentJurnalInspector() {
   const replay = feed?.mode === "replay";
   const credit = feed?.meta.credit || "Risk AI agent: NeoTech";
   const text = (s: string | null | undefined) => {
-    const t = uz(s ?? "");
+    const t = fixAgentWording(uz(s ?? ""));
     return masked ? t.replace(STIR_RX, "•••") : t;
   };
+  const stepCounts = useMemo(() => {
+    const c: Record<StepStatus, number> = { done: 0, missing: 0, error: 0, skipped: 0 };
+    ordered.forEach((e) => c[stepStatus(e)]++);
+    return c;
+  }, [ordered]);
   const startEv = runEvents.find((e) => e.step === "watch");
   const endEv = [...runEvents].reverse().find((e) => e.step === "queue");
 
@@ -278,7 +279,7 @@ function AgentJurnalInspector() {
           {/* run summary */}
           <section className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label={tr("Agent ishining natijasi")}>
             <SummaryCard label={tr("Tekshirilgan lotlar")} value={feed!.summary.lots_checked} hint={tr("bayonnomasi chiqqan, keshdagi lotlar")} />
-            <SummaryCard label={tr("Reestr bog‘lanishi topildi")} value={feed!.summary.links_found} hint={tr("g‘olib va zahira orginfo.uz da bog‘liq")} accent="#1fae74" />
+            <SummaryCard label={tr("Reestr bog‘lanishi topildi")} value={feed!.summary.links_found} hint={tr("g‘olib va 2-o‘rindagi firma orginfo.uz da bog‘liq")} accent="#1fae74" />
             <SummaryCard
               label={tr("Tekshiruvga tavsiya")}
               value={feed!.summary.recommended}
@@ -332,6 +333,21 @@ function AgentJurnalInspector() {
             </div>
           </div>
 
+          {/* step status legend: four plain statuses with counts */}
+          {total > 0 && (
+            <div className="-mt-1 flex flex-wrap items-center gap-1.5 text-[12.5px] text-muted" aria-label={tr("Qadamlar holati")}>
+              <span className="mr-0.5 font-semibold">{tr("Qadamlar holati")}:</span>
+              {(["done", "missing", "error", "skipped"] as StepStatus[]).map((k) => (
+                <span key={k} className="inline-flex items-center gap-1">
+                  <StepStatusChip s={k} />
+                  <span className="tabular">
+                    {fmtInt(stepCounts[k])} {tr("ta")}
+                  </span>
+                </span>
+              ))}
+            </div>
+          )}
+
           {/* timeline */}
           {total === 0 ? (
             <GlassCard>
@@ -383,27 +399,27 @@ function SummaryCard({ label, value, hint, accent = "#1f5bf0", action }: { label
   );
 }
 
-function StepTile({ ev }: { ev: AgentEvent }) {
+function StepTile({ ev, st }: { ev: AgentEvent; st: StepStatus }) {
   const I = STEP[ev.step]?.icon ?? IconDoc;
   return (
-    <span className={cx("relative z-[1] grid size-7 shrink-0 place-items-center rounded-full ring-1", STATUS[ev.status].tile)} title={`${tr(STEP[ev.step]?.label ?? ev.step)}: ${tr(STATUS[ev.status].label)}`}>
+    <span className={cx("relative z-[1] grid size-7 shrink-0 place-items-center rounded-full ring-1", STEP_STATUS[st].tile)} title={`${tr(STEP[ev.step]?.label ?? ev.step)}: ${tr(STEP_STATUS[st].label)}`}>
       <I size={14} />
     </span>
   );
 }
 
 function EventLine({ ev, text }: { ev: AgentEvent; text: (s: string | null | undefined) => string }) {
-  const st = STATUS[ev.status];
+  const s = stepStatus(ev);
   return (
     <li className="fade-up relative flex items-start gap-3 py-1.5">
-      <StepTile ev={ev} />
+      <StepTile ev={ev} st={s} />
       <div className="min-w-0 flex-1 pt-[3px]">
-        <div className="flex flex-wrap items-baseline gap-x-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="text-[12px] font-semibold uppercase tracking-wide text-faint">{tr(STEP[ev.step]?.label ?? ev.step)}</span>
-          {ev.status !== "ok" && <span className={cx("text-[11.5px] font-semibold", st.text)}>· {tr(st.label)}</span>}
+          <StepStatusChip s={s} />
           <span className="ml-auto text-[11.5px] tabular text-faint">{hhmmss(ev.ts)}</span>
         </div>
-        <p className={cx("text-[13.5px] leading-snug", st.text)} lang="uz">
+        <p className={cx("text-[13.5px] leading-snug", STEP_STATUS[s].text)} lang="uz">
           {ev.message_uz ? text(ev.message_uz) : tr("(matn maxfiylik sababli olib tashlangan)")}
         </p>
       </div>
@@ -520,7 +536,7 @@ function Parties({ c, masked }: { c: AgentCase; masked: boolean }) {
   return (
     <div className="mt-1 flex flex-wrap gap-x-3 text-[12.5px] text-muted">
       {one(tr("G‘olib"), c.winner_stir, "Firma A")}
-      {one(tr("Zahira"), c.reserve_stir, "Firma B")}
+      {one(tr("2-o‘rindagi firma"), c.reserve_stir, "Firma B")}
     </div>
   );
 }

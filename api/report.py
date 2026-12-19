@@ -35,7 +35,7 @@ FAM_COLOR = {"narx": HexColor("#E0A21F"), "ishtirok": BLUE, "vaqt": HexColor("#7
 FAM_NAME = {"narx": "Narx", "ishtirok": "Ishtirok", "vaqt": "Vaqt", "boglanish": "Bog'liqlik"}
 DISCLAIMER = ("Mazkur hujjat xavf signali bo'lib, huquqbuzarlikni tasdiqlamaydi. "
               "Yakuniy qarorni vakolatli shaxs qabul qiladi.")
-DECISION_UZ = {"investigate": "Tekshiruvga o'tkazish", "dismiss": "Asossiz deb yopish"}
+DECISION_UZ = {"investigate": "Tekshiruvga yuborish", "info_request": "Qo'shimcha ma'lumot so'rash", "dismiss": "Yopish"}
 
 W, H = A4
 M = 34                      # chekka

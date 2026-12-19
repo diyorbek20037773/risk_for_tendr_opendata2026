@@ -51,6 +51,8 @@ from app.api import agent_feed  # noqa: E402 — /api/agent/feed, /api/agent/cas
 
 app.include_router(agent_feed.router)
 from app.api.map_events import router as map_router; app.include_router(map_router)  # noqa: E402,E702 — /api/map/events
+from app.api.risks import router as risks_router; app.include_router(risks_router)  # noqa: E402,E702 — /api/risks (reestr usuli)
+from app.api import points  # noqa: E402 — ochiq ball tizimi (g'olib va 2-o'rindagi firma juftligi)
 
 
 # ====================================================================== ma'lumot
@@ -126,6 +128,69 @@ class Store:
         self.top_cases = {}
         self.item_static = {}
         self.case_rep = {}
+        _remask_individuals(self)
+
+
+def _remask_individuals(st):
+    """Maskalash javob vaqtida ham: parquet fayllar oldindan tayyorlangan, is_individual qoidasi esa keyin kengaydi
+    (ЧП / YaTT / YATT). Yakka tadbirkor nomi *_masked ustunlarida xom qolgan bo'lsa, YTT-xxxxxx taxallusiga almashadi
+    (pipeline bilan bir xil kalit -> bir xil taxallus). Fayllar o'zgarmaydi."""
+    from app.pipeline.common import PREMASKED, is_individual
+    fixed: dict[str, str] = {}
+
+    def fix(df, raw_col, masked_col, key_col):
+        if df is None or not len(df) or raw_col not in df or masked_col not in df:
+            return
+        raw = df[raw_col].astype(str).to_numpy()
+        cur = df[masked_col].astype(str).to_numpy()
+        keys = df[key_col].astype(str).to_numpy() if key_col in df else [None] * len(df)
+        out, changed = list(cur), False
+        for i, (n, m, k) in enumerate(zip(raw, cur, keys)):
+            if m == n and not PREMASKED.match(m.strip()) and is_individual(n):
+                out[i] = mask_name(n, k if k and k != "None" else None)
+                fixed[n.strip()] = out[i]
+                changed = True
+        if changed:
+            df[masked_col] = out
+
+    fix(st.L, "winner_name", "winner_masked", "winner_key")
+    fix(st.D, "winner_name", "winner_masked", "w")
+    fix(st.B, "firm", "firm_masked", "key")
+    if len(st.GE):
+        fix(st.GE, "src_name", "src_masked", "src")
+        fix(st.GE, "dst_name", "dst_masked", "dst")
+        st.GE["src_name"], st.GE["dst_name"] = st.GE["src_masked"], st.GE["dst_masked"]
+    pp = pd.read_parquet(DATA / "pairs.parquet")
+    if len(pp):
+        fix(pp, "a_name", "a_masked", "a_key")
+        fix(pp, "b_name", "b_masked", "b_key")
+        st.pairs = _Lazy(pp, "lot_id")
+    if fixed:
+        st.deals = _Lazy(st.D, "lot_id")
+        st.bids = _Lazy(st.B, "lot_id")
+        # signal matnlari (expl_mask / ev_mask) ichidagi xom nomlar
+        names = sorted(fixed, key=len, reverse=True)
+        rx = re.compile("|".join(re.escape(n) for n in names) + "|" +
+                        "|".join(re.escape(json.dumps(n, ensure_ascii=False)[1:-1]) for n in names))
+        lut = dict(fixed)
+        lut.update({json.dumps(n, ensure_ascii=False)[1:-1]: v for n, v in fixed.items()})
+        S = st.S
+        for col in ("expl_mask", "ev_mask"):
+            s = S[col].astype(str)
+            hit = s.str.contains(r"ЧП|ИП|YaTT|YATT|ЯТТ", regex=True)
+            if hit.any():
+                S.loc[hit, col] = [rx.sub(lambda m_: lut.get(m_.group(0), m_.group(0)), t) for t in s[hit]]
+        st.S_by_lot = _Lazy(S, "lot_id")
+    st.individual_alias = fixed       # xom nom -> taxallus (risks.py / registry bloki uchun)
+
+
+def mask_individual(name, key=None):
+    """Bitta nom: yakka tadbirkor bo'lsa YTT taxallusi (oldindan tayyorlangan ma'lumotdan yoki kalit bo'yicha)."""
+    from app.pipeline.common import is_individual
+    if not name or not is_individual(name):
+        return name
+    hit = getattr(store, "individual_alias", {}).get(str(name).strip()) if "store" in globals() else None
+    return hit or mask_name(name, key)
 
 
 store = Store()
@@ -208,7 +273,7 @@ def uz(text):
 
 
 def decision_status(st, lots):
-    """Holatdagi lotlar bo'yicha eng oxirgi inspektor qarori -> 'investigate' | 'dismissed' | 'open'."""
+    """Eng oxirgi inspektor qarori -> 'investigate' | 'info_request' | 'dismissed' | 'open'."""
     last = None
     for lot in lots:
         for e in st.get("decisions", {}).get(lot, []):
@@ -216,6 +281,8 @@ def decision_status(st, lots):
                 last = e
     if last is None:
         return "open"
+    if last["action"] == "info_request":
+        return "info_request"
     return "investigate" if last["action"] == "investigate" else "dismissed"
 
 
@@ -355,9 +422,11 @@ def inspector_cases(st, limit=DEFAULT_N):
     comm_ids = {bid for bid, _ in comm}
     allc = comm + [c for c in top if c[0] not in comm_ids]
     status = {bid: decision_status(st, g.lot_id.tolist()) for bid, g in allc}
-    open_comm = [c for c in comm if status[c[0]] == "open"]
-    open_top = [c for c in top if c[0] not in comm_ids and status[c[0]] == "open"]
-    decided = sorted([c for c in allc if status[c[0]] != "open"], key=lambda x: -x[1].score.max())
+    # "info_request" (qo'shimcha ma'lumot so'ralgan) — ish hali ochiq: navbatda qoladi, faqat nishon bilan
+    active = ("open", "info_request")
+    open_comm = [c for c in comm if status[c[0]] in active]
+    open_top = [c for c in top if c[0] not in comm_ids and status[c[0]] in active]
+    decided = sorted([c for c in allc if status[c[0]] not in active], key=lambda x: -x[1].score.max())
     return open_comm + open_top + decided
 
 
@@ -395,8 +464,21 @@ def merged_queue(role, region=None, sector=None, family=None, from_commission=No
                  customer=None):
     """build_queue + agent holatlari (faqat inspektor; komissiyaga hech narsa qo'shilmaydi).
     /api/queue, /api/overview (KPI "Navbatda" va top-5) va /api/map/events uchun bitta manba."""
-    return agent_feed.merge_queue(build_queue(role, region, sector, family, from_commission, masked, limit, customer),
-                                  role, masked, region, sector, family, from_commission)
+    items = agent_feed.merge_queue(build_queue(role, region, sector, family, from_commission, masked, limit, customer),
+                                   role, masked, region, sector, family, from_commission)
+    if role == "inspector":
+        items = [with_points(it) for it in items]
+    return points.fix_wording(items)
+
+
+def with_points(it):
+    """Navbat qatoriga ochiq ball (api/points.py): paketdagi eng katta ball. Faqat inspektor."""
+    best = (0, None, None)
+    for lid in it.get("batch_lot_ids") or [it["lot_id"]]:
+        t = points.lot_brief(lid)
+        if t[0] > best[0]:
+            best = t
+    return dict(it, points_total=best[0], points_band=best[1], points_reason=best[2])
 
 
 def agent_version(role):
@@ -524,11 +606,38 @@ def lot_detail(lot_id: str, role: Role = "inspector", masked: int = 1):
     if lot_id not in store.L.index and role == "inspector":
         # faqat agent topgan lot (bizning ma'lumotda yo'q): "Agent topgan lot" ko'rinishi. Komissiyaga — 404.
         only = cached(("agent_lot", lot_id, bool(masked), agent_version(role)),
-                      lambda: agent_feed.agent_only_lot(lot_id, masked), state_dep=False)
+                      lambda: _agent_only_lot(lot_id, masked), state_dep=False)
         if only is not None:
             return only
     lot_or_404(lot_id)
-    return cached(("lot", lot_id, role, bool(masked), agent_version(role)), lambda: _lot_detail(lot_id, role, masked))
+    return cached(("lot", lot_id, role, bool(masked), agent_version(role)),
+                  lambda: points.fix_wording(_lot_detail(lot_id, role, masked)))
+
+
+def _safe_registry(reg):
+    """Reestr bloki: yakka tadbirkor (YTT / ЧП / YaTT) nomi doim taxallusda (demo niqobidan qat'i nazar)."""
+    if not reg:
+        return reg
+    out = dict(reg)
+    for side in ("winner", "reserve"):
+        f = out.get(side)
+        if isinstance(f, dict) and f.get("address"):
+            # to'liq manzil (uy/xonadon) chiqmaydi: faqat viloyat va tuman/shahar qoladi
+            m = re.search(r"^(.*?\b(?:tuman|shahar)\b)", str(f["address"]))
+            f = out[side] = dict(f, address=m.group(1) if m else None)
+        if isinstance(f, dict) and f.get("name"):
+            stir = str(f.get("stir") or "")
+            masked = mask_individual(f["name"], "S:" + stir if stir else None)
+            if masked != f["name"]:
+                out[side] = dict(f, name=masked, stir=None, individual=True)
+    return out
+
+
+def _agent_only_lot(lot_id, masked):
+    out = agent_feed.agent_only_lot(lot_id, masked)
+    if out is None:
+        return None
+    return points.fix_wording(dict(out, points=points.lot_points(lot_id)))
 
 
 def batch_lots(lot_id):
@@ -578,12 +687,13 @@ def _lot_detail(lot_id, role, masked):
             continue
         audit.append(e)
         lbl = {"report": "Komissiya xabar berdi", "no_signal": "Komissiya: belgi yo'q, davom etildi",
-               "investigate": "Inspektor: tekshiruvga o'tkazildi", "dismiss": "Inspektor: asossiz deb yopildi"}
+               "investigate": "Inspektor: tekshiruvga yuborildi",
+               "info_request": "Inspektor: qo'shimcha ma'lumot so'raldi", "dismiss": "Inspektor: yopildi"}
         label = lbl.get(e["action"], e["action"])
         if e.get("package_note"):
             label += f" — {e['package_note']}"
         timeline.append(dict(at=e["at"], kind=e["role"], label=label))
-    timeline.sort(key=lambda e: e["at"] or "")
+    timeline.sort(key=lambda e: e["at"] if isinstance(e["at"], str) else "")
 
     pair_history = []
     pp = store.pairs.get(lot_id)
@@ -613,7 +723,7 @@ def _lot_detail(lot_id, role, masked):
         batch_size=int(r.batch_size),
         batch_lot_ids=batch_lots(lot_id),
         timeline=timeline, disclaimer=DISCLAIMER,
-        registry=store.registry.get(lot_id),          # faqat moslik belgilari, shaxs ismlari yo'q (faqat inspektor)
+        registry=_safe_registry(store.registry.get(lot_id)),   # moslik belgilari; YTT nomi taxallusda (faqat inspektor)
     )
     if role == "commission":
         # Komissiya: faqat ochiq faktlar. Signal kodlari, og'irliklar, oilalar, ball va inspektor jurnali yo'q.
@@ -678,6 +788,7 @@ def _lot_detail(lot_id, role, masked):
         case_status=decision_status(st, batch_lots(lot_id)),
         report_url=f"/api/lots/{lot_id}/report.pdf?role=inspector",
         ai_priority=ai_priority(r.pu_top_pct),
+        points=points.lot_points(lot_id),     # ochiq ball (faqat inspektor; komissiya tarmog'i yuqorida qaytadi)
     )
     return out
 
@@ -974,7 +1085,7 @@ def _demo_mask(detail, hist, legend):
 
 
 @app.get("/api/lots/{lot_id}/report.pdf")
-def report_pdf(lot_id: str, role: Role = "inspector", decision: Optional[Literal["investigate", "dismiss"]] = None,
+def report_pdf(lot_id: str, role: Role = "inspector", decision: Optional[Literal["investigate", "info_request", "dismiss"]] = None,
                reason: Optional[str] = None, demo: int = 0):
     if role == "commission":
         raise HTTPException(403, "Ma'lumotnoma faqat inspektor uchun.")
@@ -1083,7 +1194,7 @@ def _group_detail(group_id, m):
 
 
 class DecisionIn(BaseModel):
-    decision: Literal["investigate", "dismiss"]
+    decision: Literal["investigate", "info_request", "dismiss"]
     reason: str
 
 

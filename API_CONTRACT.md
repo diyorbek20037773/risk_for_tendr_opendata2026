@@ -110,7 +110,7 @@ interface Overview {
 | GET | `/api/queue?role=&region=&sector=&family=&from_commission=` | `QueueItem[]` (inspector: top-N; commission: o'z lotlari) |
 | GET | `/api/lots/{lot_id}?role=` | `LotDetail`. Turi v2'da beriladi: takliflar, vaqt chizig'i, juftlik tarixi, oilalar bo'yicha signallar, jurnal |
 | GET | `/api/groups/{group_id}` | `GroupDetail` (v2) |
-| POST | `/api/lots/{lot_id}/decision` | body `{decision:"investigate"\|"dismiss", reason:string}`. Sabab majburiy (≥10 belgi) |
+| POST | `/api/lots/{lot_id}/decision` | body `{decision:"investigate"\|"info_request"\|"dismiss", reason:string}`. Sabab majburiy (≥10 belgi) |
 | POST | `/api/lots/{lot_id}/commission-report` | body `{action:"report"\|"no_signal", comment?:string}`. `report` tanlansa, lot inspektor navbatiga `from_commission=true` bilan tushadi |
 
 Barcha GET so'rovlar `masked=1` ni standart deb oladi.
@@ -156,7 +156,7 @@ interface QueueItem {               // v1 maydonlari + quyidagilar
 ### 2. LotDetail
 
 ```ts
-type DecisionAction = "investigate" | "dismiss";
+type DecisionAction = "investigate" | "info_request" | "dismiss";
 type CommissionAction = "report" | "no_signal";
 
 interface Bid {
@@ -281,7 +281,7 @@ interface GroupDetail {
 | GET | `/api/groups?role=&kind=&limit=` | `GroupSummary[]` (inspektor; commission → 403) |
 | GET | `/api/methodology?role=` | `Methodology` (pastda) |
 | POST | `/api/admin/reload` | `{ok, data_as_of}`: parquet fayllarni qayta yuklaydi (demo uchun) |
-| GET | `/api/lots/{lot_id}/report.pdf?role=inspector&decision=&reason=&demo=` | `application/pdf` (A4, 1 sahifa) — Ma'lumotnoma. `role=commission` → 403. `decision` (`investigate`/`dismiss`) va `reason` ixtiyoriy; berilmasa `state.json` dagi oxirgi qaror olinadi, u ham bo'lmasa qaror bloki bo'sh qoladi. Nomlar maskalangan. `demo=1` — demo niqobi (§15): barcha yetkazib beruvchi nomlari "Firma A/B…", STIR lar chiqmaydi. Faqat agent topgan lot uchun → 404. |
+| GET | `/api/lots/{lot_id}/report.pdf?role=inspector&decision=&reason=&demo=` | `application/pdf` (A4, 1 sahifa) — Ma'lumotnoma. `role=commission` → 403. `decision` (`investigate`/`info_request`/`dismiss`) va `reason` ixtiyoriy; berilmasa `state.json` dagi oxirgi qaror olinadi, u ham bo'lmasa qaror bloki bo'sh qoladi. Nomlar maskalangan. `demo=1` — demo niqobi (§15): barcha yetkazib beruvchi nomlari "Firma A/B…", STIR lar chiqmaydi. Faqat agent topgan lot uchun → 404. |
 
 ```ts
 interface MethodologySignal {
@@ -352,12 +352,12 @@ interface CommissionLotDetail {
 }
 ```
 
-Inspektor `LotDetail` iga qo'shildi: `status_decision: "open" | "investigate" | "dismissed"`.
+Inspektor `LotDetail` iga qo'shildi: `status_decision: "open" | "investigate" | "info_request" | "dismissed"`.
 
 **Navbat.**
 - `role=commission` bo'lganda `QueueItem.signals = []` (chiplar yo'q). Har bir elementda
   `commission_action: "report" | "no_signal" | null` bor.
-- `role=inspector` bo'lganda har bir elementda `status: "open" | "investigate" | "dismissed"` bor. Bu holatdagi lotlar
+- `role=inspector` bo'lganda har bir elementda `status: "open" | "investigate" | "info_request" | "dismissed"` bor. Bu holatdagi lotlar
   bo'yicha oxirgi inspektor qarori.
 - Tartib: avval komissiyadan kelgan OCHIQ holatlar, keyin top-N dagi ochiq holatlar, eng oxirida qaror qilingan
   holatlar (ball bo'yicha). Qaror qilingan holat ro'yxatda qoladi va N ga kiradi.
@@ -439,7 +439,7 @@ JSON son bo'lib qoladi.
   birligi. Holatda 2 va undan ko'p lot bo'lsa, `AuditEntry` ga quyidagilar qo'shiladi:
   `batch_lot_ids: string[]` va `package_note: "Paket (N lot) uchun qaror"`. Bu yozuv holatdagi har bir lotning
   `audit` va `timeline` ida chiqadi.
-- Inspektor `LotDetail`: `case_status: "open" | "investigate" | "dismissed"`. U holatdagi hamma lot uchun bir xil.
+- Inspektor `LotDetail`: `case_status: "open" | "investigate" | "info_request" | "dismissed"`. U holatdagi hamma lot uchun bir xil.
   `status_decision` bilan ham bir xil. `decision` maydonida holat bo'yicha oxirgi qaror turadi.
 - `POST .../decision` javobiga qo'shildi: `batch_lot_ids` va `case_status`.
 - Komissiya inspektor qarorini ham, holat statusini ham ko'rmaydi.
@@ -928,3 +928,42 @@ Frontend `/lot/:id` uni "Agent topgan lot" ko'rinishida chizadi. `role=commissio
 **Demo niqobi** (`localStorage["risk.demoMask"]="1"`, frontend): yetkazib beruvchi nomlari "Firma A/B…", 9 xonali
 STIR lar "•••" (agent dalillari, manba havolalari, reestr kartasi); PDF uchun `report.pdf?demo=1`.
 
+
+## v2.4 — lot dalil kartasi, 3 ta qaror, juftlik Tarmog'i (2026-12-04)
+
+**Qaror turlari.** `POST /api/lots/{lot_id}/decision` endi uch qarorni qabul qiladi:
+`"investigate"` (Tekshiruvga yuborish) · `"info_request"` (Qo'shimcha ma'lumot so'rash) · `"dismiss"` (Yopish).
+Sabab hammasida majburiy (≥10 belgi, aks holda 422). `info_request` holati (`status` / `case_status` /
+`status_decision` = `"info_request"`) ish ochiq qoladi: navbatda ochiq holatlar qatorida turadi, nishon "Ma'lumot so'raldi".
+Jurnalda (`audit[]`, `timeline`) `action: "info_request"`, matn "Inspektor: qo'shimcha ma'lumot so'raldi".
+
+**`LotDetail.points` ga qo'shildi** (faqat inspektor, `api/points.py`):
+```ts
+compared: { n: 2; n_participants: number | null; text: "2 firma solishtirildi: g'olib va 2-o'rindagi firma" };
+frequency: { n_firms: number; as_of: string | null;               // bizdagi reestr firmalari (data/registry.parquet STIR lari)
+             cross_role: "winner_director" | "reserve_director" | "both" | null;
+             items: { field: "same_address_house" | "same_phone" | "same_email"; n: number; n_firms: number;
+                      shared: boolean;                              // n >= 3
+                      text: string;                                 // "bu manzil bizdagi 344 firmaning 2 tasida bor"
+                      note: string | null }[] } | null;             // n >= 3: "biznes markaz / umumiy buxgalter bo'lishi mumkin"
+registry_as_of: string | null;       // reestr olingan sana (orginfo)
+protocol_date: string | null;        // tender (bayonnoma) sanasi: reestr shu sana uchun tasdiqlanmagan
+next_step: { group: "A" | "B" | "C" | "D"; text: string } | null;   // eng kuchli mos guruh bo'yicha (A > B > C > D)
+net_pair: { a: string; b: string; url: "/tarmoq?pair=<a>,<b>" } | null;  // graf tugun idlari: s:<STIR> (YTT: s:YTT-xxxxxx)
+```
+Chastota `app/data/registry_freq.json` dan (`python -m app.pipeline.registry_freq`): faqat sonlar, xom manzil, telefon,
+email yoki xesh chiqmaydi. Moslik qoidasi reestr testi bilan bir xil (telefon/email xeshlangan, manzil normallashgan).
+
+**`GET /api/network/pair?a=&b=&role=inspector&mask=1&per_node=6`** — juftlik markazidagi graf: ikki firma va har birining
+eng kuchli yetkazib beruvchi/buyurtmachi qo'shnilari. Javob `/api/network/ego` bilan bir xil shaklda, qo'shimcha
+`pair: [a, b]`. Reestr qirralarida endi `as_of` (reestr sanasi), `source_name` (`"orginfo"` | `"agent"`) va
+`cross_dir` (`source` = g'olib: `"winner_director"` — g'olib rahbari 2-o'rindagi firmaning ta'sischisi) bor.
+Frontend aniq jumla quradi: "A rahbari = B ta'sischisi · orginfo, 02.12.2026"; boshqa qirralar kulrang uzuq, "kontekst".
+
+**Maskalash javob vaqtida.** `is_individual` (pipeline/common.py) endi `ЧП`, `YaTT`/`YATT` bilan boshlanadigan nomlarni
+ham yakka tadbirkor deb biladi. Parquet fayllar oldindan tayyorlangani uchun API ishga tushishda `*_masked` ustunlarini
+qayta tekshiradi (lots, deals, bids, pairs, group_edges, signal matnlari) va `/api/risks`, lotdagi `registry` blokida
+ham YTT taxallusini qo'yadi (demo niqobidan qat'i nazar).
+
+**`/api/risks` summary**: `data_as_of` (YYYY-MM-DD, `meta.json`) — bosh sahifadagi "… gacha yig'ilgan ma'lumot · qayta
+o'ynatish rejimi" qatori uchun. `ledger.combined` = `{case_share: 0.375, control_share: 0.063}`.

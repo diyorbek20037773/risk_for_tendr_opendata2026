@@ -19,7 +19,7 @@ export function useToast(): [ReactNode, (msg: string) => void] {
     return () => clearTimeout(t);
   }, [msg]);
   const node = (
-    <div aria-live="polite" className="no-print pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+    <div aria-live="polite" className="no-print pointer-events-none fixed inset-x-0 bottom-[148px] z-50 flex justify-center px-4 lg:bottom-6">
       {msg && (
         <div className="glass-strong fade-up flex items-center gap-2 px-4 py-3 text-[14px] font-semibold text-ink">
           <span className="grid size-6 place-items-center rounded-full bg-[#1fae74] text-white">✓</span>
@@ -240,7 +240,7 @@ export function PairFacts({ pair, letters, reserveStat, inspector }: { pair: Pai
         </ul>
         {reserveStat && (
           <p className="text-[13.5px] text-ink-2 sm:ml-auto">
-            {tr("Zahira g‘olib:")} <b className="text-ink">{reserveStat.reserve} marta</b> {tr("· Yutgan:")} <b className="text-ink">{reserveStat.wins}</b>
+            {tr("2-o‘rinda:")} <b className="text-ink">{reserveStat.reserve} marta</b> {tr("· Yutgan:")} <b className="text-ink">{reserveStat.wins}</b>
           </p>
         )}
       </div>
@@ -251,8 +251,9 @@ export function PairFacts({ pair, letters, reserveStat, inspector }: { pair: Pai
 
 /* ---------------- audit log ---------------- */
 const ACTION_UZ: Record<string, string> = {
-  investigate: "Tekshiruvga o‘tkazildi",
-  dismiss: "Asossiz deb yopildi",
+  investigate: "Tekshiruvga yuborildi",
+  info_request: "Qo‘shimcha ma’lumot so‘raldi",
+  dismiss: "Yopildi",
   report: "Qo‘mitaga xabar berildi",
   no_signal: "Belgi yo‘q, davom etildi",
 };

@@ -15,7 +15,7 @@ const FAMILY_LINE: Record<Family, string> = {
   narx: "Takliflar boshlang‘ich narxga yopishgan yoki narx tushmagan",
   ishtirok: "Firmalar doim birga qatnashadi, biri doim yutqazadi yoki lotni sherigiga uzatadi",
   vaqt: "Takliflar bir necha daqiqa farq bilan topshirilgan",
-  boglanish: "G‘olib va zahira reestrda bog‘liq (bir manzil, ta’sischi, telefon); buyurtmachida bitta firma ustun",
+  boglanish: "G‘olib va 2-o‘rindagi firma reestrda bog‘liq (bir manzil, ta’sischi, telefon); buyurtmachida bitta firma ustun",
 };
 
 /** tr("Qanday hisoblanadi?") (screen8, light). Every number comes from /api/methodology. */
@@ -257,7 +257,7 @@ function WhatWorks({ data, insp }: { data: Methodology; insp: boolean }) {
       ? [
           {
             k: "kuchli" as const,
-            title: tr("Reestr bog‘liqligi (g‘olib ↔ zahira)"),
+            title: tr("Reestr bog‘liqligi (g‘olib ↔ 2-o‘rindagi firma)"),
             text: (
               <>
                 {tr("Bir manzil, ta’sischi, direktor, telefon yoki email (orginfo.uz).")}{" "}

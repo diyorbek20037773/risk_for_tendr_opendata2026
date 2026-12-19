@@ -823,6 +823,11 @@ def main(fast=False):
         except Exception as e:  # sintetik tekshiruv asosiy natijani to'xtatmasin
             metrics["synthetic"] = dict(error=repr(e))
             log("sintetik tekshiruv xatosi:", repr(e))
+    try:                           # ochiq ball validatsiyasi (pipeline/points_validation.py)
+        from app.pipeline.points_validation import run as points_run
+        metrics["points_validation"] = points_run()
+    except Exception as e:
+        metrics["points_validation"] = dict(error=repr(e))
     (OUT / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     log(f"tayyor: {time.perf_counter() - t0:.1f} s -> {OUT}")
 

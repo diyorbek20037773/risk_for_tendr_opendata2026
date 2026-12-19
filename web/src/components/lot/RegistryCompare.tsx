@@ -95,7 +95,7 @@ export function RegistryCompare({ registry, mode, strength }: { registry: Regist
     <section aria-labelledby="reg-title" className="glass !rounded-[22px] p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="reg-title" className="font-display text-[18px] font-bold text-ink">
-          {insp ? tr("Reyestr solishtiruvi: g‘olib va zahira") : tr("Ochiq reyestr ma’lumotlari")}
+          {insp ? tr("Reyestr solishtiruvi: g‘olib va 2-o‘rindagi firma") : tr("Ochiq reyestr ma’lumotlari")}
         </h2>
         <span className={cx("rounded-full px-2.5 py-0.5 text-[13px] font-bold", insp && matched > 0 ? "bg-[#fff1e3] text-[#9a4c00]" : "bg-[#eef3ff] text-[#1d47b8]")}>
           {matched}/5 {tr("maydon mos")}
@@ -126,7 +126,7 @@ export function RegistryCompare({ registry, mode, strength }: { registry: Regist
                   {tr("G‘olib")}: {cellText(r, registry.winner, m)}
                 </span>
                 <span className="truncate">
-                  {tr("Zahira")}: {cellText(r, registry.reserve, m)}
+                  {tr("2-o‘rin")}: {cellText(r, registry.reserve, m)}
                 </span>
               </div>
             </div>

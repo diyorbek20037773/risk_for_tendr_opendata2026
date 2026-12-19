@@ -1,257 +1,261 @@
 import { useId, useMemo, useState, type MouseEvent as RMouseEvent } from "react";
-import type { GroupEdge, GroupKind } from "../types";
-import { fmtInt, fmtSom } from "../lib/format";
-import { useElementWidth, useReducedMotion } from "../lib/useAsync";
+import { useElementWidth } from "../lib/useAsync";
 import { tr } from "../lib/i18n";
 
 export interface RingFirm {
   id: string;
+  /** full display name for tooltips (already masked by the caller when Demo niqobi is on) */
   name: string;
   letter: string;
-  label: string; // display name
-  short: string; // second line on the node (≤14 chars)
+  /** the one short label drawn on the node ("Firma A" or a short public name) */
+  label: string;
 }
 
+/** One line in the small pair graph. Colours are fixed per kind; thickness never encodes "strength". */
+export interface RingLink {
+  key: string;
+  from: string;
+  to: string;
+  /** cobid: grey dashed (no direction) · handoff: blue arrow (documented winner change) · registry: purple solid */
+  kind: "cobid" | "handoff" | "registry";
+  /** number drawn on the line (lots); registry lines get a document icon instead */
+  count?: number;
+  /** tooltip title, e.g. "Birga qatnashgan · 6 lot" */
+  label: string;
+  /** tooltip second line */
+  sub?: string;
+}
+
+export const LINK_COLOR = { cobid: "#75819f", handoff: "#1f5bf0", registry: "#5b21b6" } as const;
+
+type Tip = { x: number; y: number; l: RingLink; pinned: boolean };
+
 /**
- * "Guruh halqasi": firms as glass pills on a ring; curved arrows = lots handed over (thickness = lots),
- * reciprocal pairs coral, faint dashed closed rings (cycles) with a drifting light particle.
+ * Small firm graph (≤ 8 firms): one short label per node and no overlap (the ellipse grows taller until every pill has
+ * room). Line details appear only on hover or tap; numbers on the lines are lot counts.
  */
-export function GroupRing({
-  firms,
-  edges,
-  cycles,
-  kind,
-  selected,
-  onSelect,
-}: {
-  firms: RingFirm[];
-  edges: GroupEdge[];
-  cycles: string[][]; // firm ids
-  kind: GroupKind;
-  selected: string | null;
-  onSelect: (id: string | null) => void;
-}) {
+export function GroupRing({ firms, links, selected, onSelect }: { firms: RingFirm[]; links: RingLink[]; selected: string | null; onSelect: (id: string | null) => void }) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const reduced = useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [tip, setTip] = useState<{ x: number; y: number; e: GroupEdge } | null>(null);
+  const [tip, setTip] = useState<Tip | null>(null);
   const [hoverNode, setHoverNode] = useState<string | null>(null);
   const focusNode = hoverNode ?? selected;
-  const dense = firms.length >= 6;
-  const isCobid = (e: GroupEdge) => e.type === "cobid_loss" || (!e.type && kind === "always_loser");
 
   const compact = width > 0 && width < 560;
-  const few = firms.length <= 3;
-  const height = Math.round(Math.max(few ? 240 : 320, Math.min(width * (compact ? (few ? 0.7 : 0.95) : few ? 0.5 : 0.66), few ? 380 : 560)));
-  const nodeW = compact ? 112 : 176;
-  const nodeH = compact ? 48 : 60;
+  const fs = compact ? 12.5 : 14;
+  const maxChars = compact ? 12 : 18;
+  const nodeH = compact ? 36 : 44;
+  const pad = compact ? 26 : 34;
 
-  const pos = useMemo(() => {
+  /** Ellipse layout for a given pill width; grows the vertical radius until no two pills overlap. */
+  const layout = (nodeW: number) => {
+    const m = new Map<string, [number, number]>();
     const n = firms.length;
     const cx = width / 2;
-    const cy = height / 2;
-    const R = Math.max(60, Math.min(cx - nodeW / 2 - 8, cy - nodeH / 2 - 14));
-    const m = new Map<string, [number, number]>();
-    if (n === 2) {
-      // side by side with a curved edge between them
-      const dx = Math.min(R * 1.1, width / 2 - nodeW / 2 - 12);
-      m.set(firms[0].id, [cx - dx, cy]);
-      m.set(firms[1].id, [cx + dx, cy]);
-      return m;
+    if (n <= 1) {
+      const h = nodeH + pad * 2 + 40;
+      firms.forEach((f) => m.set(f.id, [cx, h / 2]));
+      return { pos: m, height: h, ry: 0 };
     }
+    if (n === 2) {
+      const h = nodeH + pad * 2 + 90;
+      const dx = Math.max(nodeW / 2 + 20, Math.min(width / 2 - nodeW / 2 - 8, 220));
+      m.set(firms[0].id, [cx - dx, h / 2]);
+      m.set(firms[1].id, [cx + dx, h / 2]);
+      return { pos: m, height: h, ry: 0 };
+    }
+    const rx = Math.max(nodeW / 2, width / 2 - nodeW / 2 - 6);
+    const gapX = nodeW + 10;
+    const gapY = nodeH + 12;
+    const minRy = compact ? 80 : n <= 4 ? 110 : 140;
+    let best = { ry: Infinity, off: 0 };
+    for (const off of [0, Math.PI / n]) {
+      for (let ry = minRy; ry <= 640; ry += 4) {
+        const pts = firms.map((_, i) => {
+          const a = -Math.PI / 2 + off + (i / n) * Math.PI * 2;
+          return [rx * Math.cos(a), ry * Math.sin(a)];
+        });
+        let ok = true;
+        for (let i = 0; i < n && ok; i++)
+          for (let j = i + 1; j < n && ok; j++) if (Math.abs(pts[i][0] - pts[j][0]) < gapX && Math.abs(pts[i][1] - pts[j][1]) < gapY) ok = false;
+        if (ok) {
+          if (ry < best.ry) best = { ry, off };
+          break;
+        }
+      }
+    }
+    if (!Number.isFinite(best.ry)) best = { ry: 9999, off: 0 };
+    const ry = Math.min(best.ry, 640);
+    const h = Math.round(2 * ry + nodeH + pad * 2);
     firms.forEach((f, i) => {
-      // n=3 → triangle; ellipse stretched horizontally to use the card width
-      const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      const rx = Math.min(width / 2 - nodeW / 2 - 8, R * 1.35);
-      m.set(f.id, [cx + rx * Math.cos(a), cy + R * Math.sin(a)]);
+      const a = -Math.PI / 2 + best.off + (i / n) * Math.PI * 2;
+      m.set(f.id, [cx + rx * Math.cos(a), h / 2 + ry * Math.sin(a)]);
     });
-    return m;
-  }, [firms, width, height, nodeW, nodeH]);
-
-  const maxLots = Math.max(1, ...edges.map((e) => e.lots));
-  const geom = useMemo(
-    () =>
-      edges
-        .filter((e) => e.lots > 0 && pos.has(e.from) && pos.has(e.to))
-        .map((e, i) => {
-          const p1 = pos.get(e.from)!;
-          const p2 = pos.get(e.to)!;
-          const dx = p2[0] - p1[0];
-          const dy = p2[1] - p1[1];
-          const len = Math.hypot(dx, dy) || 1;
-          // route edges OUTSIDE the ring: normal points away from the ring centre; the reverse
-          // direction of a reciprocal pair gets a wider bend so the two arrows never overlap
-          let nx = dy / len;
-          let ny = -dx / len;
-          const mx0 = (p1[0] + p2[0]) / 2 - width / 2;
-          const my0 = (p1[1] + p2[1]) / 2 - height / 2;
-          if (nx * mx0 + ny * my0 < 0) {
-            nx = -nx;
-            ny = -ny;
-          }
-          const twin = edges.some((o) => o.from === e.to && o.to === e.from);
-          const second = twin && e.from > e.to;
-          const bend = firms.length === 2 ? len * 0.45 + 20 : len * 0.14 + (compact ? 8 : 14) + (second ? (compact ? 16 : 26) : 0);
-          const c: [number, number] = [(p1[0] + p2[0]) / 2 + nx * bend, (p1[1] + p2[1]) / 2 + ny * bend];
-          const trim = (p: [number, number], toward: [number, number], extra: number): [number, number] => {
-            const ux = toward[0] - p[0];
-            const uy = toward[1] - p[1];
-            const l = Math.hypot(ux, uy) || 1;
-            const hw = nodeW / 2;
-            const hh = nodeH / 2;
-            const r = Math.min(Math.abs(hw / ((ux / l) || 1e-6)), Math.abs(hh / ((uy / l) || 1e-6))) + extra;
-            return [p[0] + (ux / l) * r, p[1] + (uy / l) * r];
-          };
-          // offset parallel / reciprocal edges so arrowheads never sit on top of each other
-          const off = compact ? 4 : 6;
-          const a0 = trim(p1, c, 4);
-          const b0 = trim(p2, c, 9);
-          const a: [number, number] = [a0[0] + nx * off, a0[1] + ny * off];
-          const b: [number, number] = [b0[0] + nx * off, b0[1] + ny * off];
-          const d = `M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${c[0].toFixed(1)},${c[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
-          const side = compact ? 10 : 16; // keep the bubble beside the edge, not on it
-          const mid: [number, number] = [0.25 * a[0] + 0.5 * c[0] + 0.25 * b[0] + nx * side, 0.25 * a[1] + 0.5 * c[1] + 0.25 * b[1] + ny * side];
-          const w = (compact ? 1.2 : 1.6) + (e.lots / maxLots) * (compact ? 2.6 : 4.2);
-          return { e, i, d, mid, w };
-        }),
-    [edges, pos, nodeW, nodeH, compact, maxLots],
-  );
-
-  const touches = (e: GroupEdge) => !focusNode || e.from === focusNode || e.to === focusNode;
-  // dense rings: only the strong (>=2 lots) links until a firm is hovered / selected
-  const visible = (e: GroupEdge) => (focusNode ? true : !dense || e.lots >= 2);
-  const tipAt = (ev: RMouseEvent, e: GroupEdge) => {
-    const box = (ev.currentTarget as Element).closest("[data-ring]")?.getBoundingClientRect();
-    if (box) setTip({ x: ev.clientX - box.left, y: ev.clientY - box.top, e });
+    return { pos: m, height: h, ry: best.ry };
   };
-  const letter = (id: string) => firms.find((f) => f.id === id)?.letter ?? "?";
+
+  // try the full short label, then a shorter one, then letter-only nodes: take the first that fits without overlap
+  const { labels, nodeW, pos, height } = useMemo(() => {
+    const maxRy = compact ? 230 : 260;
+    let pick: { labels: Map<string, string>; nodeW: number; pos: Map<string, [number, number]>; height: number } | null = null;
+    for (const chars of [maxChars, 9, 0]) {
+      const labels = new Map(firms.map((f) => [f.id, chars ? truncate(f.label, chars) : ""]));
+      const longest = chars ? Math.max(4, ...[...labels.values()].map((t) => t.length)) : 0;
+      const w = chars ? Math.min(Math.max(80, Math.round(nodeH + longest * fs * 0.64 + 14)), width > 0 ? Math.max(80, width / 2 - 10) : 200) : nodeH;
+      const l = layout(w);
+      pick = { labels, nodeW: w, pos: l.pos, height: l.height };
+      if (l.ry <= maxRy) break;
+    }
+    return pick!;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [firms, width, nodeH, pad, compact, maxChars, fs]);
+
+  const geom = useMemo(() => {
+    const placed: [number, number][] = [];
+    return links
+      .filter((l) => pos.has(l.from) && pos.has(l.to) && l.from !== l.to)
+      .map((l) => {
+        const p1 = pos.get(l.from)!;
+        const p2 = pos.get(l.to)!;
+        const dx = p2[0] - p1[0];
+        const dy = p2[1] - p1[1];
+        const len = Math.hypot(dx, dy) || 1;
+        let nx = dy / len;
+        let ny = -dx / len;
+        const mx0 = (p1[0] + p2[0]) / 2 - width / 2;
+        const my0 = (p1[1] + p2[1]) / 2 - height / 2;
+        if (nx * mx0 + ny * my0 < 0) {
+          nx = -nx;
+          ny = -ny;
+        }
+        // registry: straight; co-bid: slight bend; hand-offs bend more (the reverse direction even more)
+        const twin = l.kind === "handoff" && links.some((o) => o.kind === "handoff" && o.from === l.to && o.to === l.from);
+        const second = twin && l.from > l.to;
+        const bend = l.kind === "registry" ? 0 : l.kind === "cobid" ? len * 0.06 + 4 : len * 0.12 + (compact ? 10 : 16) + (second ? (compact ? 14 : 22) : 0);
+        const c: [number, number] = [
+          Math.min(width - 4, Math.max(4, (p1[0] + p2[0]) / 2 + nx * bend)),
+          Math.min(height - 4, Math.max(4, (p1[1] + p2[1]) / 2 + ny * bend)),
+        ];
+        const trim = (p: [number, number], toward: [number, number], extra: number): [number, number] => {
+          const ux = toward[0] - p[0];
+          const uy = toward[1] - p[1];
+          const ll = Math.hypot(ux, uy) || 1;
+          const r = Math.min(Math.abs(nodeW / 2 / (ux / ll || 1e-6)), Math.abs(nodeH / 2 / (uy / ll || 1e-6))) + extra;
+          return [p[0] + (ux / ll) * r, p[1] + (uy / ll) * r];
+        };
+        const a = trim(p1, bend ? c : p2, 3);
+        const b = trim(p2, bend ? c : p1, l.kind === "handoff" ? 8 : 3);
+        const d = `M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${c[0].toFixed(1)},${c[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+        // badge position on the curve: middle first, then a third / two thirds, avoiding earlier badges
+        const at = (t: number): [number, number] => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
+        let mid = at(0.5);
+        for (const t of [0.5, 0.36, 0.64, 0.28, 0.72]) {
+          const q = at(t);
+          if (!placed.some(([x, y]) => Math.abs(x - q[0]) < 26 && Math.abs(y - q[1]) < 22)) {
+            mid = q;
+            break;
+          }
+        }
+        placed.push(mid);
+        return { l, d, mid };
+      });
+  }, [links, pos, nodeW, nodeH, compact, width, height]);
+
+  const touches = (l: RingLink) => !focusNode || l.from === focusNode || l.to === focusNode;
+  const placeTip = (ev: RMouseEvent, l: RingLink, pinned: boolean) => {
+    const box = (ev.currentTarget as Element).closest("[data-ring]")?.getBoundingClientRect();
+    if (box) setTip({ x: ev.clientX - box.left, y: ev.clientY - box.top, l, pinned });
+  };
   const P = (s: string) => `${uid}${s}`;
+  const activeKey = tip?.l.key ?? null;
+  const order = { cobid: 0, handoff: 1, registry: 2 } as const;
 
   return (
-    <div ref={ref} data-ring className="relative w-full select-none" style={{ height: width ? height : 420 }} onMouseLeave={() => setTip(null)}>
+    <div ref={ref} data-ring className="relative w-full select-none" style={{ height: width ? height : 320 }} onMouseLeave={() => setTip((t) => (t?.pinned ? t : null))}>
       {width > 0 && (
-        <svg width={width} height={height} className="block overflow-visible" role="img" aria-label={`Guruh halqasi: ${firms.length} ta firma, ${edges.length} ta yo‘nalish`}>
+        <svg width={width} height={height} className="block" role="img" aria-label={`Sxema: ${firms.length} ta firma, ${links.length} ta chiziq`}>
           <defs>
-            {(["blue", "coral"] as const).map((k) => (
-              <marker key={k} id={P(k)} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 L2.5,5 Z" fill={k === "blue" ? "#2f6bff" : "#ec5f4f"} />
-              </marker>
-            ))}
-            <linearGradient id={P("gb")} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#7aa6ff" />
-              <stop offset="1" stopColor="#2f6bff" />
-            </linearGradient>
-            <linearGradient id={P("gc")} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#f7a562" />
-              <stop offset="1" stopColor="#ec5f4f" />
-            </linearGradient>
-            <filter id={P("glow")} x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="3" />
-            </filter>
+            <marker id={P("arrow")} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 L2.5,5 Z" fill={LINK_COLOR.handoff} />
+            </marker>
             <filter id={P("node")} x="-20%" y="-30%" width="140%" height="180%">
-              <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor="#1d2f6b" floodOpacity=".18" />
+              <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#1d2f6b" floodOpacity=".16" />
             </filter>
           </defs>
 
-          {/* faint dashed closed rings (cycles) */}
-          {cycles.slice(0, 8).map((cyc, ci) => {
-            const pts = cyc.map((id) => pos.get(id)).filter((p): p is [number, number] => !!p);
-            if (pts.length < 2) return null;
-            const d = `M${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L")} Z`;
-            return (
-              <g key={ci} pointerEvents="none">
-                <path d={d} fill="none" stroke="#8fb0ff" strokeOpacity=".35" strokeWidth="1.2" strokeDasharray="3 6" />
-                {!reduced && (
-                  <circle r="2.6" fill="#fff" opacity=".9">
-                    <animateMotion dur={`${7 + ci * 1.3}s`} repeatCount="indefinite" path={d} />
-                  </circle>
-                )}
-              </g>
-            );
-          })}
+          <rect width={width} height={height} fill="transparent" onClick={() => setTip(null)} />
 
-          {/* edges */}
-          {geom.map(({ e, i, d, w }) => {
-            if (!visible(e)) return null;
-            const coral = e.reciprocal;
-            const on = touches(e);
-            const dash = isCobid(e) ? "7 6" : undefined;
-            return (
-              <g key={i} opacity={on ? 1 : 0.18} style={{ transition: "opacity .2s" }}>
-                <path d={d} fill="none" stroke={coral ? "#ec5f4f" : "#2f6bff"} strokeOpacity=".1" strokeWidth={w + 6} strokeLinecap="round" pointerEvents="none" />
-                <path d={d} fill="none" stroke={`url(#${P(coral ? "gc" : "gb")})`} strokeWidth={w} strokeLinecap="round" strokeDasharray={dash} markerEnd={`url(#${P(coral ? "coral" : "blue")})`} pointerEvents="none" />
-                {!reduced && on && (
-                  <circle r={Math.max(2.2, w * 0.42)} fill="#fff" pointerEvents="none">
-                    <animateMotion dur={`${2.2 + (i % 4) * 0.35}s`} begin={`${-(i * 0.45)}s`} repeatCount="indefinite" path={d} />
-                  </circle>
-                )}
-                <path d={d} fill="none" stroke="transparent" strokeWidth={Math.max(14, w + 10)} className="cursor-help" onMouseMove={(ev) => tipAt(ev, e)} onMouseLeave={() => setTip(null)} />
-              </g>
-            );
-          })}
+          {[...geom]
+            .sort((x, y) => order[x.l.kind] - order[y.l.kind])
+            .map(({ l, d, mid }) => {
+              const on = activeKey ? activeKey === l.key : touches(l);
+              const col = LINK_COLOR[l.kind];
+              return (
+                <g key={l.key} opacity={on ? 1 : 0.2} style={{ transition: "opacity .2s" }}>
+                  {activeKey === l.key && <path d={d} fill="none" stroke={col} strokeOpacity=".18" strokeWidth={10} strokeLinecap="round" pointerEvents="none" />}
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={col}
+                    strokeWidth={l.kind === "registry" ? 3 : l.kind === "handoff" ? 2 : 1.8}
+                    strokeLinecap="round"
+                    strokeDasharray={l.kind === "cobid" ? "6 5" : undefined}
+                    markerEnd={l.kind === "handoff" ? `url(#${P("arrow")})` : undefined}
+                    pointerEvents="none"
+                  />
+                  {l.kind === "registry" ? (
+                    <g transform={`translate(${mid[0] - 11} ${mid[1] - 11})`} pointerEvents="none">
+                      <circle cx={11} cy={11} r={11} fill="#fff" stroke={col} strokeWidth={1.5} />
+                      <path d="M7.5 5.5h5l3 3v8h-8z M12.5 5.5v3h3" fill="none" stroke={col} strokeWidth={1.4} strokeLinejoin="round" />
+                    </g>
+                  ) : (
+                    l.count != null && (
+                      <g pointerEvents="none">
+                        <rect x={mid[0] - 11} y={mid[1] - 9} width={22} height={18} rx={9} fill="#fff" stroke={col} strokeOpacity=".5" />
+                        <text x={mid[0]} y={mid[1] + 4} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={l.kind === "handoff" ? "#1846d1" : "#3d4866"}>
+                          {l.count}
+                        </text>
+                      </g>
+                    )
+                  )}
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="transparent"
+                    strokeWidth={18}
+                    className="cursor-pointer"
+                    onMouseMove={(ev) => {
+                      if (!tip?.pinned) placeTip(ev, l, false);
+                    }}
+                    onMouseLeave={() => setTip((t) => (t?.pinned ? t : null))}
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      if (tip?.pinned && tip.l.key === l.key) setTip(null);
+                      else placeTip(ev, l, true);
+                    }}
+                  />
+                </g>
+              );
+            })}
 
-          {/* lot pills */}
-          {(() => {
-            const placed: [number, number][] = [];
-            return geom
-              .slice()
-              .sort((a, b) => b.e.lots - a.e.lots)
-              .filter(({ e, mid }) => {
-                if (!visible(e)) return false;
-                if (geom.length > 8 && e.lots < 2 && !(focusNode && touches(e))) return false;
-                if (placed.some(([x, y]) => Math.abs(x - mid[0]) < 62 && Math.abs(y - mid[1]) < 22)) return false;
-                placed.push(mid);
-                return true;
-              });
-          })().map(({ e, i, mid }) => {
-            const label = isCobid(e) ? `${e.lots} marta birga · ${letter(e.from)} yutgan` : `${e.lots} ta lot`;
-            const w = label.length * (compact ? 6.2 : 7.2) + 16;
-            const h = compact ? 20 : 24;
-            return (
-              <g key={`l${i}`} pointerEvents="none" opacity={touches(e) ? 1 : 0.2}>
-                <rect x={mid[0] - w / 2} y={mid[1] - h / 2} width={w} height={h} rx={h / 2} fill={e.reciprocal ? "#fdecea" : "#fff"} fillOpacity=".95" stroke="#fff" />
-                <text x={mid[0]} y={mid[1] + (compact ? 4 : 4.5)} textAnchor="middle" fontSize={compact ? 11 : 12.5} fontWeight={700} fill={e.reciprocal ? "#b2392b" : "#1d47b8"}>
-                  {label}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* one explanatory callout on the strongest reciprocal hand-over */}
-          {(() => {
-            const g = geom.filter(({ e }) => e.reciprocal && !isCobid(e) && visible(e)).sort((x, y) => y.e.lots - x.e.lots)[0];
-            if (!g || compact) return null;
-            const label = "rad etdi → zahira g‘olibga o‘tdi";
-            const w = label.length * 7 + 26;
-            const x = Math.min(Math.max(g.mid[0] - w / 2, 6), width - w - 6);
-            const y = Math.max(6, g.mid[1] - 58);
-            return (
-              <g pointerEvents="none">
-                <path d={`M${g.mid[0]},${g.mid[1] - 14} L${g.mid[0]},${y + 30}`} stroke="#ec5f4f" strokeWidth="1.4" strokeDasharray="2 3" />
-                <rect x={x} y={y} width={w} height={30} rx={15} fill="#fff" fillOpacity=".96" stroke="#f6c4bc" filter={`url(#${P("node")})`} />
-                <text x={x + w / 2} y={y + 19.5} textAnchor="middle" fontSize="13" fontWeight={700} fill="#13234b">
-                  {label}
-                </text>
-              </g>
-            );
-          })()}
-
-          {/* nodes */}
           {firms.map((f) => {
             const p = pos.get(f.id);
             if (!p) return null;
             const sel = selected === f.id;
-            const hot = edges.some((e) => e.reciprocal && (e.from === f.id || e.to === f.id));
+            const r = nodeH / 2 - 5;
             return (
               <g
                 key={f.id}
-                transform={`translate(${p[0] - nodeW / 2} ${p[1] - nodeH / 2})`}
+                transform={`translate(${(p[0] - nodeW / 2).toFixed(1)} ${(p[1] - nodeH / 2).toFixed(1)})`}
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
                 aria-pressed={sel}
                 aria-label={`${f.label}: lotlarni filtrlash`}
-                onClick={() => onSelect(sel ? null : f.id)}
+                onClick={() => {
+                  setTip(null);
+                  onSelect(sel ? null : f.id);
+                }}
                 onMouseEnter={() => setHoverNode(f.id)}
                 onMouseLeave={() => setHoverNode(null)}
                 onFocus={() => setHoverNode(f.id)}
@@ -264,36 +268,68 @@ export function GroupRing({
                 }}
               >
                 <title>{f.name}</title>
-                <rect x={-4} y={-4} width={nodeW + 8} height={nodeH + 8} rx={(nodeH + 8) / 2} fill={hot ? "#ffd9d2" : "#cfdcff"} opacity=".45" filter={`url(#${P("glow")})`} />
-                <rect width={nodeW} height={nodeH} rx={nodeH / 2} fill={hot ? "#fff6f4" : "#fff"} fillOpacity=".94" stroke={sel ? "#1f5bf0" : "#fff"} strokeWidth={sel ? 2.5 : 1.5} filter={`url(#${P("node")})`} />
-                <circle cx={nodeH / 2} cy={nodeH / 2} r={nodeH / 2 - 7} fill={hot ? "#fdecea" : "#e7eeff"} />
-                <text x={nodeH / 2} y={nodeH / 2 + (compact ? 4.5 : 6)} textAnchor="middle" fontSize={compact ? 13 : 17} fontWeight={800} fill={hot ? "#b2392b" : "#1f5bf0"} style={{ fontFamily: "var(--font-display)" }}>
+                <rect width={nodeW} height={nodeH} rx={nodeH / 2} fill="#fff" fillOpacity=".97" stroke={sel ? "#1f5bf0" : "#e3e9f6"} strokeWidth={sel ? 2.5 : 1.2} filter={`url(#${P("node")})`} />
+                <circle cx={nodeH / 2} cy={nodeH / 2} r={r} fill="#e7eeff" />
+                <text x={nodeH / 2} y={nodeH / 2 + fs * 0.36} textAnchor="middle" fontSize={f.letter.length > 1 ? fs - 3 : fs} fontWeight={800} fill="#1f5bf0" style={{ fontFamily: "var(--font-display)" }}>
                   {f.letter}
                 </text>
-                <text x={nodeH - 4} y={nodeH / 2 - (compact ? 2 : 3)} fontSize={compact ? 12 : 14.5} fontWeight={800} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
-                  Firma {f.letter}
-                </text>
-                <text x={nodeH - 4} y={nodeH / 2 + (compact ? 11 : 14)} fontSize={compact ? 10 : 12} fontWeight={600} fill="#4b5878">
-                  {truncate(f.short, compact ? 10 : 14)}
+                <text x={nodeH + 2} y={nodeH / 2 + fs * 0.36} fontSize={fs} fontWeight={700} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
+                  {labels.get(f.id)}
                 </text>
               </g>
             );
           })}
         </svg>
       )}
-      {width > 0 && dense && !focusNode && edges.some((e) => e.lots < 2) && (
-        <p className="pointer-events-none absolute bottom-1 left-2 text-[12.5px] text-muted">{tr("1 lotlik bog‘lanishlar yashirilgan — firma ustiga olib boring")}</p>
-      )}
       {tip && (
-        <div className="glass-strong pointer-events-none absolute z-20 w-[240px] px-4 py-3 text-[13px] leading-relaxed text-ink" style={{ left: Math.min(Math.max(6, tip.x + 14), width - 246), top: Math.min(tip.y + 12, height - 110) }} role="tooltip">
-          <div className="font-display text-[14px] font-bold">
-            {letter(tip.e.from)} → {letter(tip.e.to)} · {fmtInt(tip.e.lots)} ta lot
+        <div
+          className="glass-strong absolute z-20 w-[min(250px,calc(100%-12px))] px-4 py-3 text-[13px] leading-relaxed text-ink"
+          style={{ left: Math.min(Math.max(6, tip.x + 14), Math.max(6, width - 256)), top: Math.max(4, Math.min(tip.y + 12, height - 110)), pointerEvents: tip.pinned ? "auto" : "none" }}
+          role="tooltip"
+        >
+          <div className="font-display text-[14px] font-bold" style={{ color: tip.l.kind === "registry" ? LINK_COLOR.registry : undefined }}>
+            {tip.l.label}
           </div>
-          <div className="text-ink-2">{isCobid(tip.e) ? `${tip.e.lots} marta birga qatnashgan · ${letter(tip.e.from)} yutgan` : "rad etdi → zahira g‘olibga o‘tdi"}</div>
-          <div className="text-ink-2">{fmtSom(tip.e.amount_som)}</div>
-          {tip.e.reciprocal && <div className="mt-1 text-[12px] font-semibold text-[#b2392b]">{tr("ikki tomonlama")}</div>}
+          {tip.l.sub && <div className="text-ink-2">{tip.l.sub}</div>}
+          {tip.pinned && (
+            <button type="button" onClick={() => setTip(null)} className="mt-1 text-[12.5px] font-semibold text-primary hover:underline">
+              {tr("Yopish")}
+            </button>
+          )}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Legend for the small pair graph (same words as the Tarmoq legend). */
+export function RingLegend({ kinds }: { kinds: RingLink["kind"][] }) {
+  const has = new Set(kinds);
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1.5 px-2 text-[12.5px] text-ink-2">
+      {has.has("registry") && (
+        <span className="flex items-center gap-1.5">
+          <span className="h-[3px] w-6 rounded-full" style={{ background: LINK_COLOR.registry }} /> {tr("Binafsha chiziq — reestr maydoni mos")}
+        </span>
+      )}
+      {has.has("cobid") && (
+        <span className="flex items-center gap-1.5">
+          <svg width="24" height="6" aria-hidden>
+            <line x1="1" y1="3" x2="23" y2="3" stroke={LINK_COLOR.cobid} strokeWidth="2" strokeDasharray="5 4" />
+          </svg>
+          {tr("Punktir — bir lotda qatnashish")}
+        </span>
+      )}
+      {has.has("handoff") && (
+        <span className="flex items-center gap-1.5">
+          <svg width="26" height="10" aria-hidden>
+            <line x1="1" y1="5" x2="19" y2="5" stroke={LINK_COLOR.handoff} strokeWidth="2" />
+            <polygon points="18,1 25,5 18,9" fill={LINK_COLOR.handoff} />
+          </svg>
+          {tr("Ko‘k strelka — hujjatdagi natija o‘zgarishi")}
+        </span>
+      )}
+      <span className="text-muted">{tr("Raqam — lotlar soni. Chiziqni bosing — tafsilot.")}</span>
     </div>
   );
 }
