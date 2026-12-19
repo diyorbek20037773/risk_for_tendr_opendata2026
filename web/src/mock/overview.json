@@ -1,0 +1,476 @@
+{
+  "data_as_of": "2026-12-01",
+  "kpis": {
+    "new_protocols_today": 140,
+    "new_protocols_delta_pct": 12,
+    "queue_size": 20,
+    "watch_amount_som": 1250000000000,
+    "commission_reports": 3
+  },
+  "regions": [
+    {
+      "code": "UZ-QR",
+      "name": "Qoraqalpog‘iston",
+      "deals": 168,
+      "low_comp_share": 0.214,
+      "queue_count": 1,
+      "risky_count": 12
+    },
+    {
+      "code": "UZ-XO",
+      "name": "Xorazm",
+      "deals": 142,
+      "low_comp_share": 0.198,
+      "queue_count": 1,
+      "risky_count": 18
+    },
+    {
+      "code": "UZ-NW",
+      "name": "Navoiy",
+      "deals": 131,
+      "low_comp_share": 0.176,
+      "queue_count": 0,
+      "risky_count": 14
+    },
+    {
+      "code": "UZ-BU",
+      "name": "Buxoro",
+      "deals": 176,
+      "low_comp_share": 0.189,
+      "queue_count": 1,
+      "risky_count": 20
+    },
+    {
+      "code": "UZ-SA",
+      "name": "Samarqand",
+      "deals": 263,
+      "low_comp_share": 0.262,
+      "queue_count": 3,
+      "risky_count": 32
+    },
+    {
+      "code": "UZ-QA",
+      "name": "Qashqadaryo",
+      "deals": 198,
+      "low_comp_share": 0.231,
+      "queue_count": 1,
+      "risky_count": 16
+    },
+    {
+      "code": "UZ-SU",
+      "name": "Surxondaryo",
+      "deals": 187,
+      "low_comp_share": 0.333,
+      "queue_count": 2,
+      "risky_count": 28
+    },
+    {
+      "code": "UZ-JI",
+      "name": "Jizzax",
+      "deals": 214,
+      "low_comp_share": 0.357,
+      "queue_count": 4,
+      "risky_count": 35
+    },
+    {
+      "code": "UZ-SI",
+      "name": "Sirdaryo",
+      "deals": 96,
+      "low_comp_share": 0.241,
+      "queue_count": 1,
+      "risky_count": 12
+    },
+    {
+      "code": "UZ-TO",
+      "name": "Toshkent viloyati",
+      "deals": 241,
+      "low_comp_share": 0.204,
+      "queue_count": 2,
+      "risky_count": 20
+    },
+    {
+      "code": "UZ-TK",
+      "name": "Toshkent shahri",
+      "deals": 412,
+      "low_comp_share": 0.116,
+      "queue_count": 1,
+      "risky_count": 24
+    },
+    {
+      "code": "UZ-NG",
+      "name": "Namangan",
+      "deals": 189,
+      "low_comp_share": 0.218,
+      "queue_count": 1,
+      "risky_count": 17
+    },
+    {
+      "code": "UZ-AN",
+      "name": "Andijon",
+      "deals": 172,
+      "low_comp_share": 0.193,
+      "queue_count": 1,
+      "risky_count": 15
+    },
+    {
+      "code": "UZ-FA",
+      "name": "Farg‘ona",
+      "deals": 205,
+      "low_comp_share": 0.226,
+      "queue_count": 1,
+      "risky_count": 19
+    }
+  ],
+  "arcs": [
+    {
+      "group_id": "R01",
+      "from": "UZ-JI",
+      "to": "UZ-SA",
+      "lots": 11,
+      "amount_som": 8600000000
+    },
+    {
+      "group_id": "R01",
+      "from": "UZ-JI",
+      "to": "UZ-TK",
+      "lots": 7,
+      "amount_som": 5900000000
+    },
+    {
+      "group_id": "R02",
+      "from": "UZ-SU",
+      "to": "UZ-JI",
+      "lots": 6,
+      "amount_som": 4100000000
+    },
+    {
+      "group_id": "R03",
+      "from": "UZ-BU",
+      "to": "UZ-SA",
+      "lots": 5,
+      "amount_som": 2700000000
+    },
+    {
+      "group_id": "R04",
+      "from": "UZ-XO",
+      "to": "UZ-SI",
+      "lots": 4,
+      "amount_som": 1900000000
+    },
+    {
+      "group_id": "R05",
+      "from": "UZ-QR",
+      "to": "UZ-NW",
+      "lots": 3,
+      "amount_som": 1200000000
+    }
+  ],
+  "queue_top": [
+    {
+      "lot_id": "26110012525462",
+      "trade_id": 1184022,
+      "title": "Ofis texnikasi xaridi",
+      "customer": "Namuna buyurtmachi №1",
+      "region": "UZ-JI",
+      "region_name": "Jizzax",
+      "sector": "Kompyuter va ofis texnikasi",
+      "amount_som": 412000000,
+      "score": 91,
+      "signals": [
+        {
+          "code": "perennial_runner_up",
+          "family": "ishtirok",
+          "label": "Doim 2-o‘rinda"
+        },
+        {
+          "code": "cover_bid",
+          "family": "narx",
+          "label": "Bezak taklif"
+        },
+        {
+          "code": "close_submission",
+          "family": "vaqt",
+          "label": "2 daqiqa farq"
+        }
+      ],
+      "hours_to_contract": 41,
+      "from_commission": false,
+      "has_protocol": true,
+      "batch_size": 4,
+      "batch_lot_ids": [
+        "26110012525462",
+        "26110012525463",
+        "26110012525464",
+        "26110012525465"
+      ]
+    },
+    {
+      "lot_id": "26110012519873",
+      "trade_id": 1183764,
+      "title": "Kommunal xizmatlar",
+      "customer": "Namuna buyurtmachi №2",
+      "region": "UZ-SA",
+      "region_name": "Samarqand",
+      "sector": "Kommunal xizmatlar",
+      "amount_som": 378000000,
+      "score": 88,
+      "signals": [
+        {
+          "code": "always_loser_pair",
+          "family": "ishtirok",
+          "label": "Doim yutqazadigan juftlik"
+        },
+        {
+          "code": "no_price_drop",
+          "family": "narx",
+          "label": "Narx tushmagan"
+        },
+        {
+          "code": "captured_buyer",
+          "family": "boglanish",
+          "label": "Egallangan buyurtmachi"
+        }
+      ],
+      "hours_to_contract": 38,
+      "from_commission": true,
+      "has_protocol": true
+    },
+    {
+      "lot_id": "26110012531190",
+      "trade_id": 1184311,
+      "title": "Dori vositalari xaridi",
+      "customer": "Namuna buyurtmachi №3",
+      "region": "UZ-TO",
+      "region_name": "Toshkent viloyati",
+      "sector": "Tibbiyot",
+      "amount_som": 521000000,
+      "score": 84,
+      "signals": [
+        {
+          "code": "close_submission",
+          "family": "vaqt",
+          "label": "5 daqiqa farq"
+        },
+        {
+          "code": "price_cluster",
+          "family": "narx",
+          "label": "Narxlar to‘planishi"
+        },
+        {
+          "code": "perennial_runner_up",
+          "family": "ishtirok",
+          "label": "Doim 2-o‘rinda"
+        }
+      ],
+      "hours_to_contract": 52,
+      "from_commission": false,
+      "has_protocol": true
+    },
+    {
+      "lot_id": "26110012508841",
+      "trade_id": 1183502,
+      "title": "Qurilish materiallari",
+      "customer": "Namuna buyurtmachi №4",
+      "region": "UZ-FA",
+      "region_name": "Farg‘ona",
+      "sector": "Qurilish",
+      "amount_som": 295000000,
+      "score": 80,
+      "signals": [
+        {
+          "code": "name_similarity",
+          "family": "boglanish",
+          "label": "Nom o‘xshashligi"
+        },
+        {
+          "code": "cover_bid",
+          "family": "narx",
+          "label": "Bezak taklif"
+        },
+        {
+          "code": "always_loser_pair",
+          "family": "ishtirok",
+          "label": "Doim yutqazadigan juftlik"
+        }
+      ],
+      "hours_to_contract": 29,
+      "from_commission": false,
+      "has_protocol": true
+    },
+    {
+      "lot_id": "26110012527716",
+      "trade_id": 1184105,
+      "title": "Transport xizmatlari",
+      "customer": "Namuna buyurtmachi №5",
+      "region": "UZ-NG",
+      "region_name": "Namangan",
+      "sector": "Transport",
+      "amount_som": 267000000,
+      "score": 76,
+      "signals": [
+        {
+          "code": "captured_buyer",
+          "family": "boglanish",
+          "label": "Egallangan buyurtmachi"
+        },
+        {
+          "code": "bid_rotation",
+          "family": "ishtirok",
+          "label": "Navbat bilan yutish"
+        }
+      ],
+      "hours_to_contract": 63,
+      "from_commission": false,
+      "has_protocol": true
+    }
+  ],
+  "signal_trend": [
+    {
+      "month": "2026-01",
+      "narx": 0.182,
+      "ishtirok": 0.124,
+      "vaqt": 0.097,
+      "boglanish": 0.058
+    },
+    {
+      "month": "2026-02",
+      "narx": 0.196,
+      "ishtirok": 0.141,
+      "vaqt": 0.108,
+      "boglanish": 0.071
+    },
+    {
+      "month": "2026-03",
+      "narx": 0.214,
+      "ishtirok": 0.162,
+      "vaqt": 0.121,
+      "boglanish": 0.079
+    },
+    {
+      "month": "2026-04",
+      "narx": 0.188,
+      "ishtirok": 0.137,
+      "vaqt": 0.102,
+      "boglanish": 0.064
+    },
+    {
+      "month": "2026-05",
+      "narx": 0.205,
+      "ishtirok": 0.151,
+      "vaqt": 0.118,
+      "boglanish": 0.077
+    },
+    {
+      "month": "2026-06",
+      "narx": 0.221,
+      "ishtirok": 0.168,
+      "vaqt": 0.131,
+      "boglanish": 0.083
+    },
+    {
+      "month": "2026-07",
+      "narx": 0.212,
+      "ishtirok": 0.149,
+      "vaqt": 0.126,
+      "boglanish": 0.074
+    },
+    {
+      "month": "2026-08",
+      "narx": 0.247,
+      "ishtirok": 0.183,
+      "vaqt": 0.149,
+      "boglanish": 0.096
+    },
+    {
+      "month": "2026-09",
+      "narx": 0.229,
+      "ishtirok": 0.171,
+      "vaqt": 0.138,
+      "boglanish": 0.089
+    },
+    {
+      "month": "2026-10",
+      "narx": 0.268,
+      "ishtirok": 0.204,
+      "vaqt": 0.176,
+      "boglanish": 0.112
+    },
+    {
+      "month": "2026-11",
+      "narx": 0.274,
+      "ishtirok": 0.209,
+      "vaqt": 0.181,
+      "boglanish": 0.116
+    },
+    {
+      "month": "2026-12",
+      "narx": 0.341,
+      "ishtirok": 0.288,
+      "vaqt": 0.262,
+      "boglanish": 0.168
+    }
+  ],
+  "totals": {
+    "lots": 73412,
+    "protocols": 402,
+    "red_share_population": 0.027
+  },
+  "kpi_trends": {
+    "protocols": [
+      96,
+      104,
+      99,
+      118,
+      112,
+      109,
+      126,
+      121,
+      133,
+      128,
+      124,
+      140
+    ],
+    "queue": [
+      17,
+      19,
+      16,
+      18,
+      20,
+      17,
+      19,
+      18,
+      20,
+      19,
+      20,
+      20
+    ],
+    "watch_amount": [
+      0.71,
+      0.78,
+      0.74,
+      0.86,
+      0.83,
+      0.92,
+      0.95,
+      0.91,
+      1.04,
+      1.1,
+      1.16,
+      1.25
+    ],
+    "commission": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      1,
+      2,
+      2,
+      3
+    ]
+  }
+}

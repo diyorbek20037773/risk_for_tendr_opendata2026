@@ -1,0 +1,2560 @@
+{
+ "meta": {
+  "generated_at": "2026-12-03T11:24:02+05:00",
+  "mode": "replay",
+  "run_id": "02a256de",
+  "registry_weight": 1.029,
+  "min_amount": 500000000,
+  "note": "Risk signals for review, not accusations. No person data; kinship heuristic not published.",
+  "credit": "Risk AI agent: NeoTech",
+  "privacy": {
+   "dropped_fields": 0,
+   "aliased_names": 0,
+   "rule": "shaxs ismi / JShShIR ko'rinishidagi maydonlar olib tashlanadi; YTT faqat taxallus"
+  }
+ },
+ "cases": [
+  {
+   "lot_id": "26110012524346",
+   "trade_id": 524346,
+   "title": "Наманган шахар Олвализор МФЙ худудида электр ва мухандислик-коммуникация тармокларини яхшилаш, махаллаларни туман марказига хамда бошқа туташ туман Топосёмка ишларини бажариш",
+   "customer": "Наманган вилояти хокимлиги ЯБИК (Обод махалла)",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 19600000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "commission_concentration",
+     "family": "boglanish",
+     "weight": 0.23,
+     "text_uz": "Shu tarkibdagi komissiyaning oldingi savdolarining yarmidan ko'pini o'sha firma yutgan.",
+     "check_uz": "Komissiya a'zolari va g'olib o'rtasida manfaatlar to'qnashuvi yo'qligini tekshiring.",
+     "vm653": "VM-653, 2-ilova, №8"
+    },
+    {
+     "code": "perennial_runner_up",
+     "family": "ishtirok",
+     "weight": 0.08,
+     "text_uz": "Ishtirokchilardan biri oldingi savdolarda kamida 2 marta zaxira g'olib bo'lgan va kutilganidan ancha kam yutgan (binomial test, p < 0,05).",
+     "check_uz": "Doim 2-o'rinda turgan firma va g'olibning ta'sischilari va rahbarlarini solishtiring.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-02 10:15:14",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012524346"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "206942210",
+   "reserve_stir": "311177841",
+   "registry_status": "registry_not_fetched",
+   "links": {},
+   "evidence_uz": [
+    "Shu tarkibdagi komissiyaning oldingi savdolarining yarmidan ko'pini o'sha firma yutgan.",
+    "Ishtirokchilardan biri oldingi savdolarda kamida 2 marta zaxira g'olib bo'lgan va kutilganidan ancha kam yutgan (binomial test, p < 0,05)."
+   ],
+   "checks_uz": [
+    "Komissiya a'zolari va g'olib o'rtasida manfaatlar to'qnashuvi yo'qligini tekshiring.",
+    "Doim 2-o'rinda turgan firma va g'olibning ta'sischilari va rahbarlarini solishtiring."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №8",
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524346"
+   ],
+   "processed_at": "2026-12-03T11:23:31+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012526361",
+   "trade_id": 526361,
+   "title": "Yuk tashish",
+   "customer": "Хокимият",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1200000000.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.2% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-02 10:14:20",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012526361"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "310630294",
+   "reserve_stir": "303372643",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.2% ga tushgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526361",
+    "https://orginfo.uz/uz/search/all/?q=310630294",
+    "https://orginfo.uz/uz/search/all/?q=303372643"
+   ],
+   "processed_at": "2026-12-03T11:23:32+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012522517",
+   "trade_id": 522517,
+   "title": "SHNGQCHB ehtiyoji uchun qo’lda boshqariladigan 9 to‘plam DN500 mm, PN40 kGs/sm2 sharli kranlar xarid qilish",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1995046200.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 11,
+   "protocol_date": "2026-12-02 08:29:46",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012522517"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "311183961",
+   "reserve_stir": "309429605",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/522517",
+    "https://orginfo.uz/uz/search/all/?q=311183961",
+    "https://orginfo.uz/uz/search/all/?q=309429605"
+   ],
+   "processed_at": "2026-12-03T11:23:33+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012524787",
+   "trade_id": 524787,
+   "title": "SHNGQCHBga ehtiyoji 20 dona ISUZU SAZ rusumli avtobuslarga suyultirilgan gaz (propan) balonlari o'rnatish xizmati",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 530000000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-12-02 08:29:28",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012524787"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "304115138",
+   "reserve_stir": "303388449",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524787",
+    "https://orginfo.uz/uz/search/all/?q=304115138",
+    "https://orginfo.uz/uz/search/all/?q=303388449"
+   ],
+   "processed_at": "2026-12-03T11:23:34+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012526255",
+   "trade_id": 526255,
+   "title": "L-16 Choyshab. Buxoro, Navoiy, Namangan, Samarqand, Toshkent, Xorazm viloyatlari va Toshkent shahridagi maktabgacha ta’lim tashkilotlari uchun to‘shaklar va choyshablarni xarid qilish\t",
+   "customer": "Таъминот ва логистика хизмати УК (3088)",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 731447280.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "drop_below_expected",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Narx pasayishi (3.0%) shu raqobat darajasi uchun odatdagidan (11.1%) ancha past.",
+     "check_uz": "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring.",
+     "vm653": "VM-653, 2-nizom 17-d"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 5,
+   "protocol_date": "2026-12-01 16:55:01",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012526255"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "303365682",
+   "reserve_stir": "306280978",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Narx pasayishi (3.0%) shu raqobat darajasi uchun odatdagidan (11.1%) ancha past."
+   ],
+   "checks_uz": [
+    "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring."
+   ],
+   "vm653": [
+    "VM-653, 2-nizom 17-d"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526255",
+    "https://orginfo.uz/uz/search/all/?q=303365682",
+    "https://orginfo.uz/uz/search/all/?q=306280978"
+   ],
+   "processed_at": "2026-12-03T11:23:35+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012526157",
+   "trade_id": 526157,
+   "title": "R-2. Lot-1 Umumta’lim maktablari fizika laboratoriya xonalari uchun asbob-uskunalar xarid qilish",
+   "customer": "Таъминот ва логистика хизмати УК (3088)",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 733004505.56,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 16:55:18",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012526157"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "200610754",
+   "reserve_stir": "306089873",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526157",
+    "https://orginfo.uz/uz/search/all/?q=200610754",
+    "https://orginfo.uz/uz/search/all/?q=306089873"
+   ],
+   "processed_at": "2026-12-03T11:23:40+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525601",
+   "trade_id": 525601,
+   "title": "Kaspersky Total Security for Business litsenziyalari",
+   "customer": "АО UZAUTO MOTORS POWERTRAIN",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 590436000.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.1% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 16:20:40",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525601"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "312664963",
+   "reserve_stir": "311866214",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.1% ga tushgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525601",
+    "https://orginfo.uz/uz/search/all/?q=312664963",
+    "https://orginfo.uz/uz/search/all/?q=311866214"
+   ],
+   "processed_at": "2026-12-03T11:23:41+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012524753",
+   "trade_id": 524753,
+   "title": " “Uzbekistan GTL” MChJ Chinoz terminali xodimlari uchun ovqatlanish xizmatini tashkil etish",
+   "customer": "\"UZBEKISTAN GTL\" MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1310352000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 5,
+   "protocol_date": "2026-12-01 16:17:27",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012524753"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "310863321",
+   "reserve_stir": "301667695",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524753",
+    "https://orginfo.uz/uz/search/all/?q=310863321",
+    "https://orginfo.uz/uz/search/all/?q=301667695"
+   ],
+   "processed_at": "2026-12-03T11:23:41+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526165",
+   "trade_id": 526165,
+   "title": "“O'zbekko'mir” АЈ dan В-2 markali ko'mirni yuklash vа yetkazib kelish (tashish).",
+   "customer": "\"ANGREN ISSIQLIK ELEKTR STANSIYASI\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 8480000000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 15:40:08",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526165"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "308849470",
+   "reserve_stir": "307746481",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526165",
+    "https://orginfo.uz/uz/search/all/?q=308849470",
+    "https://orginfo.uz/uz/search/all/?q=307746481"
+   ],
+   "processed_at": "2026-12-03T11:23:42+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525672",
+   "trade_id": 525672,
+   "title": "ГРАНИТ САЙҚАЛЛАНГАН ПЛИТАЛАРДАН ЯСАЛГАН ПОЛЛАРНИ ЎРНАТИШ ВА \"АЛУПАН\" ТИПИДАГИ ДЕВОРЛАРНИНГ ДЕКОРАТИВ ПАНЕЛЛАРИ БИЛАН СИРТЛАРНИ ҚАЛАЙ PROFIL РАМКАСИ БИЛАН ҚОПЛАШ ИШЛАРИ.",
+   "customer": "\"O\"ZYO'LKO'PRIK KLASTERINING SAMARQAND FILIALI\" DM",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1311928677.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-12-01 15:39:56",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525672"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "304748229",
+   "reserve_stir": "312388966",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525672",
+    "https://orginfo.uz/uz/search/all/?q=304748229",
+    "https://orginfo.uz/uz/search/all/?q=312388966"
+   ],
+   "processed_at": "2026-12-03T11:23:42+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525039",
+   "trade_id": 525039,
+   "title": "“Buxoro neftni qayta ishlash zavodi” MChJ “DLP(Data Lose Prevention) ma’lumotlar sizib chiqishi oldini olish dasturiy ta’minoti” litsenziyasini yangilash xizmati",
+   "customer": "\"BUXORO NEFTNI QAYTA ISHLASH ZAVODI\" MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 605000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 14:49:47",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525039"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "306806178",
+   "reserve_stir": "308904387",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525039",
+    "https://orginfo.uz/uz/search/all/?q=306806178",
+    "https://orginfo.uz/uz/search/all/?q=308904387"
+   ],
+   "processed_at": "2026-12-03T11:23:43+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012524026",
+   "trade_id": 524026,
+   "title": "2027 yil uchun gaz-kondensat tadqiqotlari: «Janubiy Kemachi» GKTQ 5-tex. tizimida – oylik; «Chandir» MKQ, «Beshqala» GBTQ va «Urga» GKTQ/SKSda – choraklik.",
+   "customer": "\"NATURAL GAS-STREAM\" MCHJ QK",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 550000000.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 13:56:16",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012524026"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "201121254",
+   "reserve_stir": "201188456",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524026",
+    "https://orginfo.uz/uz/search/all/?q=201121254",
+    "https://orginfo.uz/uz/search/all/?q=201188456"
+   ],
+   "processed_at": "2026-12-03T11:23:43+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525738",
+   "trade_id": 525738,
+   "title": "Hududiy elektr tarmoqlari AJ Jizzax hududiy filiali Baxmat tuman ETK ma'muriy binosini mukammal ta'mirlash",
+   "customer": "АО HUDUDIY  ELEKTR TARMOQLARI",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 6883495088.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 5,
+   "protocol_date": "2026-12-01 13:12:35",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525738"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "301519070",
+   "reserve_stir": "305815777",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525738",
+    "https://orginfo.uz/uz/search/all/?q=301519070",
+    "https://orginfo.uz/uz/search/all/?q=305815777"
+   ],
+   "processed_at": "2026-12-03T11:23:44+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525119",
+   "trade_id": 525119,
+   "title": "ПҚ-393_ОНП_ЛОТ №3 (МАГНИТОТЕРАПИЯ)",
+   "customer": "Узбекистон Республикаси Согликни саклаш вазирлиги хузуридаги Харидлар маркази ДМ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 2204840000.0,
+   "score": 18,
+   "agent_score": 18,
+   "score_raw": 1.0,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.3% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    },
+    {
+     "code": "cover_pair",
+     "family": "ishtirok",
+     "weight": 0.5,
+     "text_uz": "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+     "check_uz": "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-30 19:51:15",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525119"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": "301622443",
+   "reserve_stir": "311664275",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.3% ga tushgan.",
+    "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+    "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7",
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525119",
+    "https://orginfo.uz/uz/search/all/?q=301622443",
+    "https://orginfo.uz/uz/search/all/?q=311664275"
+   ],
+   "processed_at": "2026-12-03T11:23:44+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526376",
+   "trade_id": 526376,
+   "title": "Hisorak Suv omborida ventelyatsiya tizimini yangilash uchun xarid qilinadigan materiallar.",
+   "customer": "\"O`ZBEKGIDROENERGO\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 2371601234.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-30 19:29:11",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526376"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "307890258",
+   "reserve_stir": "310826144",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526376",
+    "https://orginfo.uz/uz/search/all/?q=307890258",
+    "https://orginfo.uz/uz/search/all/?q=310826144"
+   ],
+   "processed_at": "2026-12-03T11:23:46+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526115",
+   "trade_id": 526115,
+   "title": "Mebel ishlab chiqarish xizmati",
+   "customer": "SURXONDARYO VILOYATI BOJXONA BOSHQARMASI",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1346800000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 8,
+   "protocol_date": "2026-11-30 19:13:24",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526115"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "306591037",
+   "reserve_stir": "304623337",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526115",
+    "https://orginfo.uz/uz/search/all/?q=306591037",
+    "https://orginfo.uz/uz/search/all/?q=304623337"
+   ],
+   "processed_at": "2026-12-03T11:23:47+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012522789",
+   "trade_id": 522789,
+   "title": "Mavjud karta o‘quvchi (Card Reader) qurilmalarini Face ID  terminallariga almashtirish",
+   "customer": "\"AGROBANK\" ATB",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 970325020.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "drop_below_expected",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Narx pasayishi (2.3%) shu raqobat darajasi uchun odatdagidan (11.1%) ancha past.",
+     "check_uz": "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring.",
+     "vm653": "VM-653, 2-nizom 17-d"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 5,
+   "protocol_date": "2026-11-30 18:53:26",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012522789"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "311415988",
+   "reserve_stir": "302137049",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Narx pasayishi (2.3%) shu raqobat darajasi uchun odatdagidan (11.1%) ancha past."
+   ],
+   "checks_uz": [
+    "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring."
+   ],
+   "vm653": [
+    "VM-653, 2-nizom 17-d"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/522789",
+    "https://orginfo.uz/uz/search/all/?q=311415988",
+    "https://orginfo.uz/uz/search/all/?q=302137049"
+   ],
+   "processed_at": "2026-12-03T11:23:47+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525977",
+   "trade_id": 525977,
+   "title": "jami 39 ta karyerlarga olib boruvchi yoʻllarning kirish va chiqish yoʻllarini nazorat qilish uchun 9 ta nazorat nuqtasi tashkil etish orqali \"Karyer nazorati\" axborot tizimini yaratish bo’yicha ",
+   "customer": "Toshkent viloyati hokimligi huzuridagiKop qavatli uylarni tamirlash injinering",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1080000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 18:35:06",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525977"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "307504348",
+   "reserve_stir": "206980663",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525977",
+    "https://orginfo.uz/uz/search/all/?q=307504348",
+    "https://orginfo.uz/uz/search/all/?q=206980663"
+   ],
+   "processed_at": "2026-12-03T11:23:48+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525155",
+   "trade_id": 525155,
+   "title": "Мухаммад ал Хоразмий номидаги ихтисослаштирилган мактаб Қарши филиалида соғлом овқатлантиришни аутсорсинг усулида ташкил этиш хизмати ",
+   "customer": "Мухаммад Ал-Хоразмий номидаги ихтисослаштирилган мактаб Карши филиали",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 776125086.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 7,
+   "protocol_date": "2026-11-30 18:28:10",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525155"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "303528462",
+   "reserve_stir": "303224066",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525155",
+    "https://orginfo.uz/uz/search/all/?q=303528462",
+    "https://orginfo.uz/uz/search/all/?q=303224066"
+   ],
+   "processed_at": "2026-12-03T11:23:49+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012526354",
+   "trade_id": 526354,
+   "title": "мактабларга кумир ташиш хизмати",
+   "customer": "Янгикургон туман халк таълими булими марказлашган бухгалтерия",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 616000000.0,
+   "score": 18,
+   "agent_score": 18,
+   "score_raw": 1.0,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.5% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    },
+    {
+     "code": "cover_pair",
+     "family": "ishtirok",
+     "weight": 0.5,
+     "text_uz": "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+     "check_uz": "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-30 16:46:32",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012526354"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": "313309112",
+   "reserve_stir": "302472986",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": true,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.5% ga tushgan.",
+    "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+    "G'olib tenderdan 180 kundan kam vaqt oldin ro'yxatdan o'tgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+    "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7",
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526354",
+    "https://orginfo.uz/uz/search/all/?q=313309112",
+    "https://orginfo.uz/uz/search/all/?q=302472986"
+   ],
+   "processed_at": "2026-12-03T11:23:49+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525894",
+   "trade_id": 525894,
+   "title": "Навоий нефтбазаси МЧЖ Зарафшон филиалидаги Хажми 1000 м3 лик №5-№6 сигимларни таъмирлаш ишлари",
+   "customer": "\"NAVOIY NEFT BAZASI\" MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 550423138.0,
+   "score": 18,
+   "agent_score": 18,
+   "score_raw": 1.0,
+   "signals": [
+    {
+     "code": "drop_below_expected",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Narx pasayishi (0.7%) shu raqobat darajasi uchun odatdagidan (7.2%) ancha past.",
+     "check_uz": "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring.",
+     "vm653": "VM-653, 2-nizom 17-d"
+    },
+    {
+     "code": "cover_pair",
+     "family": "ishtirok",
+     "weight": 0.5,
+     "text_uz": "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+     "check_uz": "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-11-30 15:10:59",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525894"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": "302436049",
+   "reserve_stir": "204636853",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Narx pasayishi (0.7%) shu raqobat darajasi uchun odatdagidan (7.2%) ancha past.",
+    "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan."
+   ],
+   "checks_uz": [
+    "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring.",
+    "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-nizom 17-d",
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525894",
+    "https://orginfo.uz/uz/search/all/?q=302436049",
+    "https://orginfo.uz/uz/search/all/?q=204636853"
+   ],
+   "processed_at": "2026-12-03T11:23:49+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012524324",
+   "trade_id": 524324,
+   "title": "3 дона грязевой",
+   "customer": "O`ZBEKISTON RESPUBLIKASI FVV",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1590498000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 9,
+   "protocol_date": "2026-11-30 11:15:08",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012524324"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "310859927",
+   "reserve_stir": "305829514",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524324",
+    "https://orginfo.uz/uz/search/all/?q=310859927",
+    "https://orginfo.uz/uz/search/all/?q=305829514"
+   ],
+   "processed_at": "2026-12-03T11:23:50+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525628",
+   "trade_id": 525628,
+   "title": "Услуга аутсорсинга по доставке еды ТМШ",
+   "customer": "Denov tumani Tibbiyot birlashmasi",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 836976000.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "drop_below_expected",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Narx pasayishi (0.3%) shu raqobat darajasi uchun odatdagidan (7.2%) ancha past.",
+     "check_uz": "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring.",
+     "vm653": "VM-653, 2-nizom 17-d"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-11-30 10:47:39",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525628"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "307166405",
+   "reserve_stir": "307053973",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Narx pasayishi (0.3%) shu raqobat darajasi uchun odatdagidan (7.2%) ancha past."
+   ],
+   "checks_uz": [
+    "Narx pasayishini shu toifadagi o'xshash savdolar bilan solishtiring."
+   ],
+   "vm653": [
+    "VM-653, 2-nizom 17-d"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525628",
+    "https://orginfo.uz/uz/search/all/?q=307166405",
+    "https://orginfo.uz/uz/search/all/?q=307053973"
+   ],
+   "processed_at": "2026-12-03T11:23:51+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012516562",
+   "trade_id": 516562,
+   "title": "Услуга по техническому обслуживанию и ведомственной проверки технических манометров в количестве 7 430 штук на объектах Мубарекского НГДУ . (Должно соответствовать прилагаемому техническому заданию за",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 817300000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 10:40:38",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012516562"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "203195074",
+   "reserve_stir": "310650714",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/516562",
+    "https://orginfo.uz/uz/search/all/?q=203195074",
+    "https://orginfo.uz/uz/search/all/?q=310650714"
+   ],
+   "processed_at": "2026-12-03T11:23:51+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012520454",
+   "trade_id": 520454,
+   "title": "Ремонт теплообменных секций блока АВО ДКС \"Памук\". ",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 2520000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-11-30 10:40:06",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012520454"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "307553533",
+   "reserve_stir": "309370064",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/520454",
+    "https://orginfo.uz/uz/search/all/?q=307553533",
+    "https://orginfo.uz/uz/search/all/?q=309370064"
+   ],
+   "processed_at": "2026-12-03T11:23:52+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012520697",
+   "trade_id": 520697,
+   "title": "Услуга по ремонту аппарата воздушного охлаждения. Ремонт теплообменного блока АВО ДКС-1 \"Алан\"",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 2396800000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 10:39:34",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012520697"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "307553533",
+   "reserve_stir": "309370064",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/520697",
+    "https://orginfo.uz/uz/search/all/?q=307553533",
+    "https://orginfo.uz/uz/search/all/?q=309370064"
+   ],
+   "processed_at": "2026-12-03T11:23:52+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012519063",
+   "trade_id": 519063,
+   "title": "АО \"Узбекнефтегаз\" Муборак НГҚЧБ (рем.рот.комп.252ГЦ1-530/1,7-4,4 М126ДКС Кокдумалак)",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 836197502.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 09:07:56",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012519063"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "203382372",
+   "reserve_stir": "204379872",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/519063",
+    "https://orginfo.uz/uz/search/all/?q=203382372",
+    "https://orginfo.uz/uz/search/all/?q=204379872"
+   ],
+   "processed_at": "2026-12-03T11:23:53+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012519037",
+   "trade_id": 519037,
+   "title": " АО \"Узбекнефтегаз\" Муборак НГҚЧБ (ремонт ротора компрессора 222ГЦ2-120/14-73 М12 ДКС Кокдумалак).",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 724681095.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 09:07:13",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012519037"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "203382372",
+   "reserve_stir": "204379872",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/519037",
+    "https://orginfo.uz/uz/search/all/?q=203382372",
+    "https://orginfo.uz/uz/search/all/?q=204379872"
+   ],
+   "processed_at": "2026-12-03T11:23:53+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012519052",
+   "trade_id": 519052,
+   "title": "АО \"Узбекнефтегаз\" Муборак НГҚЧБ (рем.рот.комп.223ГЦ1-350/5-14,5М1ДКС Кокдумалак)",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 931540370.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 09:06:41",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012519052"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "203382372",
+   "reserve_stir": "204379872",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/519052",
+    "https://orginfo.uz/uz/search/all/?q=203382372",
+    "https://orginfo.uz/uz/search/all/?q=204379872"
+   ],
+   "processed_at": "2026-12-03T11:23:53+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012519001",
+   "trade_id": 519001,
+   "title": "АО \"Узбекнефтегаз\" Муборак НГҚЧБ (ремонт ротора компрессора 223ГЦ1-245/3,6-9,2 М12ДКС Кокдумалак) ",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 785027349.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 09:05:30",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012519001"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "203382372",
+   "reserve_stir": "204379872",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/519001",
+    "https://orginfo.uz/uz/search/all/?q=203382372",
+    "https://orginfo.uz/uz/search/all/?q=204379872"
+   ],
+   "processed_at": "2026-12-03T11:23:54+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012517829",
+   "trade_id": 517829,
+   "title": "Оказание услуг по пересмотру технологических регламентов по использованию устройств и разработка временных технологических регламентов по использованию над скважинных компрессорных установок (НСУ)",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 630000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-30 09:03:40",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012517829"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "311863219",
+   "reserve_stir": "201188456",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/517829",
+    "https://orginfo.uz/uz/search/all/?q=311863219",
+    "https://orginfo.uz/uz/search/all/?q=201188456"
+   ],
+   "processed_at": "2026-12-03T11:23:54+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012516732",
+   "trade_id": 516732,
+   "title": "Услуга по градуировке резервуаров для хранения нефтепродуктов и химических реагентов и калибровке нефтепродуктов в количестве 123 штук на объектах Мубарекского НГДУ . ",
+   "customer": "\"O'ZBEKNEFTGAZ\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 599910000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-30 09:02:15",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012516732"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "310650714",
+   "reserve_stir": "307413453",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/516732",
+    "https://orginfo.uz/uz/search/all/?q=310650714",
+    "https://orginfo.uz/uz/search/all/?q=307413453"
+   ],
+   "processed_at": "2026-12-03T11:23:54+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526803",
+   "trade_id": 526803,
+   "title": "Turon Qashqadaryo qazib chiqarish korxonasi Muborak obyektlarida 30 m3 hajmdagi neft tashuvchi avtosisternalarda neft tashish xizmatlarini ko‘rsatish, tonna-kilometr uchun haq to‘lash asosida.",
+   "customer": "TURON PRODUCTION MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1212617587.5,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-28 21:34:41",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526803"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "204125627",
+   "reserve_stir": "303315142",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526803",
+    "https://orginfo.uz/uz/search/all/?q=204125627",
+    "https://orginfo.uz/uz/search/all/?q=303315142"
+   ],
+   "processed_at": "2026-12-03T11:23:55+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525224",
+   "trade_id": 525224,
+   "title": "Turon Qashqadaryo qazib chiqarish korxonasi Qarshi obyektlarida ishchi xodimlarni avtobuslarda tashish xizmatlari",
+   "customer": "TURON PRODUCTION MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 535196580.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-28 20:11:05",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525224"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "303315142",
+   "reserve_stir": "305025755",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525224",
+    "https://orginfo.uz/uz/search/all/?q=303315142",
+    "https://orginfo.uz/uz/search/all/?q=305025755"
+   ],
+   "processed_at": "2026-12-03T11:23:55+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012524273",
+   "trade_id": 524273,
+   "title": "Приобретение услуг по предоставлению права на использования информационной системы / Ахборот тизимидан фойдаланиш ҳуқуқини тақдим этиш бўйича хизматларни харид қилиш.",
+   "customer": "АО OLMALIQ KON-METALLURGIYA KOMBINATI",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 500000000.0,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.2% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-28 16:08:37",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012524273"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "305693890",
+   "reserve_stir": "312631023",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.2% ga tushgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524273",
+    "https://orginfo.uz/uz/search/all/?q=305693890",
+    "https://orginfo.uz/uz/search/all/?q=312631023"
+   ],
+   "processed_at": "2026-12-03T11:23:56+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526057",
+   "trade_id": 526057,
+   "title": "Qashqadaryo viloyati Qamashi tumanidagi 4-sonli maktab uchun mebel jihozlarni xarid qilish ",
+   "customer": "\"TA’MINOT VA LOGISTIKA XIZMATI\" MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1360774188.21,
+   "score": 9,
+   "agent_score": 9,
+   "score_raw": 0.5,
+   "signals": [
+    {
+     "code": "cover_pair",
+     "family": "ishtirok",
+     "weight": 0.5,
+     "text_uz": "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+     "check_uz": "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 3,
+   "protocol_date": "2026-11-28 15:27:58",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526057"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "305765967",
+   "reserve_stir": "302860242",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan."
+   ],
+   "checks_uz": [
+    "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526057",
+    "https://orginfo.uz/uz/search/all/?q=305765967",
+    "https://orginfo.uz/uz/search/all/?q=302860242"
+   ],
+   "processed_at": "2026-12-03T11:23:59+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525941",
+   "trade_id": 525941,
+   "title": "Ситуационного центра",
+   "customer": "Коракалпогистон Республикаси Cолик бошкармаси",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 743880800.0,
+   "score": 18,
+   "agent_score": 18,
+   "score_raw": 1.0,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    },
+    {
+     "code": "cover_pair",
+     "family": "ishtirok",
+     "weight": 0.5,
+     "text_uz": "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan.",
+     "check_uz": "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №9"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-28 10:49:53",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525941"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": "310587640",
+   "reserve_stir": "302617503",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan.",
+    "G'olib va 2-o'rindagi firma oldin ham birga qatnashgan; har safar o'sha firma yutgan, ikkinchisi 5% dan kam qimmat taklif bergan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+    "Ikki taklif hujjatlarining muallifi, shabloni va yuborilgan IP manzilini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7",
+    "VM-653, 2-ilova, №9"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525941",
+    "https://orginfo.uz/uz/search/all/?q=310587640",
+    "https://orginfo.uz/uz/search/all/?q=302617503"
+   ],
+   "processed_at": "2026-12-03T11:23:59+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012524928",
+   "trade_id": 524928,
+   "title": "Urganch shahar hokimligi tomonidan Urganch shahar Olimpiya mahallasida Aqlli mahalla/aqlli dom dasturini joriy qilish",
+   "customer": "Урганч шахар Хокимлиги",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1000000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-27 16:03:37",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012524928"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "302967203",
+   "reserve_stir": "310602645",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/524928",
+    "https://orginfo.uz/uz/search/all/?q=302967203",
+    "https://orginfo.uz/uz/search/all/?q=310602645"
+   ],
+   "processed_at": "2026-12-03T11:24:00+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012519632",
+   "trade_id": 519632,
+   "title": "Toshkent shahridagi “UMS” MChJ telekommunikatsiya infratuzilmasini joylashtirish obyektlarini ta’mirlash va tiklash ishlarini bajarish, shuningdek, bino va ofislarni joriy ta’mirlash.",
+   "customer": "UNIVERSAL MOBILE SYSTEMS MCHJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 1000907451.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 7,
+   "protocol_date": "2026-11-27 15:37:09",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012519632"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "304897732",
+   "reserve_stir": "303284293",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/519632",
+    "https://orginfo.uz/uz/search/all/?q=304897732",
+    "https://orginfo.uz/uz/search/all/?q=303284293"
+   ],
+   "processed_at": "2026-12-03T11:24:00+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012523782",
+   "trade_id": 523782,
+   "title": "“Oʻzmilliybank” AJning 2026-yil 31-dekabr holatiga yakunlangan yil uchun MHXSga muvofiq tayyorlangan konsolidatsiyalashgan moliyaviy hisobotining auditorlik tekshiruvidan o'tkazish",
+   "customer": "TIF \"O`ZMILLIY BANK\" AJ",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 7800000000.0,
+   "score": 19,
+   "agent_score": 19,
+   "score_raw": 1.029,
+   "signals": [
+    {
+     "code": "registry_same_address_house",
+     "family": "boglanish",
+     "weight": 1.029,
+     "text_uz": "G'olib va zaxira g'olib reyestrda bir uy manzilida ro'yxatdan o'tgan.",
+     "check_uz": "Ikkala firmaning yuridik manzili va ijara/mulk hujjatlarini (bir bino, bir ofis) tekshiring.",
+     "vm653": "VM-653, 2-ilova, №21"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-11-26 15:47:00",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012523782"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "204277612",
+   "reserve_stir": "205299924",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": true,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": true
+   },
+   "evidence_uz": [
+    "G'olib va zaxira g'olib reyestrda bir uy manzilida ro'yxatdan o'tgan."
+   ],
+   "checks_uz": [
+    "Ikkala firmaning yuridik manzili va ijara/mulk hujjatlarini (bir bino, bir ofis) tekshiring."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №21"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/523782",
+    "https://orginfo.uz/uz/search/all/?q=204277612",
+    "https://orginfo.uz/uz/search/all/?q=205299924"
+   ],
+   "processed_at": "2026-12-03T11:24:01+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012525366",
+   "trade_id": 525366,
+   "title": "Bank aktivlari sifatini tahlil qilish",
+   "customer": "BIZNESNI RIVOJLANTIRISH BANKI AKSIYADORLIK TIJORAT BANKI",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 3600000000.0,
+   "score": 24,
+   "agent_score": 24,
+   "score_raw": 1.339,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    },
+    {
+     "code": "registry_same_address_house",
+     "family": "boglanish",
+     "weight": 1.029,
+     "text_uz": "G'olib va zaxira g'olib reyestrda bir uy manzilida ro'yxatdan o'tgan.",
+     "check_uz": "Ikkala firmaning yuridik manzili va ijara/mulk hujjatlarini (bir bino, bir ofis) tekshiring.",
+     "vm653": "VM-653, 2-ilova, №21"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-11-26 09:14:19",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012525366"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": "204277612",
+   "reserve_stir": "305687494",
+   "registry_status": "evaluated",
+   "links": {
+    "same_address_house": true,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": true
+   },
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+    "G'olib va zaxira g'olib reyestrda bir uy manzilida ro'yxatdan o'tgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+    "Ikkala firmaning yuridik manzili va ijara/mulk hujjatlarini (bir bino, bir ofis) tekshiring."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)",
+    "VM-653, 2-ilova, №21"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525366",
+    "https://orginfo.uz/uz/search/all/?q=204277612",
+    "https://orginfo.uz/uz/search/all/?q=305687494"
+   ],
+   "processed_at": "2026-12-03T11:24:01+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26110012525321",
+   "trade_id": 525321,
+   "title": "Body camera (koʻkrak nishoni videoregistratorlari)dan foydalangan holda kompleks videofiksatsiya tizimini «tayyor topshirish» (pod klyuch) shartlarida yetkazib berish",
+   "customer": "Транспорт вазирлиги хузурида Транспорт назорати инспекцияси",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 2080000000.0,
+   "score": 0,
+   "agent_score": 0,
+   "score_raw": 0.0,
+   "signals": [],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-12-02 10:52:21",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26110012525321"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": "310014198",
+   "reserve_stir": null,
+   "registry_status": "no_reserve",
+   "links": {},
+   "evidence_uz": [],
+   "checks_uz": [],
+   "vm653": [],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/525321"
+   ],
+   "processed_at": "2026-12-03T11:24:02+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26120012526649",
+   "trade_id": 526649,
+   "title": "Шеробод т йўллардан фойдаланиш корхонаси д/м 4р-23ж \" м-39 автойулидан - шеробод шахрига кириш \"  а\\й 0-6 км реконструкция   свeтофор ўрнатиш ишларини бажариш учун пудратчи ташкилот аниклаш",
+   "customer": "\"SHEROBOD TUMAN YO`LLARDAN FOYDALANISH KORXONASI\" DM",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 761480931.05,
+   "score": 15,
+   "agent_score": 15,
+   "score_raw": 0.81,
+   "signals": [
+    {
+     "code": "low_comp_no_drop",
+     "family": "narx",
+     "weight": 0.5,
+     "text_uz": "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan.",
+     "check_uz": "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+     "vm653": "VM-653, 2-ilova, №7"
+    },
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 2,
+   "protocol_date": "2026-12-01 17:23:24",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26120012526649"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_recommended",
+   "winner_stir": null,
+   "reserve_stir": null,
+   "registry_status": "no_reserve",
+   "links": {},
+   "evidence_uz": [
+    "Savdoda 2 ta ishtirokchi qatnashgan va narx atigi 0.0% ga tushgan.",
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Nega faqat kam ishtirokchi qatnashganini tekshiring: e'lon muddati, talablar va chetlatilganlar.",
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №7",
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/526649"
+   ],
+   "processed_at": "2026-12-03T11:24:02+05:00",
+   "mode": "replay"
+  },
+  {
+   "lot_id": "26121006522156",
+   "trade_id": 522156,
+   "title": "«O'zsanoatqurilishbank» ATB uchun  «Sun’iy intellekt texnologiyalariga asoslangan intellektual videokuzatuv tizimi negizida bankning Situatsion markazini tashkil etish»",
+   "customer": "\"O`ZBEKISTON SANOAT-QURILISH BANK\" ATB",
+   "region": null,
+   "region_name": null,
+   "sector": null,
+   "amount_som": 32600000000.0,
+   "score": 6,
+   "agent_score": 6,
+   "score_raw": 0.31,
+   "signals": [
+    {
+     "code": "fast_submissions",
+     "family": "vaqt",
+     "weight": 0.31,
+     "text_uz": "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan.",
+     "check_uz": "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang.",
+     "vm653": "VM-653, 2-ilova, №22 (bilvosita)"
+    }
+   ],
+   "has_protocol": true,
+   "n_participants": 4,
+   "protocol_date": "2026-12-01 16:52:45",
+   "batch_size": 1,
+   "batch_lot_ids": [
+    "26121006522156"
+   ],
+   "hours_to_contract": null,
+   "from_commission": false,
+   "status": "agent_watch",
+   "winner_stir": null,
+   "reserve_stir": "YTT-39a82a",
+   "registry_status": "no_reserve",
+   "links": {},
+   "evidence_uz": [
+    "Ikki taklif 10 daqiqadan kam farq bilan yuborilgan."
+   ],
+   "checks_uz": [
+    "Takliflar yuborilgan IP manzil va ERI imzolovchisini UZEX'dan so'rang."
+   ],
+   "vm653": [
+    "VM-653, 2-ilova, №22 (bilvosita)"
+   ],
+   "source_urls": [
+    "https://etender.uzex.uz/lot/522156"
+   ],
+   "processed_at": "2026-12-03T11:24:02+05:00",
+   "mode": "replay"
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+  "data_as_of": "2026-12-02T11:22:25",
+  "today": "2026-12-02",
+  "lots": 86851,
+  "protocols": 1425,
+  "deals": 88945,
+  "bids": 3690,
+  "protocol_sources": {
+    "neotech_full": 1041,
+    "own_402": 384
+  },
+  "new_protocols_today": 55,
+  "new_protocols_prev_day": 173,
+  "new_protocols_delta_pct": -68.2,
+  "queue_n": 20,
+  "queue_cases": 10,
+  "queue_lots": 140,
+  "batches_in_window": 267,
+  "window_rationale": "'Bayonnoma shakllantirilgan' holatidagi 1705 lotning median yoshi 358 kun, ko'pi eskirgan. Faol oyna W = 16 kun: oxirgi 90 kunda kunlik bitimlar ichida bu holat ulushi fon darajasiga (<=10%, 3 kunlik o'rtacha) tushadigan yosh. Oynada 437 lot. Shartnomagacha qolgan soat = W*24 - lot yoshi (taxmin).",
+  "watch_rationale": "Kuzatuv chegarasi T = 18: kalibrlash davrida (2026-06-01 gacha) eng yuqori balli ~5% lotni ajratadigan eng kichik ball (o'sha davrda 0.1%). Butun to'plamda ulushi 0.3%.",
+  "contract_window_days": 16,
+  "precontract_window_lots": 437,
+  "precontract_total": 1705,
+  "watch_threshold": 18,
+  "calib_cutoff": "2026-06-01",
+  "near_simultaneous_min": 4,
+  "near_x_calib_lots": 113,
+  "red_share_population": 0.003,
+  "watch_amount_som": 0.0,
+  "signals": {
+    "perennial_runner_up": {
+      "family": "ishtirok",
+      "label": "Doim 2-o'rinda",
+      "weight": 25,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "Firma kamida 2 ta oldingi alohida xaridda (buyurtmachi x topshirish oynasi +-3 kun) qatnashib, lot darajasida kutilganidan ancha kam yutgan: beta-binomial test (xarid ichidagi bog'liqlik rho=0.3, p = 1/ishtirokchilar), lotdagi firmalar soni bo'yicha Holm tuzatishi bilan < 0.05, kamida 2 zahira; yoki aniq qoida: >= 10 oldingi lot, 0 g'alaba, >= 80% zahira va >= 2 alohida xarid."
+    },
+    "always_loser_pair": {
+      "family": "ishtirok",
+      "label": "Doim yutqazadigan juftlik",
+      "weight": 20,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "Ikki firma kamida 2 ta oldingi alohida xaridda birga qatnashgan; biri lot darajasida kutilganidan ancha kam yutgan (beta-binomial, yutqazuvchi tanlangani uchun p x 2, < 0.05), sherigi lotlarning kamida yarmini yutgan; yoki >= 10 birga lot, 0 g'alaba va >= 2 xarid."
+    },
+    "refusal_chain": {
+      "family": "ishtirok",
+      "label": "Rad etish zanjiri",
+      "weight": 10,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "G'olib rad etib, lot boshqa firmaga o'tgan va u shartnomani QABUL QILGAN (yoki kutilmoqda); juftlik oxirgi 12 oyda alohida xaridlarda takrorlangan / ikki tomonlama / halqada. Vaqt = rad etilgan bitim vaqti. Firmaning oldingi nomlari ko'rsatiladi."
+    },
+    "decorative_bid": {
+      "family": "narx",
+      "label": "Bezak taklif",
+      "weight": 0,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "KONTEKST: firma SHU lotda boshlang'ich narxning >=99% ini taklif qilgan, g'olib emas, va oxirgi 12 oyda >=2 alohida xaridda ham g'olib >=5% tushirganda >=99% bilan qatnashgan. Placeboda shovqindan ajralmagani uchun ballga kirmaydi (og'irlik 0)."
+    },
+    "rotation": {
+      "family": "ishtirok",
+      "label": "Navbat bilan yutish",
+      "weight": 12,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "Buyurtmachi x soha bo'yicha oldingi alohida xarid kunlarida 2-4 firma navbatma-navbat yutgan (qamrov >=60%, tekislik >=0.85, permutatsiya p<=0.1), ular bayonnomada bir-biriga qarshi taklif bergan va shu lot g'olibi ular orasida."
+    },
+    "price_clustering": {
+      "family": "narx",
+      "label": "Narxlar to'planishi",
+      "weight": 10,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": ">= 3 malakali taklifda chegirmalar (1 - taklif/start, QQS bilan) bir-biriga juda yaqin (CV <= 0.10) va eng arzon ajralib turadi (RD >= 1.0; CV va RD bir xil asosda — QQS bilan). Hamma takliflar teng yoki o'rtacha chegirma < 2% bo'lsa ishlatilmaydi; ball usulida g'olib eng arzon bo'lmasa ham ishlatilmaydi."
+    },
+    "captured_customer": {
+      "family": "boglanish",
+      "label": "Egallangan buyurtmachi",
+      "weight": 3,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "KONTEKST: buyurtmachining oldingi >= 10 alohida xarid kunining >= 50% ida shu g'olib yutgan; lot summasi >= 50 mln so'm; icppa bo'yicha g'olibning ENKT sinfi x viloyat bozorida oldingi 12 oyda >= 3 xil sotuvchi. Viloyat noma'lum, tartibga solinadigan yoki takroriy xizmat (laboratoriya, ovqatlanish, baholash) bo'lsa yonmaydi."
+    },
+    "near_simultaneous": {
+      "family": "vaqt",
+      "label": "Yaqin topshirish",
+      "weight": 4,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "Ikki malakali, narxi bor taklif <= X daqiqa farq bilan topshirilgan (X kalibrlash davridagi tasodifiy lotlarning 5-persentili). Zaif belgi."
+    },
+    "low_comp_no_drop": {
+      "family": "narx",
+      "label": "Narx tushmagan savdo",
+      "weight": 2,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "KONTEKST: <=2 ishtirokchi va narx pasayishi <1%."
+    },
+    "name_similarity": {
+      "family": "boglanish",
+      "label": "Nom o'xshashligi",
+      "weight": 0,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "KONTEKST (ballga kirmaydi): buyurtmachi va g'olib nomida >=2 ta bir xil noyob so'z (viloyat va soha so'zlari hisobga olinmaydi)."
+    },
+    "vat_anomaly": {
+      "family": "narx",
+      "label": "QQS anomaliyasi",
+      "weight": 8,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "Taklifda QQS / sof narx nisbati 0 dan katta va 0.01 dan kichik. Kiritish xatolari (QQS = 1, 3, 12, 12000) chiqariladi. Bir lotda >= 2 taklifda AYNAN bir xil g'ayrioddiy QQS summasi bo'lsa alohida aytiladi."
+    },
+    "tech_decided": {
+      "family": "ishtirok",
+      "label": "Texnik ball hal qildi",
+      "weight": 3,
+      "roles": "inspector",
+      "needs": "protocol",
+      "definition": "KONTEKST: ball usulidagi lotda g'olib eng arzon emas (QQS bilan taqqoslanadi) va ekspert mezonlardagi ball ulushi >=0.30 yuqori; shu buyurtmachida >=2 alohida xaridda takrorlangan."
+    },
+    "info_leak": {
+      "family": "vaqt",
+      "label": "Ma'lumot sizishi belgisi",
+      "weight": 5,
+      "roles": "inspector",
+      "needs": "protocol",
+      "definition": "G'olib eng arzon, oxirgi bo'lib topshirgan va 2-taklifdan 0 dan katta, lekin < 0.5% past; kamida bitta taklif boshlang'ich narxning 99% idan past (narx shipi artefakti chiqariladi); shu buyurtmachida >= 2 alohida xaridda takrorlangan. Zaif belgi."
+    },
+    "within_package_cover": {
+      "family": "ishtirok",
+      "label": "Paket ichidagi qopqoq",
+      "weight": 10,
+      "roles": "both",
+      "needs": "protocol",
+      "definition": "Bitta xarid (topshirish oynasi +-3 kun) ichida shu paytgacha chiqqan >= 5 lotda zahira g'olib hamisha bir firma va u boshlang'ich narxning >= 99% ini taklif qilgan. Tarixsiz, faqat shu xarid ichidagi naqsh."
+    },
+    "registry_link": {
+      "family": "boglanish",
+      "label": "Reestr bog'lanishi (g'olib-zahira)",
+      "weight": 30,
+      "roles": "inspector",
+      "needs": "registry",
+      "source": "orginfo.uz",
+      "definition": "G'olib va zahira g'olib reestrda bog'liq: umumiy ta'sischi, bir rahbar, biri rahbar boshqasida ta'sischi, uchinchi firma orqali zanjir, bir manzil, telefon yoki email (orginfo.uz ochiq sahifalari). Affillangan firmalarning bitta lotda qatnashishi qonun bilan taqiqlangan. Hozircha faqat tekshirilgan namunadagi lotlarda."
+    },
+    "lot_splitting": {
+      "family": "narx",
+      "label": "Xaridni bo'lish",
+      "weight": 10,
+      "roles": "inspector",
+      "needs": "deals",
+      "definition": "Bir buyurtmachi + bir g'olib + bir soha (ENKT o'rniga) 30 kun ichida >=2 lot; har biri 25 000 BHM chegarasidan 2% gacha past, yig'indisi chegaradan yuqori."
+    },
+    "nt_commission_concentration": {
+      "family": "boglanish",
+      "label": "Komissiya konsentratsiyasi (NeoTech v2)",
+      "weight": 10,
+      "roles": "inspector",
+      "needs": "protocol",
+      "source": "NeoTech v2",
+      "definition": "Shu tarkibdagi komissiyaning oldingi savdolarining yarmidan ko'pini o'sha firma yutgan (NeoTech v2, faqat oldingi ma'lumot; komissiya a'zolari ismlari ishlatilmaydi)."
+    },
+    "nt_new_firm_winner": {
+      "family": "boglanish",
+      "label": "Yangi firma g'olib (NeoTech v2)",
+      "weight": 3,
+      "roles": "inspector",
+      "needs": "deals",
+      "source": "NeoTech v2",
+      "definition": "G'olib firma tenderdan 6 oydan kam vaqt oldin ro'yxatdan o'tgan (NeoTech v2, orginfo.uz reyestri)."
+    }
+  },
+  "hit_rates": {
+    "perennial_runner_up": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "always_loser_pair": {
+      "lots": 0,
+      "applicable": 1425,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "refusal_chain": {
+      "lots": 24,
+      "applicable": 86851,
+      "rate": 0.0003,
+      "in_window_lots": 0
+    },
+    "decorative_bid": {
+      "lots": 3,
+      "applicable": 1425,
+      "rate": 0.0021,
+      "in_window_lots": 0
+    },
+    "rotation": {
+      "lots": 3,
+      "applicable": 86851,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "price_clustering": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "captured_customer": {
+      "lots": 35,
+      "applicable": 86851,
+      "rate": 0.0004,
+      "in_window_lots": 0
+    },
+    "near_simultaneous": {
+      "lots": 38,
+      "applicable": 1425,
+      "rate": 0.0267,
+      "in_window_lots": 4
+    },
+    "low_comp_no_drop": {
+      "lots": 19531,
+      "applicable": 86851,
+      "rate": 0.2249,
+      "in_window_lots": 29
+    },
+    "name_similarity": {
+      "lots": 4,
+      "applicable": 86851,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "vat_anomaly": {
+      "lots": 21,
+      "applicable": 1425,
+      "rate": 0.0147,
+      "in_window_lots": 2
+    },
+    "tech_decided": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "info_leak": {
+      "lots": 0,
+      "applicable": 1425,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "within_package_cover": {
+      "lots": 83,
+      "applicable": 1425,
+      "rate": 0.0582,
+      "in_window_lots": 80
+    },
+    "registry_link": {
+      "lots": 25,
+      "applicable": 208,
+      "rate": 0.1202,
+      "in_window_lots": 0
+    },
+    "lot_splitting": {
+      "lots": 19,
+      "applicable": 86851,
+      "rate": 0.0002,
+      "in_window_lots": 0
+    },
+    "nt_commission_concentration": {
+      "lots": 93,
+      "applicable": 1425,
+      "rate": 0.0653,
+      "in_window_lots": 91
+    },
+    "nt_new_firm_winner": {
+      "lots": 39,
+      "applicable": 86851,
+      "rate": 0.0004,
+      "in_window_lots": 1
+    }
+  },
+  "score_scale": 20.0,
+  "deals_source": "neotech_full",
+  "deals_date_from": "2023-05-12",
+  "labels_source": {
+    "mkt_deal_labels": 71298,
+    "04_markets_qoidalari": 17647
+  },
+  "neotech_imported": {
+    "nt_commission_concentration": 93,
+    "nt_new_firm_winner": 39,
+    "registry_link": 25
+  },
+  "pu_lots": 1041,
+  "attribution": "Ma'lumot: etender.uzex.uz, xarid.icppa.uz (manba ko'rsatilishi shart); bayonnomalar va reestr signallari: NeoTech jamoasi (Risk), MIT",
+  "score_formula": "score = round(100 * (1 - e^(-S/20))), S = score_raw: har guruhda eng katta og'irlik + qolganlarining 25% i, guruhlar qo'shiladi",
+  "groups": {
+    "refusal": 46,
+    "community": 51,
+    "always_loser": 96
+  },
+  "arcs": 12,
+  "refusal_events": 2084,
+  "refusal_cycles": 9
+}

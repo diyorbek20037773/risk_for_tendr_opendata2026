@@ -1,0 +1,3638 @@
+{
+ "meta": {
+  "generated_at": "2026-12-03T11:24:02+05:00",
+  "mode": "replay",
+  "run_id": "02a256de",
+  "registry_weight": 1.029,
+  "min_amount": 500000000,
+  "note": "Risk signals for review, not accusations. No person data; kinship heuristic not published.",
+  "credit": "Risk AI agent: NeoTech",
+  "privacy": {
+   "dropped_fields": 0,
+   "aliased_names": 0,
+   "rule": "shaxs ismi / JShShIR ko'rinishidagi maydonlar olib tashlanadi; YTT faqat taxallus"
+  }
+ },
+ "events": [
+  {
+   "ts": "2026-12-03T11:23:30+05:00",
+   "run_id": "02a256de",
+   "lot": null,
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Agent ishga tushdi (qayta o'ynatish: keshdagi lotlar, saytlarga yuklama yo'q).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:30+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524346",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 20 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Наманган вилояти хокимлиги ЯБИК (Обод махалла)"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:31+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524346",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:31+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524346",
+   "step": "lookup",
+   "status": "skipped",
+   "message_uz": "Firmalardan biri reyestrdan hali yuklanmagan.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:31+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524346",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:31+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524346",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (500 mln so'mdan kichik lot).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:31+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,200 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Хокимият"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526361",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:32+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,995 mln so'm, 11 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 11 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 11,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522517",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:33+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 530 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524787",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:34+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 731 mln so'm, 5 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Таъминот ва логистика хизмати УК (3088)"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 5 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 5,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526255",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:35+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 733 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Таъминот ва логистика хизмати УК (3088)"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526157",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:40+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 590 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "АО UZAUTO MOTORS POWERTRAIN"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525601",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,310 mln so'm, 5 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"UZBEKISTAN GTL\" MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 5 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 5,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524753",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:41+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 8,480 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"ANGREN ISSIQLIK ELEKTR STANSIYASI\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526165",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,312 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O\"ZYO'LKO'PRIK KLASTERINING SAMARQAND FILIALI\" DM"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525672",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:42+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 605 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"BUXORO NEFTNI QAYTA ISHLASH ZAVODI\" MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525039",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 550 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"NATURAL GAS-STREAM\" MCHJ QK"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524026",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:43+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 6,883 mln so'm, 5 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "АО HUDUDIY  ELEKTR TARMOQLARI"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 5 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 5,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525738",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 2,205 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Узбекистон Республикаси Согликни саклаш вазирлиги хузуридаги Харидлар маркази ДМ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 18/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 18,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525119",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:44+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 2,372 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O`ZBEKGIDROENERGO\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526376",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:46+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,347 mln so'm, 8 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "SURXONDARYO VILOYATI BOJXONA BOSHQARMASI"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 8 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 8,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526115",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 970 mln so'm, 5 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"AGROBANK\" ATB"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 5 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 5,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012522789",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:47+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,080 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Toshkent viloyati hokimligi huzuridagiKop qavatli uylarni tamirlash injinering"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525977",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:48+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 776 mln so'm, 7 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Мухаммад Ал-Хоразмий номидаги ихтисослаштирилган мактаб Карши филиали"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 7 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 7,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525155",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 616 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Янгикургон туман халк таълими булими марказлашган бухгалтерия"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": true,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 18/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 18,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012526354",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 550 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"NAVOIY NEFT BAZASI\" MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 18/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 18,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525894",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:49+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,590 mln so'm, 9 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "O`ZBEKISTON RESPUBLIKASI FVV"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 9 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 9,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524324",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:50+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 837 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Denov tumani Tibbiyot birlashmasi"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525628",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 817 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516562",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:51+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 2,520 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520454",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 2,397 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012520697",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:52+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 836 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519063",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 725 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519037",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 932 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519052",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:53+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 785 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519001",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 630 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012517829",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 600 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O'ZBEKNEFTGAZ\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012516732",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:54+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,213 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "TURON PRODUCTION MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526803",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 535 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "TURON PRODUCTION MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525224",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:55+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 500 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "АО OLMALIQ KON-METALLURGIYA KOMBINATI"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012524273",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:56+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,361 mln so'm, 3 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"TA’MINOT VA LOGISTIKA XIZMATI\" MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 3 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 3,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 9/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 9,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526057",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 744 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Коракалпогистон Республикаси Cолик бошкармаси"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 18/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 18,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525941",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:23:59+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,000 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Урганч шахар Хокимлиги"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012524928",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 1,001 mln so'm, 7 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "UNIVERSAL MOBILE SYSTEMS MCHJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 7 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 7,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Reyestrda bog'lanish topilmadi.",
+   "details": {
+    "same_address_house": false,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": false
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012519632",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:00+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 7,800 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "TIF \"O`ZMILLIY BANK\" AJ"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Bog'lanish topildi: bir manzil",
+   "details": {
+    "same_address_house": true,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": true
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 19/100: 1 ta indikator (reyestr bog'lanishi bilan).",
+   "details": {
+    "agent_score": 19,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012523782",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 3,600 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "BIZNESNI RIVOJLANTIRISH BANKI AKSIYADORLIK TIJORAT BANKI"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "lookup",
+   "status": "ok",
+   "message_uz": "Reyestr (orginfo.uz): g'olib va zaxira g'olib sahifalari o'qildi.",
+   "details": {
+    "sources": [
+     "orginfo.uz"
+    ]
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "compare",
+   "status": "ok",
+   "message_uz": "Bog'lanish topildi: bir manzil",
+   "details": {
+    "same_address_house": true,
+    "same_founder": false,
+    "same_director": false,
+    "cross_role": false,
+    "founder_chain": false,
+    "same_phone": false,
+    "same_email": false,
+    "reg_within_30d": false,
+    "new_winner": false,
+    "any_link": true
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 24/100: 2 ta indikator (reyestr bog'lanishi bilan).",
+   "details": {
+    "agent_score": 24,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012525366",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:01+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525321",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 2,080 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "Транспорт вазирлиги хузурида Транспорт назорати инспекцияси"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525321",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525321",
+   "step": "lookup",
+   "status": "skipped",
+   "message_uz": "Zaxira g'olib yo'q yoki yakka tadbirkor — reyestr solishtirilmaydi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525321",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 0/100: 0 ta indikator.",
+   "details": {
+    "agent_score": 0,
+    "n_indicators": 0
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26110012525321",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526649",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 761 mln so'm, 2 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"SHEROBOD TUMAN YO`LLARDAN FOYDALANISH KORXONASI\" DM"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526649",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 2 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 2,
+    "eval_method": "Ball usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526649",
+   "step": "lookup",
+   "status": "skipped",
+   "message_uz": "Zaxira g'olib yo'q yoki yakka tadbirkor — reyestr solishtirilmaydi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526649",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 15/100: 2 ta indikator.",
+   "details": {
+    "agent_score": 15,
+    "n_indicators": 2
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26120012526649",
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tekshiruvga tavsiya etiladi → qo'mita navbatiga qo'yildi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26121006522156",
+   "step": "watch",
+   "status": "ok",
+   "message_uz": "Yangi bayonnoma: 32,600 mln so'm, 4 ishtirokchi.",
+   "details": {
+    "status_etender": "Баённома шакллантирилган",
+    "customer": "\"O`ZBEKISTON SANOAT-QURILISH BANK\" ATB"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26121006522156",
+   "step": "read",
+   "status": "ok",
+   "message_uz": "Bayonnoma o'qildi: 4 ta taklif, g'olib va zaxira g'olib aniqlandi.",
+   "details": {
+    "n_bids": 4,
+    "eval_method": "Eng past narx usuli"
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26121006522156",
+   "step": "lookup",
+   "status": "skipped",
+   "message_uz": "Zaxira g'olib yo'q yoki yakka tadbirkor — reyestr solishtirilmaydi.",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26121006522156",
+   "step": "score",
+   "status": "ok",
+   "message_uz": "Ball 6/100: 1 ta indikator.",
+   "details": {
+    "agent_score": 6,
+    "n_indicators": 1
+   },
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": "26121006522156",
+   "step": "queue",
+   "status": "skipped",
+   "message_uz": "Kuzatuvda qoldi (kamida 2 ta indikator kerak).",
+   "details": {},
+   "mode": "replay"
+  },
+  {
+   "ts": "2026-12-03T11:24:02+05:00",
+   "run_id": "02a256de",
+   "lot": null,
+   "step": "queue",
+   "status": "ok",
+   "message_uz": "Tugadi: 44 ta lot tekshirildi, 2 tasida reyestr bog'lanishi, 6 tasi tekshiruvga tavsiya etildi.",
+   "details": {
+    "n_lots": 44,
+    "n_links": 2,
+    "n_recommended": 6
+   },
+   "mode": "replay"
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+  "runtime": {
+    "full_lots": 86851,
+    "full_seconds": 179.66,
+    "lots_10k": 10000,
+    "seconds_10k": 89.01,
+    "bids_10k": 12807,
+    "tor_requirement": "10 000 taklif <= 300 s",
+    "passed": true,
+    "note": "10k = eng oxirgi 10 000 lot; tarix ham shu 10k ichida (mustaqil ishga tushirish)."
+  },
+  "hit_rates": {
+    "perennial_runner_up": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "always_loser_pair": {
+      "lots": 0,
+      "applicable": 1425,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "refusal_chain": {
+      "lots": 24,
+      "applicable": 86851,
+      "rate": 0.0003,
+      "in_window_lots": 0
+    },
+    "decorative_bid": {
+      "lots": 3,
+      "applicable": 1425,
+      "rate": 0.0021,
+      "in_window_lots": 0
+    },
+    "rotation": {
+      "lots": 3,
+      "applicable": 86851,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "price_clustering": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "captured_customer": {
+      "lots": 35,
+      "applicable": 86851,
+      "rate": 0.0004,
+      "in_window_lots": 0
+    },
+    "near_simultaneous": {
+      "lots": 38,
+      "applicable": 1425,
+      "rate": 0.0267,
+      "in_window_lots": 4
+    },
+    "low_comp_no_drop": {
+      "lots": 19531,
+      "applicable": 86851,
+      "rate": 0.2249,
+      "in_window_lots": 29
+    },
+    "name_similarity": {
+      "lots": 4,
+      "applicable": 86851,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "vat_anomaly": {
+      "lots": 21,
+      "applicable": 1425,
+      "rate": 0.0147,
+      "in_window_lots": 2
+    },
+    "tech_decided": {
+      "lots": 2,
+      "applicable": 1425,
+      "rate": 0.0014,
+      "in_window_lots": 0
+    },
+    "info_leak": {
+      "lots": 0,
+      "applicable": 1425,
+      "rate": 0.0,
+      "in_window_lots": 0
+    },
+    "within_package_cover": {
+      "lots": 83,
+      "applicable": 1425,
+      "rate": 0.0582,
+      "in_window_lots": 80
+    },
+    "registry_link": {
+      "lots": 25,
+      "applicable": 208,
+      "rate": 0.1202,
+      "in_window_lots": 0
+    },
+    "lot_splitting": {
+      "lots": 19,
+      "applicable": 86851,
+      "rate": 0.0002,
+      "in_window_lots": 0
+    },
+    "nt_commission_concentration": {
+      "lots": 93,
+      "applicable": 1425,
+      "rate": 0.0653,
+      "in_window_lots": 91
+    },
+    "nt_new_firm_winner": {
+      "lots": 39,
+      "applicable": 86851,
+      "rate": 0.0004,
+      "in_window_lots": 1
+    }
+  },
+  "journalist": {
+    "label": "jurnalist tekshirgan lotlar (zaif yorliq): ijobiy = @revizor_uzb lotlari, salbiy = qolgan barcha lotlar",
+    "positives": 115,
+    "lots": 86851,
+    "score": {
+      "auc": 0.614,
+      "recall_at_5pct": 0.224,
+      "recall_at_25pct": 0.434,
+      "positives_in_watch": 20,
+      "positives_in_queue": 0
+    },
+    "baseline_le2_bidders": {
+      "auc": 0.621,
+      "recall_at_5pct": 0.072,
+      "recall_at_25pct": 0.358
+    },
+    "score_without_registry": {
+      "auc": 0.538,
+      "recall_at_5pct": 0.063
+    },
+    "population_note": "Reestr faqat namunadagi ~208 lotda tekshirilgan (asosan jurnalist holatlari va moslangan nazorat), shuning uchun reestr bilan populyatsiya AUC i optimistik (bir tomonlama).",
+    "case_control_registry": {
+      "label": "Moslangan holat-nazorat (reestr tekshirilgan lotlar): holat = jurnalist loti, nazorat = oy, ishtirokchilar, buyurtmachi turi va narx pasayishi bo'yicha moslangan oddiy lot",
+      "cases": 112,
+      "controls": 96,
+      "registry_any_link": {
+        "auc": 0.602,
+        "sensitivity": 0.214,
+        "false_positive_rate": 0.01
+      },
+      "score_without_registry": {
+        "auc": 0.536
+      },
+      "score_with_registry": {
+        "auc": 0.623
+      },
+      "baseline_le2_bidders": {
+        "auc": 0.512,
+        "note": "nazorat ishtirokchilar soni bo'yicha moslangan, shuning uchun bu belgi bu yerda ajrata olmaydi"
+      }
+    }
+  },
+  "validation": {
+    "adversarial": {
+      "label": "SINTETIK (raqib) — kartellar yashirinadi; haqiqiy aniqlik emas",
+      "setup": {
+        "cartels": 20,
+        "controls": 300,
+        "history_events": "6–12 alohida kun, 2 buyurtmachi",
+        "honest_third_bidder": true,
+        "cartel_bid_gap": "3–7%",
+        "phantom_wins": "1/6",
+        "submit_gap_min": "5–15",
+        "seed": 11
+      },
+      "overall": {
+        "precision_at_20": 0.05,
+        "recall_at_20": 0.05,
+        "lift_at_20": 0.8,
+        "any_signal_recall": 0.0,
+        "controls_with_any_signal": 9
+      },
+      "per_signal": {
+        "decorative_bid": {
+          "recall": 0.0,
+          "false_positive_rate": 0.0333
+        },
+        "price_clustering": {
+          "recall": 0.0,
+          "false_positive_rate": 0.0067
+        },
+        "near_simultaneous": {
+          "recall": 0.0,
+          "false_positive_rate": 0.0133
+        },
+        "info_leak": {
+          "recall": 0.0,
+          "false_positive_rate": 0.01
+        }
+      }
+    },
+    "placebo": {
+      "label": "PLACEBO — firmalar lotlar orasida tasodifiy almashtirilgan; bu signallarning yolg'on ijobiy darajasi",
+      "protocol_lots": 1425,
+      "seeds": [
+        1,
+        2
+      ],
+      "signals": {
+        "always_loser_pair": {
+          "real_lots": 0,
+          "placebo_lots_mean": 0.0,
+          "placebo_rate": 0.0,
+          "real_rate": 0.0
+        },
+        "perennial_runner_up": {
+          "real_lots": 2,
+          "placebo_lots_mean": 1.5,
+          "placebo_rate": 0.0011,
+          "real_rate": 0.0014
+        },
+        "decorative_bid": {
+          "real_lots": 3,
+          "placebo_lots_mean": 11.5,
+          "placebo_rate": 0.0081,
+          "real_rate": 0.0021
+        }
+      }
+    },
+    "weight_sensitivity": {
+      "label": "Og'irlik sezgirligi: har bir og'irlik +-50% tasodifiy o'zgartirilgan (sintetik bezovtalash)",
+      "trials": 50,
+      "jaccard_mean": 1.0,
+      "jaccard_min": 1.0,
+      "jaccard_p10": 1.0,
+      "stable_cases_80pct": 10,
+      "top_n": 20
+    }
+  },
+  "synthetic": {
+    "label": "SINTETIK — signallar izlaydigan naqshlar sun'iy kiritilgan; haqiqiy aniqlik emas",
+    "setup": {
+      "cartels": 20,
+      "controls": 200,
+      "base_rate": 0.0909,
+      "pattern_prob": 0.5,
+      "history_len": "1-4",
+      "near_x_min": 4,
+      "seed": 7
+    },
+    "summary": {
+      "precision@10": 0.7,
+      "lift@10": 7.7,
+      "precision@20": 0.45,
+      "lift@20": 4.95,
+      "precision@40": 0.3,
+      "lift@40": 3.3,
+      "recall@20": 0.45,
+      "cartels_with_any_signal": 9,
+      "controls_with_any_signal": 10
+    },
+    "fired_by_signal": {
+      "decorative_bid": {
+        "cartel": 2,
+        "control": 2
+      },
+      "low_comp_no_drop": {
+        "cartel": 2,
+        "control": 1
+      },
+      "near_simultaneous": {
+        "cartel": 9,
+        "control": 9
+      }
+    }
+  }
+}

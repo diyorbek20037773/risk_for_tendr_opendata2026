@@ -1,0 +1,48 @@
+{
+  "built_at": "2026-12-03T09:34:30",
+  "sample": null,
+  "global_red_share": 0.006397211760076452,
+  "node_red_mult": 2.0,
+  "node_red_threshold": 0.012794423520152904,
+  "protocol_name_stir_match": 0.9093535572408812,
+  "radar": {
+    "r_low_comp": "share of the node's etender lots with n_participants <= 2",
+    "r_no_drop": "share of the node's etender lots with price drop < 1%",
+    "r_concentration": "supplier: share of its contracts at its top customer; customer: share at its top supplier",
+    "r_repeat": "share of the node's scored lots where the same supplier-customer pair had >= 1 prior win (pair_prior_wins)",
+    "r_handoff": "refusal hand-off events (as refuser or taker / at this customer) per etender lot, capped at 1",
+    "r_cobid": "max Jaccard with any co-bidding partner (pairs with >= 2 joint protocol lots); customer: max over pairs bidding in its lots"
+  },
+  "timings": {
+    "pagerank_s": 2.42,
+    "betweenness_s": 116.54,
+    "betweenness_k": 256,
+    "lcc_nodes": 29463,
+    "louvain_s": 4.41,
+    "n_components": 548,
+    "total_s": 136.03
+  },
+  "counts": {
+    "nodes": {
+      "supplier": 23346,
+      "customer": 7190,
+      "category": 357,
+      "region": 14
+    },
+    "edges": {
+      "contract": 58340,
+      "sells": 30782,
+      "located": 4251,
+      "cobid": 2177,
+      "handoff": 1947
+    },
+    "clusters": 595,
+    "qizil_nodes": {
+      "supplier": 276,
+      "customer": 232,
+      "region": 2
+    },
+    "person_nodes": 2510
+  },
+  "source": "Tarmoq tahlili: NeoTech (Risk)"
+}

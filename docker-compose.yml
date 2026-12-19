@@ -1,0 +1,32 @@
+# Risk: api (FastAPI) + web (nginx). Ishga tushirish: docker compose up -d --build
+name: risk
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RISK_STATE_FILE: /srv/state/state.json
+    volumes:
+      - risk_state:/srv/state          # inspektor qarorlari va komissiya xabarlari (state.json) qayta ishga tushganda saqlanadi
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-80}:80"
+
+volumes:
+  risk_state:

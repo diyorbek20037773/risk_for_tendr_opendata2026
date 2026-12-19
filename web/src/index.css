@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #13234b;
+  --color-ink-2: #2b3a63;
+  --color-muted: #4b5878;
+  --color-faint: #75819f;
+  --color-line: #e3e9f4;
+  --color-canvas: #f3f6fc;
+
+  --color-primary: #1f5bf0;
+  --color-primary-600: #1a4fd6;
+  --color-primary-700: #163fb0;
+  --color-primary-soft: #e7eeff;
+
+  --color-teal: #2bb3a8;
+  --color-amber: #f2a33a;
+  --color-coral: #ec5f4f;
+
+  --color-narx: #f2a52a;
+  --color-ishtirok: #2f6bff;
+  --color-vaqt: #8b5cf6;
+  --color-boglanish: #1fae74;
+
+  --radius-glass: 22px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  ::selection {
+    background: #cfdcff;
+  }
+}
+
+/* Frosted glass card */
+@utility glass {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.58));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 8px 32px rgba(31, 90, 224, 0.08),
+    0 14px 34px -18px rgba(25, 45, 110, 0.22);
+  border-radius: var(--radius-glass);
+}
+
+@utility glass-strong {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 40px -16px rgba(25, 45, 110, 0.32),
+    0 2px 8px rgba(25, 45, 110, 0.06);
+  border-radius: 16px;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Background blobs ---------- */
+.bg-blobs {
+  position: absolute;
+  inset: 0;
+  min-height: 100dvh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(60vw 600px at 8% 0px, rgba(190, 216, 255, 0.95), transparent 70%),
+    radial-gradient(45vw 520px at 92% 120px, rgba(222, 210, 255, 0.85), transparent 70%),
+    radial-gradient(50vw 620px at 0% 900px, rgba(196, 240, 228, 0.8), transparent 70%),
+    radial-gradient(55vw 620px at 100% 1500px, rgba(208, 222, 255, 0.9), transparent 70%),
+    radial-gradient(50vw 600px at 10% 2200px, rgba(226, 214, 255, 0.7), transparent 70%),
+    radial-gradient(55vw 620px at 95% 2900px, rgba(196, 236, 230, 0.7), transparent 70%),
+    linear-gradient(180deg, #edf2fc 0%, #f3f5fc 50%, #eef2fb 100%);
+}
+.bg-blobs::before,
+.bg-blobs::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.75;
+}
+.bg-blobs::before {
+  width: 38vw;
+  height: 38vw;
+  left: 28vw;
+  top: 22vh;
+  background: #d9e6ff;
+}
+.bg-blobs::after {
+  width: 26vw;
+  height: 26vw;
+  right: 4vw;
+  top: 48vh;
+  background: #e7defd;
+}
+
+/* ---------- Map animations ---------- */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.map-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+.map-dash {
+  animation: dash-flow 6s linear infinite;
+}
+.map-region {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 220ms ease;
+  cursor: pointer;
+  outline: none;
+}
+.map-region:focus-visible {
+  filter: brightness(1.05) drop-shadow(0 0 0 #1f5bf0);
+  stroke: #1f5bf0;
+  stroke-width: 3;
+}
+.fade-up {
+  animation: fade-up 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(225, 232, 245, 0.7) 0%, rgba(245, 248, 253, 0.95) 50%, rgba(225, 232, 245, 0.7) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 10px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pulse,
+  .map-twinkle,
+  .map-dash,
+  .fade-up,
+  .skeleton {
+    animation: none !important;
+  }
+  .map-region {
+    transition: none;
+  }
+}
+
+/* ---------- Print: "Ma'lumotnoma (PDF)" via window.print() ---------- */
+.print-only {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .bg-blobs,
+  header,
+  footer,
+  .no-print,
+  a[href="#main"] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .glass,
+  .glass-strong {
+    background: #fff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #d6dbe6 !important;
+    break-inside: avoid;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- dual range (group year filter) ---------- */
+.dual-range input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dual-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #1f5bf0;
+  box-shadow: 0 4px 10px -4px rgba(25, 45, 110, 0.5);
+  cursor: pointer;
+}
+.dual-range input[type="range"]::-moz-range-thumb {
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #1f5bf0;
+  cursor: pointer;
+}
+.dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+  outline: 2.5px solid #1f5bf0;
+  outline-offset: 2px;
+}
+
+/* ---------- Ma'lumot oqimi ---------- */
+@keyframes df-pulse {
+  from { transform: scale(1); opacity: 0.85; }
+  to { transform: scale(1.55); opacity: 0; }
+}
+@keyframes df-flash {
+  0% { background: #fff; box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+  20% { background: #f0eaff; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35), 0 0 18px rgba(139, 92, 246, 0.45); color: #3b1d8f; }
+  100% { background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+}
+@keyframes df-dot {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.df-pulse { animation: df-pulse 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards; transform-box: view-box; }
+.df-pulse-loop { animation: df-pulse 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.df-flash { animation: df-flash 1.3s ease-out; }
+.df-dot { animation: df-dot 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .df-pulse, .df-pulse-loop, .df-flash, .df-dot { animation: none !important; }
+}
+
+/* pause CSS animations of off-screen visuals */
+.anim-paused *,
+.anim-paused *::before,
+.anim-paused *::after {
+  animation-play-state: paused !important;
+}

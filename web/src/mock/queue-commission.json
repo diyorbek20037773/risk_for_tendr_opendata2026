@@ -1,0 +1,109 @@
+[
+  {
+    "lot_id": "26120012540112",
+    "trade_id": 1184620,
+    "title": "Kanselyariya mollari",
+    "customer": "Namuna buyurtmachi №1",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Kanselyariya",
+    "amount_som": 29400000,
+    "score": null,
+    "signals": [
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "2 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": null,
+    "from_commission": false,
+    "has_protocol": false,
+    "n_participants": 3,
+    "protocol_date": "2026-12-01T10:12:00",
+    "batch_size": 1,
+    "batch_lot_ids": [
+      "26120012540112"
+    ]
+  },
+  {
+    "lot_id": "26120012540387",
+    "trade_id": 1184655,
+    "title": "Ofis mebellari",
+    "customer": "Namuna buyurtmachi №1",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Mebel",
+    "amount_som": 148000000,
+    "score": null,
+    "signals": [
+      {
+        "code": "always_loser_pair",
+        "family": "ishtirok",
+        "label": "Doim yutqazadigan juftlik"
+      }
+    ],
+    "hours_to_contract": null,
+    "from_commission": false,
+    "has_protocol": false,
+    "n_participants": 4,
+    "protocol_date": "2026-12-01T11:40:00",
+    "batch_size": 1,
+    "batch_lot_ids": [
+      "26120012540387"
+    ]
+  },
+  {
+    "lot_id": "26120012541020",
+    "trade_id": 1184702,
+    "title": "Ichimlik suvi idishlari",
+    "customer": "Namuna buyurtmachi №1",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Kommunal xizmatlar",
+    "amount_som": 36800000,
+    "score": null,
+    "signals": [],
+    "hours_to_contract": null,
+    "from_commission": false,
+    "has_protocol": false,
+    "n_participants": 2,
+    "protocol_date": "2026-11-30T16:05:00",
+    "batch_size": 1,
+    "batch_lot_ids": [
+      "26120012541020"
+    ]
+  },
+  {
+    "lot_id": "26120012541466",
+    "trade_id": 1184731,
+    "title": "Kompyuter ehtiyot qismlari",
+    "customer": "Namuna buyurtmachi №1",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Kompyuter va ofis texnikasi",
+    "amount_som": 72500000,
+    "score": null,
+    "signals": [
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      }
+    ],
+    "hours_to_contract": null,
+    "from_commission": false,
+    "has_protocol": false,
+    "n_participants": 3,
+    "protocol_date": "2026-11-29T09:30:00",
+    "batch_size": 1,
+    "batch_lot_ids": [
+      "26120012541466"
+    ]
+  }
+]

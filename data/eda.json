@@ -1,0 +1,450 @@
+{
+  "data_as_of": "2026-12-02T11:22:25",
+  "competition_curve": {
+    "rows": [
+      {
+        "n": "1",
+        "lots": 544,
+        "median_drop": 0.0256
+      },
+      {
+        "n": "2",
+        "lots": 47911,
+        "median_drop": 0.0159
+      },
+      {
+        "n": "3",
+        "lots": 19623,
+        "median_drop": 0.0432
+      },
+      {
+        "n": "4",
+        "lots": 9072,
+        "median_drop": 0.0909
+      },
+      {
+        "n": "5",
+        "lots": 4451,
+        "median_drop": 0.1358
+      },
+      {
+        "n": "6",
+        "lots": 2337,
+        "median_drop": 0.1975
+      },
+      {
+        "n": "7",
+        "lots": 1223,
+        "median_drop": 0.219
+      },
+      {
+        "n": "8+",
+        "lots": 1690,
+        "median_drop": 0.2653
+      }
+    ],
+    "takeaway_uz": "1–2 ishtirokchili lotlarda median narx pasayishi 1,6%, 4 va undan ko'p ishtirokchida 12,8%: raqobat qancha ko'p bo'lsa, narx shuncha tushadi."
+  },
+  "low_competition": {
+    "definition": "<=2 ishtirokchi va narx pasayishi <1% bo'lgan lotlar ulushi.",
+    "by_region": [
+      {
+        "code": "UZ-JI",
+        "name": "Jizzax",
+        "lots": 3677,
+        "share": 0.3617
+      },
+      {
+        "code": "UZ-SU",
+        "name": "Surxondaryo",
+        "lots": 5362,
+        "share": 0.3473
+      },
+      {
+        "code": "UZ-AN",
+        "name": "Andijon",
+        "lots": 4552,
+        "share": 0.2922
+      },
+      {
+        "code": "UZ-QR",
+        "name": "Qoraqalpog'iston",
+        "lots": 5573,
+        "share": 0.2914
+      },
+      {
+        "code": "UZ-SA",
+        "name": "Samarqand",
+        "lots": 6331,
+        "share": 0.2718
+      },
+      {
+        "code": "UZ-BU",
+        "name": "Buxoro",
+        "lots": 4855,
+        "share": 0.2503
+      },
+      {
+        "code": "UZ-NG",
+        "name": "Namangan",
+        "lots": 3714,
+        "share": 0.2472
+      },
+      {
+        "code": "UZ-QA",
+        "name": "Qashqadaryo",
+        "lots": 3988,
+        "share": 0.234
+      },
+      {
+        "code": "UZ-XO",
+        "name": "Xorazm",
+        "lots": 3275,
+        "share": 0.2266
+      },
+      {
+        "code": "UZ-NW",
+        "name": "Navoiy",
+        "lots": 4128,
+        "share": 0.2265
+      },
+      {
+        "code": "UZ-SI",
+        "name": "Sirdaryo",
+        "lots": 2902,
+        "share": 0.1878
+      },
+      {
+        "code": "UZ-FA",
+        "name": "Farg'ona",
+        "lots": 4289,
+        "share": 0.1604
+      },
+      {
+        "code": "UZ-TO",
+        "name": "Toshkent viloyati",
+        "lots": 6156,
+        "share": 0.127
+      },
+      {
+        "code": "UZ-TK",
+        "name": "Toshkent shahri",
+        "lots": 2171,
+        "share": 0.1188
+      }
+    ],
+    "by_sector": [
+      {
+        "sector": "kanselyariya/qog'oz",
+        "lots": 682,
+        "share": 0.3856
+      },
+      {
+        "sector": "umumiy nom (aniqlanmagan)",
+        "lots": 5624,
+        "share": 0.3197
+      },
+      {
+        "sector": "qishloq xo'jaligi/kimyo",
+        "lots": 544,
+        "share": 0.2978
+      },
+      {
+        "sector": "transport/avto",
+        "lots": 5315,
+        "share": 0.2897
+      },
+      {
+        "sector": "oziq-ovqat/ovqatlanish",
+        "lots": 14838,
+        "share": 0.2746
+      },
+      {
+        "sector": "qurilish/ta'mir/materiallar",
+        "lots": 14658,
+        "share": 0.2602
+      },
+      {
+        "sector": "boshqa",
+        "lots": 5494,
+        "share": 0.249
+      },
+      {
+        "sector": "tibbiyot/dori",
+        "lots": 5478,
+        "share": 0.2348
+      },
+      {
+        "sector": "uskuna/jihozlar",
+        "lots": 3523,
+        "share": 0.2293
+      },
+      {
+        "sector": "yoqilg'i/energiya resurslari",
+        "lots": 1250,
+        "share": 0.2064
+      }
+    ],
+    "takeaway_uz": "Kam raqobat eng ko'p Jizzax (36,2%) va eng kam Toshkent shahri (11,9%) viloyatida; sohalar ichida kanselyariya/qog'oz (38,6%) birinchi."
+  },
+  "bunching": {
+    "threshold_bhm": 25000,
+    "bin_width_bhm": 250,
+    "bins": [
+      {
+        "from": 23000,
+        "to": 23250,
+        "count": 38
+      },
+      {
+        "from": 23250,
+        "to": 23500,
+        "count": 54
+      },
+      {
+        "from": 23500,
+        "to": 23750,
+        "count": 37
+      },
+      {
+        "from": 23750,
+        "to": 24000,
+        "count": 44
+      },
+      {
+        "from": 24000,
+        "to": 24250,
+        "count": 71
+      },
+      {
+        "from": 24250,
+        "to": 24500,
+        "count": 54
+      },
+      {
+        "from": 24500,
+        "to": 24750,
+        "count": 58
+      },
+      {
+        "from": 24750,
+        "to": 25000,
+        "count": 121
+      },
+      {
+        "from": 25000,
+        "to": 25250,
+        "count": 13
+      },
+      {
+        "from": 25250,
+        "to": 25500,
+        "count": 8
+      },
+      {
+        "from": 25500,
+        "to": 25750,
+        "count": 3
+      },
+      {
+        "from": 25750,
+        "to": 26000,
+        "count": 3
+      },
+      {
+        "from": 26000,
+        "to": 26250,
+        "count": 2
+      },
+      {
+        "from": 26250,
+        "to": 26500,
+        "count": 5
+      },
+      {
+        "from": 26500,
+        "to": 26750,
+        "count": 6
+      },
+      {
+        "from": 26750,
+        "to": 27000,
+        "count": 6
+      }
+    ],
+    "below_2pct": 179,
+    "above_2pct": 21,
+    "bhm_assumptions": [
+      {
+        "bhm_som": 340000.0,
+        "to": "2024-09-30",
+        "deals": 49289,
+        "from": "2023-05-12"
+      },
+      {
+        "bhm_som": 375000.0,
+        "to": "2025-07-31",
+        "deals": 18546,
+        "from": "2024-10-01"
+      },
+      {
+        "bhm_som": 412000.0,
+        "to": "2026-08-30",
+        "deals": 16838,
+        "from": "2025-08-01"
+      },
+      {
+        "bhm_som": 440000.0,
+        "to": "2026-12-02",
+        "deals": 4272,
+        "from": "2026-09-01"
+      }
+    ],
+    "note": "Faqat so'mdagi bitimlar. BHM (bazaviy hisoblash miqdori) bayonnoma sanasidagi qiymat; qiymatlar jadvali FARAZ (rasmiy manba bilan tekshirilmagan, analysis/04_markets.py). Nisbat = boshlang'ich narx / BHM.",
+    "takeaway_uz": "25 000 BHM chegarasidan 2% pastda 179 ta, 2% yuqorida 21 ta lot (8,5 barobar farq): xaridni chegaradan pastga tushirish uchun bo'lishga shubha bor, tekshirish kerak."
+  },
+  "december": {
+    "rows": [
+      {
+        "month": 1,
+        "lots": 2833,
+        "low_comp_share": 0.1758
+      },
+      {
+        "month": 2,
+        "lots": 4383,
+        "low_comp_share": 0.1659
+      },
+      {
+        "month": 3,
+        "lots": 4691,
+        "low_comp_share": 0.2089
+      },
+      {
+        "month": 4,
+        "lots": 5905,
+        "low_comp_share": 0.1887
+      },
+      {
+        "month": 5,
+        "lots": 9054,
+        "low_comp_share": 0.2217
+      },
+      {
+        "month": 6,
+        "lots": 9033,
+        "low_comp_share": 0.2418
+      },
+      {
+        "month": 7,
+        "lots": 9882,
+        "low_comp_share": 0.2324
+      },
+      {
+        "month": 8,
+        "lots": 8548,
+        "low_comp_share": 0.2272
+      },
+      {
+        "month": 9,
+        "lots": 8226,
+        "low_comp_share": 0.2295
+      },
+      {
+        "month": 10,
+        "lots": 8520,
+        "low_comp_share": 0.2311
+      },
+      {
+        "month": 11,
+        "lots": 7969,
+        "low_comp_share": 0.2337
+      },
+      {
+        "month": 12,
+        "lots": 7807,
+        "low_comp_share": 0.2643
+      }
+    ],
+    "december_share": 0.2643,
+    "rest_share": 0.221,
+    "delta_pp": 4.33,
+    "takeaway_uz": "Dekabrda kam raqobatli lotlar ulushi 26,4%, qolgan oylarda 22,1% (4,3 foiz punkt farq): yil oxirida shoshilinch xarid."
+  },
+  "rotation": {
+    "customers_tested": 909,
+    "significant": 7,
+    "p_threshold": 0.1,
+    "examples": [
+      {
+        "customer": "Шахар мажбурий даволаш наркология шифохонаси",
+        "deals": 18,
+        "k": 2,
+        "p_value": 0.004,
+        "pattern": "ABABABAABABAABABA",
+        "firms": [
+          "ЧП SAODAT-BARAKA",
+          "\"SAID HOJI\" masuliyati cheklangan jamiyati"
+        ]
+      },
+      {
+        "customer": "Шахар 5-сонли юкумли касалликлар клиник шифохонаси",
+        "deals": 19,
+        "k": 2,
+        "p_value": 0.097,
+        "pattern": "ABAABABBAABABBABAA",
+        "firms": [
+          "ЧП SAODAT-BARAKA",
+          "\"SAID HOJI\" masuliyati cheklangan jamiyati"
+        ]
+      },
+      {
+        "customer": "Sirdaryo viloyati Yangiyer ShTB Yangiyer shahar markaziy kasalxonasi",
+        "deals": 42,
+        "k": 2,
+        "p_value": 0.078,
+        "pattern": "ABBABABBABABBABBABABBABB",
+        "firms": [
+          "NOZIMA-LAZZAT-TAOM MCHJ",
+          "YTT-4569BB"
+        ]
+      }
+    ],
+    "takeaway_uz": "15+ lotli 909 ta buyurtmachidan 7 tasida 2–4 firma navbatma-navbat yutgan (p <= 0,1); bu butun davr bo'yicha ta'riflovchi natija, lot balli esa faqat oldingi ma'lumotdan hisoblanadi."
+  },
+  "refusal_chains": {
+    "lots": 2084,
+    "pairs": 1827,
+    "repeated_pairs": 153,
+    "reciprocal_pairs": 26,
+    "cycles": 9,
+    "groups": 46,
+    "takeaway_uz": "2084 ta lotda g'olib rad etib, lot boshqa firmaga o'tgan; 153 ta juftlik takrorlangan, 26 tasi ikki tomonlama, 9 ta yopiq halqa bor."
+  },
+  "protocol_screens": {
+    "definition": "G'olib narxni >=5% tushirgan (g'olib/start <= 0,95) va >=2 taklifli lotlarda yutqazgan ishtirokchi boshlang'ich narxning >=99% ida taklif bergan lotlar ulushi. 'sleepy' guruhi ta'rifiga ko'ra (g'olib narxni <1% tushirgan) bu shartga kirmaydi.",
+    "by_group": [
+      {
+        "group": "neotech",
+        "group_name": "NeoTech to'liq namuna",
+        "lots": 349,
+        "share": 0.2579
+      },
+      {
+        "group": "random",
+        "group_name": "tasodifiy (o'zimiz)",
+        "lots": 55,
+        "share": 0.1818
+      },
+      {
+        "group": "refusal",
+        "group_name": "rad etish (o'zimiz)",
+        "lots": 49,
+        "share": 0.2041
+      }
+    ],
+    "overall_share": 0.2428,
+    "lots": 453,
+    "takeaway_uz": "G'olib narxni >=5% tushirgan 453 ta bayonnomali lotda 'bezak' taklif ulushi 24,3% (NeoTech namunasida 25,8%, o'zimizning tasodifiy namunada 18,2%). Bu belgi lot emas, firma darajasida (takrorlansa) ishlatiladi."
+  }
+}

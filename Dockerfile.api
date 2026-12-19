@@ -1,0 +1,33 @@
+# Risk API (FastAPI). Build context = repo root (this folder).
+# Repo papkasi konteynerda /srv/app bo'ladi, WORKDIR=/srv, shuning uchun `app.api.main:app` lokal bilan bir xil ishlaydi.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8 \
+    PYTHONPATH=/srv \
+    RISK_STATE_FILE=/srv/state/state.json
+
+WORKDIR /srv
+
+COPY api/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+COPY api/ /srv/app/api/
+COPY pipeline/ /srv/app/pipeline/
+COPY data/ /srv/app/data/
+
+# Oddiy foydalanuvchi; data/ yozilishi mumkin (RISK_MASK_SALT berilmasa .mask_salt shu yerda yaratiladi),
+# /srv/state — state.json uchun volume.
+RUN useradd --create-home --uid 10001 risk \
+ && mkdir -p /srv/state \
+ && chown -R risk:risk /srv/app/data /srv/state
+USER risk
+
+EXPOSE 8000
+
+# Isitish (warm-up) FastAPI startup hodisasida bajariladi: port faqat keshlar tayyor bo'lgach ochiladi.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"
+
+CMD ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]

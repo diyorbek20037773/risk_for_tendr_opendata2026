@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.log
+**/.playwright-cli
+**/*.pdf
+**/.salt
+**/.mask_salt
+**/.env
+**/*.env
+.git
+design
+docs
+data/state.json
+data/*.tmp

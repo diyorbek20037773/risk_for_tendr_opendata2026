@@ -1,0 +1,544 @@
+[
+  {
+    "lot_id": "26110012525462",
+    "trade_id": 1184022,
+    "title": "Ofis texnikasi xaridi",
+    "customer": "Namuna buyurtmachi №1",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Kompyuter va ofis texnikasi",
+    "amount_som": 412000000,
+    "score": 91,
+    "signals": [
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      },
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "2 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 41,
+    "from_commission": false,
+    "has_protocol": true,
+    "batch_size": 4,
+    "batch_lot_ids": [
+      "26110012525462",
+      "26110012525463",
+      "26110012525464",
+      "26110012525465"
+    ]
+  },
+  {
+    "lot_id": "26110012519873",
+    "trade_id": 1183764,
+    "title": "Kommunal xizmatlar",
+    "customer": "Namuna buyurtmachi №2",
+    "region": "UZ-SA",
+    "region_name": "Samarqand",
+    "sector": "Kommunal xizmatlar",
+    "amount_som": 378000000,
+    "score": 88,
+    "signals": [
+      {
+        "code": "always_loser_pair",
+        "family": "ishtirok",
+        "label": "Doim yutqazadigan juftlik"
+      },
+      {
+        "code": "no_price_drop",
+        "family": "narx",
+        "label": "Narx tushmagan"
+      },
+      {
+        "code": "captured_buyer",
+        "family": "boglanish",
+        "label": "Egallangan buyurtmachi"
+      }
+    ],
+    "hours_to_contract": 38,
+    "from_commission": true,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012531190",
+    "trade_id": 1184311,
+    "title": "Dori vositalari xaridi",
+    "customer": "Namuna buyurtmachi №3",
+    "region": "UZ-TO",
+    "region_name": "Toshkent viloyati",
+    "sector": "Tibbiyot",
+    "amount_som": 521000000,
+    "score": 84,
+    "signals": [
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "5 daqiqa farq"
+      },
+      {
+        "code": "price_cluster",
+        "family": "narx",
+        "label": "Narxlar to‘planishi"
+      },
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      }
+    ],
+    "hours_to_contract": 52,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012508841",
+    "trade_id": 1183502,
+    "title": "Qurilish materiallari",
+    "customer": "Namuna buyurtmachi №4",
+    "region": "UZ-FA",
+    "region_name": "Farg‘ona",
+    "sector": "Qurilish",
+    "amount_som": 295000000,
+    "score": 80,
+    "signals": [
+      {
+        "code": "name_similarity",
+        "family": "boglanish",
+        "label": "Nom o‘xshashligi"
+      },
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "always_loser_pair",
+        "family": "ishtirok",
+        "label": "Doim yutqazadigan juftlik"
+      }
+    ],
+    "hours_to_contract": 29,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012527716",
+    "trade_id": 1184105,
+    "title": "Transport xizmatlari",
+    "customer": "Namuna buyurtmachi №5",
+    "region": "UZ-NG",
+    "region_name": "Namangan",
+    "sector": "Transport",
+    "amount_som": 267000000,
+    "score": 76,
+    "signals": [
+      {
+        "code": "captured_buyer",
+        "family": "boglanish",
+        "label": "Egallangan buyurtmachi"
+      },
+      {
+        "code": "bid_rotation",
+        "family": "ishtirok",
+        "label": "Navbat bilan yutish"
+      }
+    ],
+    "hours_to_contract": 63,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012533027",
+    "trade_id": 1184390,
+    "title": "Maktab mebellari",
+    "customer": "Namuna buyurtmachi №6",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Mebel",
+    "amount_som": 184000000,
+    "score": 74,
+    "signals": [
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "11 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 22,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012521458",
+    "trade_id": 1183891,
+    "title": "Yo‘l ta’mirlash ishlari",
+    "customer": "Namuna buyurtmachi №7",
+    "region": "UZ-SU",
+    "region_name": "Surxondaryo",
+    "sector": "Qurilish",
+    "amount_som": 1420000000,
+    "score": 73,
+    "signals": [
+      {
+        "code": "reject_chain",
+        "family": "ishtirok",
+        "label": "Rad etish zanjiri"
+      },
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      }
+    ],
+    "hours_to_contract": 47,
+    "from_commission": false,
+    "has_protocol": true,
+    "batch_size": 2,
+    "batch_lot_ids": [
+      "26110012521458",
+      "26110012521459"
+    ]
+  },
+  {
+    "lot_id": "26110012517305",
+    "trade_id": 1183680,
+    "title": "Oziq-ovqat mahsulotlari",
+    "customer": "Namuna buyurtmachi №8",
+    "region": "UZ-JI",
+    "region_name": "Jizzax",
+    "sector": "Oziq-ovqat",
+    "amount_som": 96400000,
+    "score": 71,
+    "signals": [
+      {
+        "code": "bid_rotation",
+        "family": "ishtirok",
+        "label": "Navbat bilan yutish"
+      },
+      {
+        "code": "no_price_drop",
+        "family": "narx",
+        "label": "Narx tushmagan"
+      }
+    ],
+    "hours_to_contract": 18,
+    "from_commission": true,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012529964",
+    "trade_id": 1184207,
+    "title": "Elektr jihozlari",
+    "customer": "Namuna buyurtmachi №9",
+    "region": "UZ-AN",
+    "region_name": "Andijon",
+    "sector": "Elektr jihozlari",
+    "amount_som": 620000000,
+    "score": 70,
+    "signals": [
+      {
+        "code": "price_cluster",
+        "family": "narx",
+        "label": "Narxlar to‘planishi"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "5 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 55,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012514770",
+    "trade_id": 1183559,
+    "title": "Isitish qozonlari",
+    "customer": "Namuna buyurtmachi №10",
+    "region": "UZ-SU",
+    "region_name": "Surxondaryo",
+    "sector": "Qurilish",
+    "amount_som": 338000000,
+    "score": 69,
+    "signals": [
+      {
+        "code": "always_loser_pair",
+        "family": "ishtirok",
+        "label": "Doim yutqazadigan juftlik"
+      },
+      {
+        "code": "vat_anomaly",
+        "family": "narx",
+        "label": "QQS anomaliyasi"
+      }
+    ],
+    "hours_to_contract": 34,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012530418",
+    "trade_id": 1184276,
+    "title": "Laboratoriya reagentlari",
+    "customer": "Namuna buyurtmachi №11",
+    "region": "UZ-SA",
+    "region_name": "Samarqand",
+    "sector": "Tibbiyot",
+    "amount_som": 147000000,
+    "score": 68,
+    "signals": [
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      }
+    ],
+    "hours_to_contract": 60,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012522093",
+    "trade_id": 1183922,
+    "title": "Kanselyariya mollari",
+    "customer": "Namuna buyurtmachi №12",
+    "region": "UZ-QA",
+    "region_name": "Qashqadaryo",
+    "sector": "Kanselyariya",
+    "amount_som": 29400000,
+    "score": 66,
+    "signals": [
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "2 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 26,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012526631",
+    "trade_id": 1184066,
+    "title": "Suv quvurlari",
+    "customer": "Namuna buyurtmachi №13",
+    "region": "UZ-SI",
+    "region_name": "Sirdaryo",
+    "sector": "Kommunal xizmatlar",
+    "amount_som": 712000000,
+    "score": 65,
+    "signals": [
+      {
+        "code": "no_price_drop",
+        "family": "narx",
+        "label": "Narx tushmagan"
+      },
+      {
+        "code": "captured_buyer",
+        "family": "boglanish",
+        "label": "Egallangan buyurtmachi"
+      }
+    ],
+    "hours_to_contract": 44,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012511284",
+    "trade_id": 1183437,
+    "title": "Tibbiy sarf materiallari",
+    "customer": "Namuna buyurtmachi №14",
+    "region": "UZ-XO",
+    "region_name": "Xorazm",
+    "sector": "Tibbiyot",
+    "amount_som": 88200000,
+    "score": 64,
+    "signals": [
+      {
+        "code": "price_cluster",
+        "family": "narx",
+        "label": "Narxlar to‘planishi"
+      }
+    ],
+    "hours_to_contract": 70,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012532150",
+    "trade_id": 1184352,
+    "title": "Obodonlashtirish ishlari",
+    "customer": "Namuna buyurtmachi №15",
+    "region": "UZ-SA",
+    "region_name": "Samarqand",
+    "sector": "Qurilish",
+    "amount_som": 964000000,
+    "score": 63,
+    "signals": [
+      {
+        "code": "reject_chain",
+        "family": "ishtirok",
+        "label": "Rad etish zanjiri"
+      },
+      {
+        "code": "name_similarity",
+        "family": "boglanish",
+        "label": "Nom o‘xshashligi"
+      }
+    ],
+    "hours_to_contract": 31,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012518822",
+    "trade_id": 1183733,
+    "title": "Kiyim-kechak (forma)",
+    "customer": "Namuna buyurtmachi №16",
+    "region": "UZ-TK",
+    "region_name": "Toshkent shahri",
+    "sector": "Yengil sanoat",
+    "amount_som": 233000000,
+    "score": 62,
+    "signals": [
+      {
+        "code": "perennial_runner_up",
+        "family": "ishtirok",
+        "label": "Doim 2-o‘rinda"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "11 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 58,
+    "from_commission": true,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012524007",
+    "trade_id": 1184003,
+    "title": "Yoqilg‘i xaridi",
+    "customer": "Namuna buyurtmachi №17",
+    "region": "UZ-TO",
+    "region_name": "Toshkent viloyati",
+    "sector": "Yoqilg‘i",
+    "amount_som": 402000000,
+    "score": 61,
+    "signals": [
+      {
+        "code": "bid_rotation",
+        "family": "ishtirok",
+        "label": "Navbat bilan yutish"
+      },
+      {
+        "code": "cover_bid",
+        "family": "narx",
+        "label": "Bezak taklif"
+      }
+    ],
+    "hours_to_contract": 39,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012509563",
+    "trade_id": 1183518,
+    "title": "Qishloq xo‘jaligi texnikasi ehtiyot qismlari",
+    "customer": "Namuna buyurtmachi №18",
+    "region": "UZ-QR",
+    "region_name": "Qoraqalpog‘iston",
+    "sector": "Avtomobil va texnika",
+    "amount_som": 176000000,
+    "score": 60,
+    "signals": [
+      {
+        "code": "always_loser_pair",
+        "family": "ishtirok",
+        "label": "Doim yutqazadigan juftlik"
+      }
+    ],
+    "hours_to_contract": 65,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012520716",
+    "trade_id": 1183870,
+    "title": "Server uskunalari",
+    "customer": "Namuna buyurtmachi №19",
+    "region": "UZ-BU",
+    "region_name": "Buxoro",
+    "sector": "Kompyuter va ofis texnikasi",
+    "amount_som": 1080000000,
+    "score": 59,
+    "signals": [
+      {
+        "code": "vat_anomaly",
+        "family": "narx",
+        "label": "QQS anomaliyasi"
+      },
+      {
+        "code": "price_cluster",
+        "family": "narx",
+        "label": "Narxlar to‘planishi"
+      }
+    ],
+    "hours_to_contract": 50,
+    "from_commission": false,
+    "has_protocol": true
+  },
+  {
+    "lot_id": "26110012528349",
+    "trade_id": 1184160,
+    "title": "Ovqatlanish xizmatlari",
+    "customer": "Namuna buyurtmachi №20",
+    "region": null,
+    "region_name": null,
+    "sector": "Oziq-ovqat",
+    "amount_som": 312000000,
+    "score": 58,
+    "signals": [
+      {
+        "code": "no_price_drop",
+        "family": "narx",
+        "label": "Narx tushmagan"
+      },
+      {
+        "code": "close_submission",
+        "family": "vaqt",
+        "label": "5 daqiqa farq"
+      }
+    ],
+    "hours_to_contract": 27,
+    "from_commission": false,
+    "has_protocol": true
+  }
+]

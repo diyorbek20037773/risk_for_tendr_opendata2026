@@ -1,0 +1,511 @@
+{
+ "generated_by": "python scripts/make_integration_catalog.py",
+ "legend": {
+  "real": "ochiq ma'lumotdan, bugun ishlatilmoqda",
+  "sintetik": "SINTETIK oqim — integratsiya ssenariysi, real ma'lumot emas",
+  "real+sintetik": "bir qismi real (ochiq), bir qismi sintetik",
+  "rejada": "rejalashtirilgan, ko'rsatilmaydi"
+ },
+ "sources": [
+  {
+   "id": "uzex",
+   "agency": "UZEX (etender.uzex.uz, xarid.uzex.uz) — savdo operatori",
+   "status": "real+sintetik",
+   "status_note": "Bitimlar va bayonnomalar (narxlar, ballar, vaqt) — REAL, ochiq. IP, ERI, qurilma — SINTETIK.",
+   "fields": [
+    "barcha takliflar (yutqazganlar ham) real vaqtda, bayonnomadan oldin",
+    "taklif yuborilgan vaqt (soniyagacha)",
+    "taklif yuborilgan IP manzil",
+    "ERI sertifikati egasi (JSHSHR)",
+    "qurilma/brauzer izi",
+    "hujjat metama'lumoti (muallif, dastur, yaratilgan vaqt)",
+    "zakalat/bank kafolati"
+   ],
+   "frequency": "real vaqt (webhook) yoki har 15 daqiqada",
+   "method": "REST API + webhook, VPN/hukumat tarmog'i",
+   "indicators": [
+    "same_ip",
+    "same_esign",
+    "fast_submissions",
+    "cover_pair",
+    "perennial_runner_up"
+   ],
+   "vm653": [
+    "2-ilova №22 (bir shaxs bergan takliflar)",
+    "№9 (soxta taklif)",
+    "№11"
+   ],
+   "legal": "VM-653 4-band; operator bilan ma'lumot almashish bitimi",
+   "icon_hint": "gavel",
+   "example_payload": {
+    "lot": "SL-104233",
+    "bid_id": "B-77812",
+    "bidder": "SF-3a91c2",
+    "submitted_at": "2026-12-02T22:41:07+05:00",
+    "ip": "10.x.x.17 (maskalangan)",
+    "esign_holder": "P-5c1e0a (JSHSHR maskalangan)",
+    "price": 1250000000,
+    "doc_meta": {
+     "author": "user01",
+     "app": "MS Word",
+     "created": "2026-12-02T21:58:00"
+    },
+    "is_synthetic": true
+   },
+   "need": "minimal",
+   "need_reason": "IP, ERI, metama'lumot — yashirin bog'lanishning eng arzon dalili (2-ilova №21, 22, 24)",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "icppa",
+   "agency": "Davlat xaridlari portali (xarid.icppa.uz) — Sanoat kooperatsiyasi va davlat xaridlari agentligi",
+   "status": "real",
+   "status_note": "Lotlar, ENKT kodi, viloyat/tuman — REAL, ochiq API (12 oy).",
+   "fields": [
+    "lot va reja-jadval",
+    "ENKT tovar kodi",
+    "viloyat, tuman",
+    "texnik topshiriq matni",
+    "malaka talablari",
+    "shikoyatlar"
+   ],
+   "frequency": "kuniga 1 marta (hozir), real vaqt (integratsiyada)",
+   "method": "ochiq REST API",
+   "indicators": [
+    "brand_in_spec",
+    "captive_customer (bozor ta'rifi)"
+   ],
+   "vm653": [
+    "2-ilova №1–3"
+   ],
+   "legal": "ochiq ma'lumot (manba ko'rsatiladi)",
+   "icon_hint": "cart",
+   "example_payload": {
+    "lot_id": 1882301,
+    "enkt": "42.11.10",
+    "region": "Jizzax",
+    "district": "Forish",
+    "spec_text": "…",
+    "requirements": [
+     "litsenziya",
+     "3 yillik tajriba"
+    ],
+    "source": "xarid.icppa.uz (real, ochiq)"
+   },
+   "need": "minimal",
+   "need_reason": "allaqachon ochiq; bozor ta'rifi va texnik topshiriq",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "registry",
+   "agency": "Adliya vazirligi — yuridik shaxslar yagona davlat reyestri (my.gov.uz tadbirkorlar moduli)",
+   "status": "real+sintetik",
+   "status_note": "Manzil va ro'yxatdan o'tgan sana (orginfo.uz, 1 649 firma) — REAL. Ta'sischilar, ulushlar, rahbar — SINTETIK.",
+   "fields": [
+    "ta'sischilar (JSHSHR/STIR) va ulushlar",
+    "rahbar (JSHSHR)",
+    "ro'yxatdan o'tgan sana",
+    "yuridik manzil",
+    "o'zgarishlar tarixi"
+   ],
+   "frequency": "kuniga 1 marta (o'zgarishlar)",
+   "method": "SOAP/REST (Yagona interaktiv davlat xizmatlari portali orqali)",
+   "indicators": [
+    "same_founder",
+    "registered_same_period",
+    "same_address",
+    "new_firm_winner"
+   ],
+   "vm653": [
+    "1-nizom (affillanganlik: ulush, rahbarlik)",
+    "2-ilova №8, №21, №23"
+   ],
+   "legal": "VM-653 1-nizom; 4-band",
+   "icon_hint": "building",
+   "example_payload": {
+    "stir": "SF-3a91c2",
+    "reg_date": "2024-03-11",
+    "address": "… (maskalangan)",
+    "founders": [
+     {
+      "person": "P-91ab02",
+      "share": 0.6
+     },
+     {
+      "person": "P-0c7d4e",
+      "share": 0.4
+     }
+    ],
+    "director": "P-91ab02",
+    "is_synthetic": true
+   },
+   "need": "minimal",
+   "need_reason": "faqat manzil, sana va O'ZGARISHLAR TARIXI (ta'sischilar almashuvi) — to'g'ridan-to'g'ri ulushni portal tekshiradi",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "fhdy",
+   "agency": "FHDY arxivi (Adliya vazirligi) — fuqarolik holati dalolatnomalari",
+   "status": "sintetik",
+   "status_note": "Qarindoshlik bog'lanishlari — SINTETIK.",
+   "fields": [
+    "yaqin qarindoshlar: ota-ona, aka-uka, opa-singil, farzandlar, er-xotin va ularning qarindoshlari (JSHSHR bo'yicha)"
+   ],
+   "frequency": "so'rov bo'yicha (JSHSHR → qarindoshlar)",
+   "method": "himoyalangan so'rov API, har bir so'rov jurnalga yoziladi",
+   "indicators": [
+    "relative_founders",
+    "official_relative"
+   ],
+   "vm653": [
+    "1-nizom (yaqin qarindoshlik)",
+    "manfaatlar to'qnashuvi"
+   ],
+   "legal": "VM-653 1-nizom; shaxsga doir ma'lumotlar qonuni",
+   "icon_hint": "family",
+   "example_payload": {
+    "person": "P-91ab02",
+    "relatives": [
+     {
+      "person": "P-7781fe",
+      "relation": "aka-uka"
+     },
+     {
+      "person": "P-02d9aa",
+      "relation": "turmush o'rtog'i"
+     }
+    ],
+    "is_synthetic": true
+   },
+   "need": "portal",
+   "need_reason": "qarindoshlikni VM-653 bo'yicha portal o'zi tekshiradi; Risk uchun shart emas, maxfiylik narxi eng yuqori",
+   "need_label": "Portal tekshiradi — Risk uchun shart emas"
+  },
+  {
+   "id": "labor",
+   "agency": "Yagona milliy mehnat tizimi (Bandlik va kambag'allikni qisqartirish vazirligi)",
+   "status": "sintetik",
+   "status_note": "Kim qayerda ishlaydi — SINTETIK.",
+   "fields": [
+    "xodim (JSHSHR) → ish beruvchi (STIR)",
+    "lavozim",
+    "ishga kirgan/chiqqan sana"
+   ],
+   "frequency": "kuniga 1 marta",
+   "method": "REST API",
+   "indicators": [
+    "shared_staff (raqobatchilarda bir buxgalter/xodim)",
+    "commission_conflict (komissiya a'zosi ishtirokchida ishlagan)"
+   ],
+   "vm653": [
+    "1-nizom",
+    "2-ilova №22"
+   ],
+   "legal": "VM-653 1-nizom",
+   "icon_hint": "badge",
+   "example_payload": {
+    "person": "P-55e0c1",
+    "employer": "SF-8b20d7",
+    "position": "bosh hisobchi",
+    "from": "2023-01-10",
+    "to": null,
+    "is_synthetic": true
+   },
+   "need": "keyinroq",
+   "need_reason": "foydali, lekin birinchi navbatda emas",
+   "need_label": "Keyinroq"
+  },
+  {
+   "id": "tax",
+   "agency": "Soliq qo'mitasi — e-faktura (ESF), soliq to'lovchi reyestri, hisobotlar",
+   "status": "sintetik",
+   "status_note": "E-faktura bog'lanishlari, aylanma, xodimlar soni — SINTETIK.",
+   "fields": [
+    "e-faktura: sotuvchi ↔ xaridor, summa, sana",
+    "QQS to'lovchi holati",
+    "aylanma, xodimlar soni",
+    "soliq hisobotlari yuborilgan IP",
+    "kontakt telefoni",
+    "soliq qarzi"
+   ],
+   "frequency": "kuniga 1 marta (e-faktura — real vaqt)",
+   "method": "REST API (my.soliq.uz backend)",
+   "indicators": [
+    "einvoice_link",
+    "subcontract_to_loser (g'olib yutqazganga to'laydi)",
+    "shell_firm (xodimsiz, aylanmasiz)",
+    "same_phone"
+   ],
+   "vm653": [
+    "2-ilova №11",
+    "№22",
+    "17-d"
+   ],
+   "legal": "VM-653 4-band; Soliq kodeksi (soliq siri — faqat vakolatli organ)",
+   "icon_hint": "receipt",
+   "example_payload": {
+    "invoice_id": "ESF-2026-0099812",
+    "seller": "SF-3a91c2",
+    "buyer": "SF-8b20d7",
+    "amount": 84000000,
+    "date": "2026-11-28",
+    "seller_staff": 0,
+    "seller_turnover_12m": 91000000,
+    "is_synthetic": true
+   },
+   "need": "minimal",
+   "need_reason": "faqat e-faktura grafi va telefon (yutqazganga subpudrat, №20, 23); soliq qarzi har tenderda allaqachon tekshiriladi",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "customs",
+   "agency": "Bojxona qo'mitasi — yuk bojxona deklaratsiyalari (YuBD)",
+   "status": "sintetik",
+   "status_note": "Import deklaratsiyalari va brokerlar — SINTETIK.",
+   "fields": [
+    "importer (STIR)",
+    "bojxona brokeri",
+    "xorijiy yetkazib beruvchi",
+    "TN VED kodi",
+    "bojxona qiymati"
+   ],
+   "frequency": "kuniga 1 marta",
+   "method": "REST API",
+   "indicators": [
+    "customs_link (umumiy broker/xorijiy yetkazib beruvchi)",
+    "overpricing (taklif narxi ≫ import qiymati)"
+   ],
+   "vm653": [
+    "2-ilova №7",
+    "17-d"
+   ],
+   "legal": "VM-653 4-band",
+   "icon_hint": "ship",
+   "example_payload": {
+    "declaration": "GTD-26-114502",
+    "importer": "SF-8b20d7",
+    "broker": "BR-017",
+    "foreign_supplier": "FS-2210",
+    "hs_code": "8471.30",
+    "customs_value": 21000000,
+    "is_synthetic": true
+   },
+   "need": "keyinroq",
+   "need_reason": "import narxi bilan solishtirish — keyingi bosqich",
+   "need_label": "Keyinroq"
+  },
+  {
+   "id": "depository",
+   "agency": "Qimmatli qog'ozlar markaziy depozitariysi",
+   "status": "sintetik",
+   "status_note": "AJ aksiyadorlari — SINTETIK.",
+   "fields": [
+    "aksiyadorlik jamiyatlari aksiyadorlari va ulushlari"
+   ],
+   "frequency": "haftada 1 marta",
+   "method": "REST API",
+   "indicators": [
+    "same_founder (AJ)"
+   ],
+   "vm653": [
+    "1-nizom"
+   ],
+   "legal": "VM-653 1-nizom",
+   "icon_hint": "chart-pie",
+   "example_payload": {
+    "issuer": "SF-c1d2e3",
+    "shareholders": [
+     {
+      "holder": "P-91ab02",
+      "share": 0.12
+     }
+    ],
+    "is_synthetic": true
+   },
+   "need": "allaqachon",
+   "need_reason": "to'g'ridan-to'g'ri egalik — portal tekshiradi",
+   "need_label": "Xaridda allaqachon tekshiriladi"
+  },
+  {
+   "id": "beneficiary",
+   "agency": "Benefitsiar mulkdorlar ro'yxati",
+   "status": "sintetik",
+   "status_note": "Yakuniy egalari — SINTETIK.",
+   "fields": [
+    "yakuniy benefitsiar (JSHSHR)",
+    "egalik zanjiri"
+   ],
+   "frequency": "haftada 1 marta",
+   "method": "REST API",
+   "indicators": [
+    "same_beneficiary"
+   ],
+   "vm653": [
+    "1-nizom"
+   ],
+   "legal": "VM-653 1-nizom",
+   "icon_hint": "key",
+   "example_payload": {
+    "company": "SF-3a91c2",
+    "ultimate_owner": "P-91ab02",
+    "chain": [
+     "SF-3a91c2",
+     "SF-c1d2e3"
+    ],
+    "is_synthetic": true
+   },
+   "need": "allaqachon",
+   "need_reason": "to'g'ridan-to'g'ri egalik — portal tekshiradi",
+   "need_label": "Xaridda allaqachon tekshiriladi"
+  },
+  {
+   "id": "mib",
+   "agency": "Majburiy ijro byurosi, insofsiz ijrochilar reyestri",
+   "status": "real",
+   "status_note": "Bayonnomadagi malaka tekshiruvi natijalari orqali — REAL.",
+   "fields": [
+    "qarzdorlik",
+    "insofsiz ijrochilar ro'yxati"
+   ],
+   "frequency": "har savdoda",
+   "method": "bayonnoma (hozir), API (integratsiyada)",
+   "indicators": [
+    "qualification context"
+   ],
+   "vm653": [
+    "—"
+   ],
+   "legal": "ochiq/operator",
+   "icon_hint": "scale",
+   "example_payload": {
+    "stir": "SF-3a91c2",
+    "debt": 0,
+    "unfair_supplier": false,
+    "source": "bayonnoma malaka tekshiruvi (real)"
+   },
+   "need": "allaqachon",
+   "need_reason": "har tenderda malaka tekshiruvida (1 065 / 1 065)",
+   "need_label": "Xaridda allaqachon tekshiriladi"
+  },
+  {
+   "id": "banks",
+   "agency": "Markaziy bank / tijorat banklari — bank kafolatlari va to'lovlar",
+   "status": "rejada",
+   "status_note": "Hozir ko'rsatilmaydi; alohida qonuniy asos kerak.",
+   "fields": [
+    "bank kafolati: bank, filial, berilgan vaqt",
+    "shartnomadan keyingi to'lovlar (g'olib → yutqazgan)"
+   ],
+   "frequency": "—",
+   "method": "—",
+   "indicators": [
+    "same_guarantee_branch_time",
+    "side_payment"
+   ],
+   "vm653": [
+    "2-ilova №9"
+   ],
+   "legal": "bank siri — sud/qonun bilan",
+   "icon_hint": "bank",
+   "example_payload": null,
+   "need": "keyinroq",
+   "need_reason": "bank siri — alohida qonuniy asos",
+   "need_label": "Keyinroq"
+  },
+  {
+   "id": "committee",
+   "agency": "Raqobat qo'mitasi ichki bazasi — ko'rilgan ishlar va qarorlar",
+   "status": "rejada",
+   "status_note": "Pilotda ulanadi: modelni o'qitish uchun REAL labellar (eng muhim manba).",
+   "fields": [
+    "ish raqami, lotlar, firmalar",
+    "qaror (tasdiqlangan/rad)",
+    "jarima",
+    "sxema turi"
+   ],
+   "frequency": "har qarorda",
+   "method": "ichki API",
+   "indicators": [
+    "label (y) — aniqlikni o'lchash va qayta o'qitish"
+   ],
+   "vm653": [
+    "2-nizom 11-band"
+   ],
+   "legal": "qo'mita ichki",
+   "icon_hint": "shield",
+   "example_payload": null,
+   "need": "minimal",
+   "need_reason": "real labellar — aniqlikni o'lchash va qayta o'qitish",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "portal_rejections",
+   "agency": "Davlat xaridlari portali — affillanganlik uchun rad etilgan takliflar jurnali",
+   "status": "rejada",
+   "status_note": "Hozir ochiq emas; label manbai sifatida pilotda ulanadi.",
+   "fields": [
+    "rad etilgan taklif, lot, firma",
+    "rad etish sababi (ulush / rahbarlik / qarindoshlik)",
+    "sana"
+   ],
+   "frequency": "real vaqt",
+   "method": "portal API",
+   "indicators": [
+    "label (y)"
+   ],
+   "vm653": [
+    "1-nizom"
+   ],
+   "legal": "VM-653 3-band (portal moslashtiriladi)",
+   "icon_hint": "ban",
+   "example_payload": null,
+   "need": "minimal",
+   "need_reason": "affillanganlik uchun rad etilgan takliflar jurnali — bepul, sifatli label manbai",
+   "need_label": "Minimal to'plam (birinchi navbat)"
+  },
+  {
+   "id": "complaints",
+   "agency": "Shikoyatlar kanali (qo'mita / portal)",
+   "status": "rejada",
+   "status_note": "Shikoyat matni va lot — signal va label manbai.",
+   "fields": [
+    "shikoyat, lot, sana, holat"
+   ],
+   "frequency": "kuniga 1 marta",
+   "method": "API",
+   "indicators": [
+    "label (y)",
+    "signal"
+   ],
+   "vm653": [
+    "2-nizom"
+   ],
+   "legal": "qo'mita ichki",
+   "icon_hint": "message",
+   "example_payload": null,
+   "need": "kerak",
+   "need_reason": "shikoyatlar kanali — signal va label manbai",
+   "need_label": "Kerak"
+  }
+ ],
+ "minimal_set": [
+  "uzex",
+  "icppa",
+  "registry",
+  "tax",
+  "committee",
+  "portal_rejections"
+ ],
+ "pitch_line": "Biz portal allaqachon tekshirayotgan narsani takrorlamaymiz — faqat yashirin, tarixiy va lotlararo bog'lanishlarni qo'shamiz; buning uchun 4 ta integratsiya yetarli (UZEX loglari, qo'mita ishlari va portal rad etish jurnali, Adliya reyestri tarixi, soliq e-faktura grafi).",
+ "qualification_fact": "6 ta talab (resurslar, huquqiy layoqat, soliq qarzi, MIB, bankrotlik, insofsizlar reyestri) 1 065 / 1 065 tenderda tekshiriladi, har birida 0,8–3,2% ishtirokchi o'tmaydi; affillanganlik arizasi 225 tenderda (21%) talab qilingan, 4 ta rad — hammasi rasmiy (shakl yo'q).",
+ "feed_summary_30d": {
+  "beneficiary": 7,
+  "customs": 37,
+  "fhdy": 56,
+  "labor": 28,
+  "registry": 737,
+  "tax": 104,
+  "uzex": 4238
+ },
+ "feed_note": "integration_feed.parquet — barcha qatorlar is_synthetic=True; SF-/SL- taxalluslar, real firma/lot emas"
+}

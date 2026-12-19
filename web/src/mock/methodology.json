@@ -1,0 +1,469 @@
+{
+  "signals": [
+    {
+      "code": "perennial_runner_up",
+      "family": "ishtirok",
+      "family_name": "Ishtirok",
+      "label": "Doim 2-o'rinda",
+      "definition": "Firma oldingi bayonnomalarda >=3 marta zahira g'olib bo'lgan va oldin hech qachon yutmagan (bayonnoma va bitimlar bo'yicha).",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 25,
+      "hit_rate": {
+        "lots": 6,
+        "applicable": 432,
+        "rate": 0.0139,
+        "in_window_lots": 4
+      }
+    },
+    {
+      "code": "always_loser_pair",
+      "family": "ishtirok",
+      "family_name": "Ishtirok",
+      "label": "Doim yutqazadigan juftlik",
+      "definition": "Shu lotdagi ikki firma oldin >=2 marta birga qatnashgan va har safar bir xil firma yutqazgan.",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 20,
+      "hit_rate": {
+        "lots": 28,
+        "applicable": 432,
+        "rate": 0.0648,
+        "in_window_lots": 8
+      }
+    },
+    {
+      "code": "refusal_chain",
+      "family": "ishtirok",
+      "family_name": "Ishtirok",
+      "label": "Rad etish zanjiri",
+      "definition": "G'olib rad etib, lot boshqa firmaga o'tgan va shu juftlik oldin takrorlangan / ikki tomonlama / halqada; yoki shartnomadan oldingi lotning g'olibi oldin shunday zanjirda qatnashgan.",
+      "roles": "inspector",
+      "who_sees": "Faqat inspektor",
+      "needs": "deals",
+      "needs_uz": "Barcha lotlarda",
+      "weight": 20,
+      "hit_rate": {
+        "lots": 229,
+        "applicable": 71923,
+        "rate": 0.0032,
+        "in_window_lots": 12
+      }
+    },
+    {
+      "code": "decorative_bid",
+      "family": "narx",
+      "family_name": "Narx",
+      "label": "Bezak taklif",
+      "definition": "Shu lotdagi firma oldingi lotlarda >=2 marta boshlang'ich narxning >=99% ida taklif bergan, garchi g'olib narxni >=5% tushirgan bo'lsa ham.",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 15,
+      "hit_rate": {
+        "lots": 0,
+        "applicable": 432,
+        "rate": 0,
+        "in_window_lots": 0
+      }
+    },
+    {
+      "code": "rotation",
+      "family": "ishtirok",
+      "family_name": "Ishtirok",
+      "label": "Navbat bilan yutish",
+      "definition": "Buyurtmachining oldingi lotlarida 2-4 firma navbatma-navbat yutgan (qamrov >=60%, tekislik >=0.85, almashish tasodifdan ko'p, permutatsiya p<=0.1) va shu lot g'olibi ular orasida. Oy boshidagi holat bo'yicha.",
+      "roles": "inspector",
+      "who_sees": "Faqat inspektor",
+      "needs": "deals",
+      "needs_uz": "Barcha lotlarda",
+      "weight": 15,
+      "hit_rate": {
+        "lots": 117,
+        "applicable": 71923,
+        "rate": 0.0016,
+        "in_window_lots": 0
+      }
+    },
+    {
+      "code": "price_clustering",
+      "family": "narx",
+      "family_name": "Narx",
+      "label": "Narxlar to'planishi",
+      "definition": ">=3 taklifda CV <= 0.03 va RD >= 1.0 (Imhof skrinlari; chegaralar adabiyotdan, bu ma'lumotda moslanmagan).",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 12,
+      "hit_rate": {
+        "lots": 3,
+        "applicable": 432,
+        "rate": 0.0069,
+        "in_window_lots": 1
+      }
+    },
+    {
+      "code": "captured_customer",
+      "family": "boglanish",
+      "family_name": "Bog'liqlik",
+      "label": "Egallangan buyurtmachi",
+      "definition": "Buyurtmachining oldingi >=10 bitimining >=50% ini shu lot g'olibi yutgan.",
+      "roles": "inspector",
+      "who_sees": "Faqat inspektor",
+      "needs": "deals",
+      "needs_uz": "Barcha lotlarda",
+      "weight": 12,
+      "hit_rate": {
+        "lots": 2371,
+        "applicable": 71923,
+        "rate": 0.033,
+        "in_window_lots": 4
+      }
+    },
+    {
+      "code": "near_simultaneous",
+      "family": "vaqt",
+      "family_name": "Vaqt",
+      "label": "Yaqin topshirish",
+      "definition": "Ikki taklif <= X daqiqa farq bilan topshirilgan (X kalibrlash davridagi tasodifiy lotlar taqsimotining 5-persentili).",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 8,
+      "hit_rate": {
+        "lots": 27,
+        "applicable": 432,
+        "rate": 0.0625,
+        "in_window_lots": 2
+      }
+    },
+    {
+      "code": "low_comp_no_drop",
+      "family": "narx",
+      "family_name": "Narx",
+      "label": "Narx tushmagan savdo",
+      "definition": "<=2 ishtirokchi va narx pasayishi <1%.",
+      "roles": "inspector",
+      "who_sees": "Faqat inspektor",
+      "needs": "deals",
+      "needs_uz": "Barcha lotlarda",
+      "weight": 8,
+      "hit_rate": {
+        "lots": 15063,
+        "applicable": 71923,
+        "rate": 0.2094,
+        "in_window_lots": 81
+      }
+    },
+    {
+      "code": "name_similarity",
+      "family": "boglanish",
+      "family_name": "Bog'liqlik",
+      "label": "Nom o'xshashligi",
+      "definition": "Buyurtmachi va g'olib nomida >=2 ta bir xil noyob so'z bor.",
+      "roles": "inspector",
+      "who_sees": "Faqat inspektor",
+      "needs": "deals",
+      "needs_uz": "Barcha lotlarda",
+      "weight": 8,
+      "hit_rate": {
+        "lots": 55,
+        "applicable": 71923,
+        "rate": 0.0008,
+        "in_window_lots": 1
+      }
+    },
+    {
+      "code": "vat_anomaly",
+      "family": "narx",
+      "family_name": "Narx",
+      "label": "QQS anomaliyasi",
+      "definition": "Taklifda QQS / sof narx nisbati 0 dan katta va 0.01 dan kichik.",
+      "roles": "both",
+      "who_sees": "Inspektor va komissiya",
+      "needs": "protocol",
+      "needs_uz": "Faqat bayonnomasi bor lotlarda",
+      "weight": 6,
+      "hit_rate": {
+        "lots": 15,
+        "applicable": 432,
+        "rate": 0.0347,
+        "in_window_lots": 0
+      }
+    }
+  ],
+  "data_as_of": "2026-12-02T11:22:25",
+  "lots": 71923,
+  "protocols": 432,
+  "disclaimer": "Bu signal, ayblov emas. Yakuniy qarorni inson qabul qiladi.",
+  "commission_view": "Komissiya faqat shu lotdagi ishtirokchilar haqidagi ochiq faktlarni ko'radi: takliflar boshlang'ich narxga nisbatan, topshirish vaqti, firmalarning oldingi birga qatnashish tarixi. Ball, buyurtmachi–firma signallari va g'olib tavsiyasi ko'rsatilmaydi.",
+  "score_rule": "Xom ball S: har signal guruhida eng katta og'irlik + qolganlarining 25% i, guruhlar qo'shiladi. Ko'rsatiladigan ball = round(100 * (1 - e^(-S/20))). Faqat tartiblash uchun.",
+  "queue_rule": "Navbat: faol oynadagi lotlar balli bo'yicha, ko'pi bilan 20 HOLAT (hozir 10 holat, 140 lot). Bir buyurtmachi, bir g'olib, bir xil ishtirokchilar va bir kunda chiqqan lotlar bitta holatga birlashtiriladi. Komissiya xabar bergan lotlar ro'yxat boshida turadi.",
+  "queue_n": 20,
+  "contract_window_days": 21,
+  "near_simultaneous_min": 4,
+  "window_rationale": "'Bayonnoma shakllantirilgan' holatidagi 1774 lotning median yoshi 300 kun, ko'pi eskirgan. Faol oyna W = 21 kun: oxirgi 90 kunda kunlik bitimlar ichida bu holat ulushi fon darajasiga (<=10%, 3 kunlik o'rtacha) tushadigan yosh. Oynada 470 lot. Shartnomagacha qolgan soat = W*24 - lot yoshi (taxmin).",
+  "limitations": [
+    "Bayonnoma 1425 lotda bor (neotech_full: 1041, own_402: 384); bayonnoma signallari shu lotlar bilan cheklangan.",
+    "O'zbekiston uchun tasdiqlangan yorliqlar yo'q: haqiqiy precision/recall noma'lum.",
+    "Sintetik test optimistik: naqshlar signallar izlaydigan shaklda kiritilgan.",
+    "Firmalar STIR yoki normallashgan nom bo'yicha bog'langan; yozuvi farq qiladigan nomlar alohida firma bo'lib qolishi mumkin.",
+    "Guruhlar va yoylar butun davr bo'yicha ta'riflovchi; ballga faqat oldingi ma'lumot ta'sir qiladi."
+  ],
+  "watch_threshold": 18,
+  "score_bands": [{"key": "low", "from": 0, "to": 30, "label_uz": "past"}, {"key": "mid", "from": 30, "to": 50, "label_uz": "o'rta"}, {"key": "high", "from": 50, "to": 100, "label_uz": "yuqori"}],
+  "vm653": {
+    "title": "VM-653 qamrovi",
+    "citation": "VM 653-son qaror, 01.12.2026; 5-band: sun'iy intellekt asosida avtomatik tahlil qiluvchi modullarni ishlab chiqish va joriy etish; raqobatga qarshi kelishuvlarni Raqobat qo'mitasi baholaydi va ularni avtomatlashtirilgan tahlillar orqali aniqlashi mumkin (2-nizom 7, 10, 11-bandlar).",
+    "source_note": "manba: qaror matni (skaner); iqtiboslar mazmunan, lex.uz havolasi hali tekshirilmagan",
+    "coverage": [
+      {
+        "no": 1,
+        "title_uz": "Hujjatlarda aniq ishlab chiqaruvchini ko'rsatish",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Tovar qatorlari matni tahlil qilinmaydi."
+      },
+      {
+        "no": 2,
+        "title_uz": "Tovar ko'rsatkichlarini bitta ishlab chiqaruvchiga moslash",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "Texnik topshiriq hujjatlari kerak."
+      },
+      {
+        "no": 3,
+        "title_uz": "Asossiz, raqobatni cheklovchi talablar qo'yish",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Malaka talablari ma'lumotda yo'q."
+      },
+      {
+        "no": 4,
+        "title_uz": "Noto'g'ri ma'lumot tarqatish yoki ma'lumotni cheklash",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Ochiq ma'lumotdan aniqlab bo'lmaydi."
+      },
+      {
+        "no": 5,
+        "title_uz": "Takliflarni hujjatlarga zid baholash, asossiz chetlatish",
+        "status": "qisman",
+        "signals": [
+          "tech_decided"
+        ],
+        "note": "'Texnik ball hal qildi': g'olib eng arzon emas, ekspert ballari ustunlik bergan va takrorlangan (faqat NeoTech bayonnomalarida mezon ballari bor)."
+      },
+      {
+        "no": 6,
+        "title_uz": "Hujjatlarni qabul qilishni asossiz rad etish",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Chetlatish sabablari signalga aylantirilmagan."
+      },
+      {
+        "no": 7,
+        "title_uz": "Ishtirokchilar sonini asossiz cheklash",
+        "status": "qisman",
+        "signals": [
+          "low_comp_no_drop"
+        ],
+        "note": "Natija ko'rinadi (<=2 ishtirokchi, narx tushmagan), cheklash sababi emas."
+      },
+      {
+        "no": 8,
+        "title_uz": "Manfaatlar to'qnashuvi, affillanganlik",
+        "status": "qisman",
+        "signals": [
+          "captured_customer",
+          "name_similarity",
+          "nt_commission_concentration",
+          "nt_new_firm_winner",
+          "registry_link"
+        ],
+        "note": "Reestr bog'lanishi (umumiy ta'sischi/rahbar, orginfo.uz, hozircha namunada) va bilvosita belgilar: buyurtmachi ulushi, nom o'xshashligi; NeoTech v2 dan komissiya konsentratsiyasi va yangi firma g'olib (reyestr). Affillanganlik reyestrlari ulanmagan."
+      },
+      {
+        "no": 9,
+        "title_uz": "Boshqa ishtirokchining g'olib bo'lishi uchun shart-sharoit yaratish maqsadida taklif berish",
+        "status": "to'liq",
+        "signals": [
+          "perennial_runner_up",
+          "always_loser_pair",
+          "decorative_bid",
+          "price_clustering",
+          "within_package_cover",
+          "info_leak"
+        ],
+        "note": "Soxta taklif naqshlari: bezak taklif, doim 2-o'rinda, doim yutqazadigan juftlik, narxlar to'planishi. Bayonnoma signallari hozircha faqat 1 425 lotda."
+      },
+      {
+        "no": 10,
+        "title_uz": "Raqobatli usul o'rniga to'g'ridan-to'g'ri shartnoma tuzish",
+        "status": "qisman",
+        "signals": [
+          "lot_splitting"
+        ],
+        "note": "Bilvosita: 'xaridni bo'lish' (25 000 BHM chegarasidan qochish). To'g'ridan-to'g'ri shartnomalar ma'lumoti yig'ilmagan."
+      },
+      {
+        "no": 11,
+        "title_uz": "Soxtalashtirilgan taklif, avtomatik baholashga noto'g'ri ma'lumot kiritish",
+        "status": "qisman",
+        "signals": [
+          "vat_anomaly"
+        ],
+        "note": "Faqat QQS anomaliyasi (zaif belgi)."
+      },
+      {
+        "no": 12,
+        "title_uz": "Bir necha tovarni bitta lot yoki ofertaga joylash",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Tovar qatorlari soni tahlil qilinmaydi."
+      },
+      {
+        "no": 13,
+        "title_uz": "Tovar tasnifi uning nomiga mos kelmasligi",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Klassifikator kodi ma'lumotda yo'q."
+      },
+      {
+        "no": 14,
+        "title_uz": "Mahalliy ishlab chiqaruvchi sahifasida boshqa ishtirokchi",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Mahalliy ishlab chiqaruvchi maydoni bor, lekin tekshirilmaydi."
+      },
+      {
+        "no": 15,
+        "title_uz": "Insofsiz ijrochilar reyestridagi ishtirokchi",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "Insofsiz ijrochilar reyestri kerak."
+      },
+      {
+        "no": 16,
+        "title_uz": "Soliq qarzi yoki sud qarori bo'yicha bajarilmagan majburiyat",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "Soliq va MIB ma'lumotlari kerak."
+      },
+      {
+        "no": 17,
+        "title_uz": "To'lovga qobiliyatsizlik (bankrotlik)",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "Bankrotlik reyestri kerak."
+      },
+      {
+        "no": 18,
+        "title_uz": "Litsenziya yoki sertifikatsiz ishtirokchi",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "Litsenziyalar reyestri kerak."
+      },
+      {
+        "no": 19,
+        "title_uz": "Ajratilgan mablag'dan ortiq xarid",
+        "status": "qamrab olinmagan",
+        "signals": [],
+        "note": "Byudjet ma'lumoti yo'q."
+      },
+      {
+        "no": 20,
+        "title_uz": "Ishtirokchilarning bir-biridan subsidiya yoki moliyaviy yordam olgani",
+        "status": "integratsiya kerak",
+        "signals": [],
+        "note": "E-faktura (Soliq qo'mitasi) ma'lumoti kerak."
+      },
+      {
+        "no": 21,
+        "title_uz": "Turli manzildagi ishtirokchilar bitta manzil yoki bitta IP'dan hujjat topshirgan",
+        "status": "qisman",
+        "signals": [
+          "registry_link"
+        ],
+        "note": "Reestr bog'lanishi: g'olib va zahira bir manzil/telefon (orginfo.uz, hozircha namunada). IP ma'lumoti UZEX'dan kerak."
+      },
+      {
+        "no": 22,
+        "title_uz": "Affillanmagan ishtirokchilarning takliflari bitta shaxs tomonidan berilgan",
+        "status": "qisman",
+        "signals": [
+          "near_simultaneous"
+        ],
+        "note": "Yaqin topshirish vaqti zaif proksi; ERI imzolovchisi va IP UZEX'dan kerak."
+      },
+      {
+        "no": 23,
+        "title_uz": "Buyurtmachi va ishtirokchining yuridik manzili, telefoni yoki emaili bir xil",
+        "status": "qisman",
+        "signals": [
+          "name_similarity"
+        ],
+        "note": "Nom o'xshashligi zaif proksi; manzil va telefon reyestrdan kerak."
+      },
+      {
+        "no": 24,
+        "title_uz": "Taklif hujjatlarini tayyorlashdagi bir xillik",
+        "status": "qisman",
+        "signals": [
+          "price_clustering"
+        ],
+        "note": "Narxlar to'planishi (CV/RD) hujjat bir xilligining bilvosita belgisi."
+      },
+      {
+        "no": 25,
+        "title_uz": "G'olibning taklif akseptini yoki shartnomani asossiz rad etishi",
+        "status": "to'liq",
+        "signals": [
+          "refusal_chain"
+        ],
+        "note": "Rad etish -> zahira g'olib zanjirlari barcha bitimlarda hisoblanadi."
+      }
+    ],
+    "summary": {
+      "to'liq": 2,
+      "qisman": 9,
+      "integratsiya kerak": 6,
+      "qamrab olinmagan": 8
+    }
+  },
+  "metrics": {
+    "runtime": {
+      "lots_10k": 10000,
+      "seconds_10k": 89.01,
+      "full_lots": 86851,
+      "full_seconds": 179.66,
+      "requirement": "10 000 taklif <= 300 s",
+      "passed": true,
+      "text": "10 000 lot 89.01 soniyada tahlil qilindi (talab: 300 soniya)."
+    },
+    "synthetic": {
+      "label": "SINTETIK — haqiqiy aniqlik emas",
+      "precision_at_20": 0.45,
+      "lift_at_20": 4.95,
+      "precision_at_10": 0.7,
+      "recall_at_20": 0.45,
+      "setup": {
+        "cartels": 20,
+        "controls": 200,
+        "base_rate": 0.0909,
+        "pattern_prob": 0.5,
+        "history_len": "1-4",
+        "near_x_min": 4,
+        "seed": 7
+      },
+      "text": "Sun'iy 20 kartel + 200 nazorat lot: eng yuqori 20 tadan 0.45 ulushi kartel (tasodifiy tanlovdan 4.95 barobar ko'p). Naqshlar signallar izlaydigan shaklda kiritilgan, natija optimistik."
+    }
+  }
+}

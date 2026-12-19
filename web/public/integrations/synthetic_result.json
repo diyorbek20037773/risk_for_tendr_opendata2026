@@ -1,0 +1,361 @@
+{
+ "generated_by": "python -m ml.synthetic_integration",
+ "label": "SINTETIK SSENARIY — real aniqlik emas",
+ "n_lots": 86852,
+ "rate_a": 0.029782608695652173,
+ "rate_b": 0.0026521739130434784,
+ "k_share": 0.04774789296734675,
+ "levels": {
+  "oson": {
+   "founder": 0.8,
+   "relative": 0.3,
+   "ip": 0.7,
+   "esign": 0.4,
+   "phone": 0.5,
+   "einvoice": 0.6,
+   "customs": 0.3,
+   "official": 0.8,
+   "missing": 0.0
+  },
+  "o'rta": {
+   "founder": 0.25,
+   "relative": 0.5,
+   "ip": 0.3,
+   "esign": 0.1,
+   "phone": 0.3,
+   "einvoice": 0.5,
+   "customs": 0.2,
+   "official": 0.5,
+   "missing": 0.1
+  },
+  "qiyin": {
+   "founder": 0.05,
+   "relative": 0.25,
+   "ip": 0.1,
+   "esign": 0.02,
+   "phone": 0.1,
+   "einvoice": 0.3,
+   "customs": 0.1,
+   "official": 0.25,
+   "missing": 0.25
+  }
+ },
+ "noise": {
+  "bureau_share": 0.04,
+  "phone_share": 0.01,
+  "family_collision": 0.02,
+  "trade_partners": 3,
+  "importer_share": 0.3,
+  "n_brokers": 200
+ },
+ "seeds": [
+  42,
+  7,
+  2026
+ ],
+ "results": {
+  "oson": {
+   "faqat_ochiq_data": {
+    "pr_auc": {
+     "mean": 0.03345163786350073,
+     "min": 0.030893833447390245,
+     "max": 0.034764080802061836
+    },
+    "roc_auc": {
+     "mean": 0.5024302117566036,
+     "min": 0.47070395265421316,
+     "max": 0.5238461425273553
+    },
+    "precision_at_k": {
+     "mean": 0.03809983120327948,
+     "min": 0.02845430431637328,
+     "max": 0.051603568844948156
+    },
+    "recall_at_k": {
+     "mean": 0.055195759850967925,
+     "min": 0.04071773636991028,
+     "max": 0.07479902132121635
+    }
+   },
+   "minimal_4": {
+    "pr_auc": {
+     "mean": 0.8998489130238804,
+     "min": 0.8884296757284738,
+     "max": 0.9070239487054539
+    },
+    "roc_auc": {
+     "mean": 0.9330884816572999,
+     "min": 0.9166821003706835,
+     "max": 0.9529644329371336
+    },
+    "precision_at_k": {
+     "mean": 0.6198858612651716,
+     "min": 0.6153846153846154,
+     "max": 0.6257535567880396
+    },
+    "recall_at_k": {
+     "mean": 0.8973258798441037,
+     "min": 0.8850931677018633,
+     "max": 0.9070255155540021
+    }
+   },
+   "integratsiya_bilan": {
+    "pr_auc": {
+     "mean": 0.9795056162911807,
+     "min": 0.9671784245432026,
+     "max": 0.9873018720906537
+    },
+    "roc_auc": {
+     "mean": 0.9830853501791857,
+     "min": 0.9708038483823827,
+     "max": 0.9904451218831384
+    },
+    "precision_at_k": {
+     "mean": 0.6767944698979181,
+     "min": 0.6727755003617073,
+     "max": 0.6812153363877502
+    },
+    "recall_at_k": {
+     "mean": 0.9797019538500752,
+     "min": 0.9679089026915114,
+     "max": 0.987416987067459
+    }
+   },
+   "base_rate": 0.03298715055496707,
+   "coef": {
+    "risk_score": -0.002,
+    "n_indicators": -0.211,
+    "same_founder": 8.854,
+    "relative_founders": 8.036,
+    "same_ip": 8.179,
+    "same_esign": 6.514,
+    "same_phone": 7.569,
+    "einvoice_link": 6.145,
+    "customs_link": 1.179,
+    "official_relative": 10.193
+   },
+   "link_rates_pos": {
+    "same_founder": 0.6882209017825935,
+    "relative_founders": 0.2425725270884306,
+    "same_ip": 0.5595945473610625,
+    "same_esign": 0.388675288360713,
+    "same_phone": 0.4092974484445998,
+    "einvoice_link": 0.5819643481300245,
+    "customs_link": 0.25550506815798674,
+    "official_relative": 0.09087731562390773
+   },
+   "link_rates_neg": {
+    "same_founder": 1.1906037551642438e-05,
+    "relative_founders": 0.0,
+    "same_ip": 9.524830041313951e-05,
+    "same_esign": 1.1906037551642438e-05,
+    "same_phone": 1.1906037551642438e-05,
+    "einvoice_link": 0.0013930063935421652,
+    "customs_link": 0.0018692478956078627,
+    "official_relative": 0.0
+   }
+  },
+  "o'rta": {
+   "faqat_ochiq_data": {
+    "pr_auc": {
+     "mean": 0.03367423230882647,
+     "min": 0.03086131909965631,
+     "max": 0.03656178256531848
+    },
+    "roc_auc": {
+     "mean": 0.49991286190321665,
+     "min": 0.47856277768937894,
+     "max": 0.5130709775131096
+    },
+    "precision_at_k": {
+     "mean": 0.02998151274013343,
+     "min": 0.025078369905956112,
+     "max": 0.03761755485893417
+    },
+    "recall_at_k": {
+     "mean": 0.04258979112043882,
+     "min": 0.03586163122818153,
+     "max": 0.055378061767838126
+    }
+   },
+   "minimal_4": {
+    "pr_auc": {
+     "mean": 0.6752651145190369,
+     "min": 0.6352102789571026,
+     "max": 0.6994436021137289
+    },
+    "roc_auc": {
+     "mean": 0.804967377376546,
+     "min": 0.7595089715207921,
+     "max": 0.8358897845846173
+    },
+    "precision_at_k": {
+     "mean": 0.46893336548508957,
+     "min": 0.46033277067759826,
+     "max": 0.4735953701470943
+    },
+    "recall_at_k": {
+     "mean": 0.6632535656222814,
+     "min": 0.6232941923198985,
+     "max": 0.6887952230417984
+    }
+   },
+   "integratsiya_bilan": {
+    "pr_auc": {
+     "mean": 0.8197699570724967,
+     "min": 0.750791084828314,
+     "max": 0.8990979761508104
+    },
+    "roc_auc": {
+     "mean": 0.884803706209074,
+     "min": 0.8206458291672489,
+     "max": 0.9467723050004111
+    },
+    "precision_at_k": {
+     "mean": 0.5747930230688851,
+     "min": 0.5444899927658549,
+     "max": 0.6136966481794068
+    },
+    "recall_at_k": {
+     "mean": 0.8135485466946516,
+     "min": 0.7451602665820375,
+     "max": 0.8939234281700035
+    }
+   },
+   "base_rate": 0.033831498794884785,
+   "coef": {
+    "risk_score": 0.147,
+    "n_indicators": -1.636,
+    "same_founder": 6.897,
+    "relative_founders": 7.807,
+    "same_ip": 6.049,
+    "same_esign": 5.579,
+    "same_phone": 4.909,
+    "einvoice_link": 5.007,
+    "customs_link": 4.681,
+    "official_relative": 5.794
+   },
+   "link_rates_pos": {
+    "same_founder": 0.23833703586163124,
+    "relative_founders": 0.40082513487781657,
+    "same_ip": 0.21802602348460806,
+    "same_esign": 0.07711837511900983,
+    "same_phone": 0.21104411298000636,
+    "einvoice_link": 0.3049825452237385,
+    "customs_link": 0.15169787369089177,
+    "official_relative": 0.014915899714376388
+   },
+   "link_rates_neg": {
+    "same_founder": 0.0,
+    "relative_founders": 0.0,
+    "same_ip": 7.168373137716395e-05,
+    "same_esign": 0.0,
+    "same_phone": 1.1947288562860658e-05,
+    "einvoice_link": 0.0010752559706574594,
+    "customs_link": 0.001684567687363353,
+    "official_relative": 0.0
+   }
+  },
+  "qiyin": {
+   "faqat_ochiq_data": {
+    "pr_auc": {
+     "mean": 0.03235210925380885,
+     "min": 0.03117035386656731,
+     "max": 0.032972670331987114
+    },
+    "roc_auc": {
+     "mean": 0.4851140814935775,
+     "min": 0.4756350820901987,
+     "max": 0.4934671974851915
+    },
+    "precision_at_k": {
+     "mean": 0.028775821879270153,
+     "min": 0.024596093561610802,
+     "max": 0.03641186399807089
+    },
+    "recall_at_k": {
+     "mean": 0.040684091074348214,
+     "min": 0.033235581622678395,
+     "max": 0.051818805765271106
+    }
+   },
+   "minimal_4": {
+    "pr_auc": {
+     "mean": 0.3140902016764974,
+     "min": 0.29705875185363423,
+     "max": 0.3282374332789082
+    },
+    "roc_auc": {
+     "mean": 0.624268735512115,
+     "min": 0.6138721305388422,
+     "max": 0.630794955236513
+    },
+    "precision_at_k": {
+     "mean": 0.22666988184229564,
+     "min": 0.2107547624789004,
+     "max": 0.24306727755003618
+    },
+    "recall_at_k": {
+     "mean": 0.31963052013809384,
+     "min": 0.29993136582017843,
+     "max": 0.33051444679351655
+    }
+   },
+   "integratsiya_bilan": {
+    "pr_auc": {
+     "mean": 0.4889423356106686,
+     "min": 0.4550121858969658,
+     "max": 0.5126004071339201
+    },
+    "roc_auc": {
+     "mean": 0.7168466354790058,
+     "min": 0.7076510356297397,
+     "max": 0.7279950096998979
+    },
+    "precision_at_k": {
+     "mean": 0.34579213889558713,
+     "min": 0.31420303834096935,
+     "max": 0.3824451410658307
+    },
+    "recall_at_k": {
+     "mean": 0.4872727423205468,
+     "min": 0.44715168153740564,
+     "max": 0.5167807103290974
+    }
+   },
+   "base_rate": 0.033854526474155267,
+   "coef": {
+    "risk_score": 0.015,
+    "n_indicators": -0.329,
+    "same_founder": 5.457,
+    "relative_founders": 7.917,
+    "same_ip": 5.167,
+    "same_esign": 0.153,
+    "same_phone": 5.732,
+    "einvoice_link": 5.201,
+    "customs_link": 4.154,
+    "official_relative": 6.876
+   },
+   "link_rates_pos": {
+    "same_founder": 0.057021831215379605,
+    "relative_founders": 0.19908765070055393,
+    "same_ip": 0.06060606060606061,
+    "same_esign": 0.0039100684261974585,
+    "same_phone": 0.03519061583577713,
+    "einvoice_link": 0.1811665037471489,
+    "customs_link": 0.10557184750733138,
+    "official_relative": 0.028347996089931573
+   },
+   "link_rates_neg": {
+    "same_founder": 0.0,
+    "relative_founders": 0.0,
+    "same_ip": 4.7742382106155186e-05,
+    "same_esign": 0.0,
+    "same_phone": 1.1935595526538797e-05,
+    "einvoice_link": 0.0008354916868577157,
+    "customs_link": 0.0017784037334542806,
+    "official_relative": 0.0
+   }
+  }
+ }
+}

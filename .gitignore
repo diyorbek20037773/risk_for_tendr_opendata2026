@@ -1,0 +1,53 @@
+# --- dependencies / build ---
+node_modules/
+web/dist/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+.vite/
+.playwright-cli/
+**/.playwright-cli/
+
+# --- runtime state / secrets (never commit) ---
+data/state.json
+data/state.tmp
+data/*.tmp
+.salt
+**/.salt
+.mask_salt
+**/.mask_salt
+.env
+*.env
+!.env.example
+secrets/
+
+# --- privacy: raw sources with personal names (see README "Maxfiylik") ---
+**/*.pdf
+**/protocols/
+**/cache/
+registry_test/
+external/
+telegram/
+prot_*.csv
+protocols_*.csv
+revizor_*.md
+revizor_*.csv
+
+# --- large design artefacts (kept locally; selected screenshots live in docs/screens) ---
+design/screens/
+design/mockups/
+web/public/integrations/logos/_orig/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
