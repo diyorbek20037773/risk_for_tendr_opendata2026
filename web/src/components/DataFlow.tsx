@@ -68,7 +68,7 @@ interface Plain {
 }
 
 /** Sources whose data flows into the app today. */
-const WORKING = new Set(["orginfo", "uzex", "icppa"]);
+const WORKING = new Set(["orginfo", "uzex", "icppa", "registry", "stat", "license", "ihamkor"]);
 
 const PLAIN: Record<string, Plain> = {
   orginfo: {
@@ -98,6 +98,8 @@ const PLAIN: Record<string, Plain> = {
     name: "myorg.uz reyestri",
     from: "O‘zbekiston Respublikasi Adliya vazirligi — yuridik shaxslar yagona davlat reyestri (myorg.uz)",
     get: "Ta’sischi va rahbar o‘zgarishlari tarixi, ulushlar, manzil.",
+    result: "Ta’sischi va rahbar tarixi",
+    resultLong: "Firmaning ta’sischi va rahbar o‘zgarishlari tarixi — “oldin bog‘liq bo‘lganmi” ko‘rinadi.",
     gives: "Reestr solishtirish 208 lotdan hamma lotga o‘tadi; “oldin bog‘liq bo‘lganmi” ham ko‘rinadi.",
     teaser: "Ta’sischi va rahbar tarixi",
   },
@@ -114,6 +116,8 @@ const PLAIN: Record<string, Plain> = {
     get: "OKED (faoliyat turi), firma faolmi yoki tugatilganmi.",
     gives: "Faoliyati lotga mos kelmagan yoki tugatilgan firma ishtiroki — ko‘rinadi.",
     teaser: "OKED, faol / tugatilgan",
+    result: "OKED, faol / tugatilgan",
+    resultLong: "Firmaning faoliyat turi (OKED) lotga mosmi va firma faolmi yoki tugatilganmi — ko‘rinadi.",
     icon: "doc",
   },
   license: {
@@ -122,7 +126,17 @@ const PLAIN: Record<string, Plain> = {
     get: "Litsenziyalar, ularning manzillari va amal qilish muddati.",
     gives: "Litsenziyasiz g‘olib yoki raqiblar bitta manzildagi litsenziya bilan — ko‘rinadi.",
     teaser: "Litsenziya va manzil",
+    result: "Litsenziya va manzil",
+    resultLong: "G‘olibda kerakli litsenziya bormi va raqiblar litsenziyasi bitta manzildami — ko‘rinadi.",
     icon: "scale",
+  },
+  ihamkor: {
+    name: "ihamkor.uz",
+    from: "ihamkor.uz — hamkor (kontragent) tekshiruvi xizmati",
+    get: "Firma haqida umumiy ma’lumot va ishonchlilik ko‘rsatkichlari.",
+    result: "Hamkor ishonchliligi",
+    resultLong: "G‘olib va raqib firmalar ishonchlilik ko‘rsatkichlari bo‘yicha solishtiriladi.",
+    icon: "building",
   },
   shaffof: {
     name: "shaffofqurilish.uz",
@@ -192,7 +206,9 @@ interface Source {
 
 const ORGINFO: Source = { id: "orginfo", status: "ishlayapti", plain: PLAIN.orginfo, icon_hint: "building", legal: "ochiq manba" };
 /** Open public sites the journalists also use: next to be connected. */
-const OPEN_SOON: Source[] = (["stat", "license", "shaffof"] as const).map((id) => ({ id, status: "ulanmagan", soon: true, plain: PLAIN[id], icon_hint: PLAIN[id].icon, legal: "ochiq manba" }));
+const OPEN_SOON: Source[] = (["shaffof"] as const).map((id) => ({ id, status: "ulanmagan", soon: true, plain: PLAIN[id], icon_hint: PLAIN[id].icon, legal: "ochiq manba" }));
+/** Open sites connected on top of the catalog (not in /api/open/catalog). */
+const OPEN_CONNECTED: Source[] = (["stat", "license", "ihamkor"] as const).map((id) => ({ id, status: "ishlayapti", plain: PLAIN[id], icon_hint: PLAIN[id].icon, legal: "ochiq manba" }));
 
 function toSource(s: CatSource): Source {
   const p = PLAIN[s.id] ?? { name: s.agency.split("—")[0].trim(), from: s.agency, get: s.fields.join(", "), gives: s.need_reason };
@@ -211,8 +227,10 @@ const LOGO_FILES: Record<string, string[]> = {
   banks: ["cbu"],
   committee: ["raqobat"],
   portal_rejections: ["mygov"],
+  stat: ["stat"],
+  license: ["license"],
 };
-const LOGO_VER = "v=3";
+const LOGO_VER = "v=4";
 const logoCache = new Map<string, Promise<string | null>>();
 function findLogo(id: string): Promise<string | null> {
   if (!logoCache.has(id)) {
@@ -267,8 +285,8 @@ function Logo({ s, size = 44 }: { s: Source; size?: number }) {
   const { src, aspect } = useLogo(s.id);
   if (src === undefined) return <span className="shrink-0 rounded-xl bg-white/70" style={{ width: size, height: size }} aria-hidden />;
   if (!src) return <Monogram s={s} size={size} />;
-  const inner = Math.round(size * 0.62);
-  const w = aspect > 1.25 ? Math.min(Math.round(size * 1.35), Math.round(inner * aspect) + size - inner) : size;
+  const inner = Math.round(size * 0.78);
+  const w = aspect > 1.25 ? Math.min(Math.round(size * 1.5), Math.round(inner * aspect) + size - inner) : size;
   return (
     <span className={cx("grid shrink-0 place-items-center rounded-xl border border-white bg-white shadow-[0_6px_14px_-8px_rgba(31,90,224,0.45),inset_0_1px_0_#fff]", s.status === "ulanmagan" && "opacity-80 grayscale-[35%]")} style={{ width: w, height: size }}>
       <img src={src} alt="" className="object-contain" style={{ height: inner, maxWidth: w - (size - inner) }} draggable={false} />
@@ -307,18 +325,18 @@ function Monogram({ s, size = 36 }: { s: Source; size?: number }) {
 function StatusChip({ st, soon }: { st: Status; soon?: boolean }) {
   if (st === "ulanmagan" && soon)
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e7eeff] px-1.5 py-px text-[10.5px] font-bold text-[#1d47b8]">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e7eeff] px-2 py-0.5 text-[11.5px] font-bold text-[#1d47b8]">
         <span className="size-1.5 rounded-full border border-[#0b4aa8]" aria-hidden />
         {tr("Ochiq — qo‘shiladi")}
       </span>
     );
   return st === "ishlayapti" ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e2f7ee] px-1.5 py-px text-[10.5px] font-bold text-[#0f7a4f]">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e2f7ee] px-2 py-0.5 text-[11.5px] font-bold text-[#0f7a4f]">
       <span className="size-1.5 rounded-full bg-[#1fae74]" aria-hidden />
       {tr("Ishlayapti")}
     </span>
   ) : (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#eef1f7] px-1.5 py-px text-[10.5px] font-bold text-[#4b5878]">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#eef1f7] px-2 py-0.5 text-[11.5px] font-bold text-[#4b5878]">
       <span className="size-1.5 rounded-full border border-[#9aa6c0]" aria-hidden />
       {tr("Ulanmagan")}
     </span>
@@ -342,12 +360,13 @@ function buildItems(cat: Catalog) {
     ...uzex.map((s) => ({ kind: "source" as const, s })),
     { kind: "source", s: ORGINFO },
     ...rest.map((s) => ({ kind: "source" as const, s })),
+    ...OPEN_CONNECTED.map((s) => ({ kind: "source" as const, s })),
     ...OPEN_SOON.map((s) => ({ kind: "source" as const, s })),
     ...off.map((s) => ({ kind: "source" as const, s })),
   ];
   if (later.length) items.push({ kind: "later", list: later });
   const covered = cat.sources.filter((s) => COVERED_NAME[s.id]).map((s) => COVERED_NAME[s.id]);
-  const nWork = work.length + 1; // + orginfo
+  const nWork = work.length + 1 + OPEN_CONNECTED.length; // + orginfo + open sites
   const nOff = off.length + later.length + OPEN_SOON.length;
   return { items, later, covered, nWork, nOff };
 }
@@ -474,7 +493,7 @@ function SourceCard({ s, onClose }: { s: Source; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex justify-end bg-[#0f1e45]/20 backdrop-blur-[2px]" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <aside role="dialog" aria-modal="true" aria-labelledby="src-title" className="glass-strong fade-up flex h-full w-full max-w-[440px] flex-col !rounded-none p-5 sm:!rounded-l-[26px] sm:p-6">
         <div className="flex items-start gap-3">
-          <Logo s={s} size={48} />
+          <Logo s={s} size={64} />
           <div className="min-w-0 flex-1">
             <h3 id="src-title" className="font-display text-[19px] font-extrabold leading-snug text-ink" lang="uz">
               {tr(p.name)}
@@ -509,13 +528,13 @@ function TileBody({ it, stacked }: { it: Item; stacked?: boolean }) {
   if (it.kind === "later") {
     return (
       <>
-        <LaterThumb list={it.list} size={stacked ? 38 : 42} />
+        <LaterThumb list={it.list} size={stacked ? 50 : 56} />
         <span className={cx("min-w-0", stacked ? "text-center" : "flex-1")}>
-          <span className="block text-[12.5px] font-bold leading-tight text-ink">{tr("Keyinchalik ({n})", { n: it.list.length })}</span>
+          <span className="block text-[14.5px] font-bold leading-tight text-ink">{tr("Keyinchalik ({n})", { n: it.list.length })}</span>
           <span className={cx("mt-1 flex", stacked && "justify-center")}>
             <StatusChip st="ulanmagan" />
           </span>
-          <span className="mt-0.5 block text-[11.5px] leading-tight text-muted">{it.list.map((s) => tr(s.plain.name)).join(", ")}</span>
+          <span className="mt-1 line-clamp-2 block text-[13px] leading-tight text-muted">{it.list.map((s) => tr(s.plain.name)).join(", ")}</span>
         </span>
       </>
     );
@@ -525,16 +544,16 @@ function TileBody({ it, stacked }: { it: Item; stacked?: boolean }) {
   const line = on ? s.plain.result : s.plain.teaser;
   return (
     <>
-      <Logo s={s} size={stacked ? 38 : 42} />
+      <Logo s={s} size={stacked ? 50 : 58} />
       <span className={cx("min-w-0", stacked ? "text-center" : "flex-1")}>
-        <span className="line-clamp-2 text-[12.5px] font-bold leading-[1.2] text-ink" lang="uz">
+        <span className="line-clamp-2 text-[14.5px] font-bold leading-[1.2] text-ink" lang="uz">
           {tr(s.plain.name)}
         </span>
         <span className={cx("mt-1 flex", stacked && "justify-center")}>
           <StatusChip st={s.status} soon={s.soon} />
         </span>
         {line && (
-          <span className={cx("mt-0.5 line-clamp-2 block text-[11.5px] leading-tight", on ? "font-semibold text-[#0f7a4f]" : "text-muted")} lang="uz">
+          <span className={cx("mt-1 line-clamp-2 block text-[13px] leading-tight", on ? "font-semibold text-[#0f7a4f]" : "text-muted")} lang="uz">
             {line}
           </span>
         )}
@@ -566,9 +585,9 @@ function Hub({ items, onOpen, onLater }: { items: Item[]; onOpen: (s: Source) =>
   const reduced = useReducedMotion();
   const compact = width > 0 && width < 760;
   const W = width;
-  const tileW = Math.round(Math.min(214, Math.max(168, W * 0.2)));
-  const tileH = 88;
-  const H = items.length > 9 ? 620 : 540;
+  const tileW = Math.round(Math.min(262, Math.max(186, W * 0.22)));
+  const tileH = 108;
+  const H = items.length > 9 ? 680 : 580;
   const cx0 = W / 2;
   const cy0 = H / 2;
   const coreR = 54;
@@ -834,7 +853,7 @@ function LaterDrawer({ list, onClose, onOpen }: { list: Source[]; onClose: () =>
           {list.map((s) => (
             <li key={s.id}>
               <button type="button" onClick={() => onOpen(s)} className="flex w-full items-center gap-3 rounded-2xl bg-white/80 px-3 py-2.5 text-left hover:bg-white">
-                <Logo s={s} size={38} />
+                <Logo s={s} size={50} />
                 <span className="min-w-0">
                   <span className="block text-[14px] font-bold text-ink" lang="uz">
                     {tr(s.plain.name)}
