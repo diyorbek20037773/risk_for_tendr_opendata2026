@@ -73,7 +73,7 @@ function Body({ role, onClose }: { role: "inspector" | "commission"; onClose: ()
     >
       <div className="flex items-center justify-between gap-4 px-5 pb-1 pt-5 sm:px-8 sm:pt-6">
         <h2 id="method-title" className="flex items-center gap-3 font-display text-[24px] font-extrabold tracking-[-0.02em] sm:text-[30px]">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3f7bff] to-[#1846d1] text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.8)] sm:size-12">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#3f7bff] to-[#144ce6] text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.8)] sm:size-12">
             <IconInfo size={24} />
           </span>
           {tr("Qanday hisoblanadi?")}
@@ -324,9 +324,9 @@ function ResultTile({ icon, children }: { icon: ReactNode; children: ReactNode }
 /* ---------------- VM 653-son qaror coverage (25 indicators) ---------------- */
 type VmStatus = "full" | "partial" | "integration" | "none";
 const VM_STATUS: Record<VmStatus, { label: string; bg: string; ink: string }> = {
-  full: { label: "to‘liq", bg: "#2bb3a8", ink: "#fff" },
-  partial: { label: "qisman", bg: "#f2a33a", ink: "#fff" },
-  integration: { label: "integratsiya kerak", bg: "#8fb0ff", ink: "#13234b" },
+  full: { label: "to‘liq", bg: "#067647", ink: "#fff" },
+  partial: { label: "qisman", bg: "#b54708", ink: "#fff" },
+  integration: { label: "integratsiya kerak", bg: "#8fb0ff", ink: "#0f1e45" },
   none: { label: "qamrab olinmagan", bg: "#e3e8f2", ink: "#4b5878" },
 };
 

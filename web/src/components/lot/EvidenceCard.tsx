@@ -118,7 +118,7 @@ type FreqItem = NonNullable<NonNullable<LotPoints["frequency"]>["items"]>[number
 function Matched({ g, a, b, freq }: { g: PointsGroup; a: Side; b: Side; freq: FreqItem[] }) {
   if (g.status === "unchecked")
     return (
-      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#fff3dc] px-2 py-0.5 text-[12.5px] font-semibold text-[#94530a]" title={tr("Reestr bu lot uchun olinmagan: 0 emas, baholanmagan")}>
+      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[#fff4e0] px-2 py-0.5 text-[12.5px] font-semibold text-[#b54708]" title={tr("Reestr bu lot uchun olinmagan: 0 emas, baholanmagan")}>
         {tr("tekshirilmagan")}
       </span>
     );
@@ -131,7 +131,7 @@ function Matched({ g, a, b, freq }: { g: PointsGroup; a: Side; b: Side; freq: Fr
           {g.fields
             .filter((f) => f.match === true)
             .map((f) => (
-              <li key={f.field} className="inline-flex items-center gap-1 rounded-full bg-[#fdecea] px-2 py-0.5 text-[12.5px] font-semibold text-[#9d2219]">
+              <li key={f.field} className="inline-flex items-center gap-1 rounded-full bg-[#feeceb] px-2 py-0.5 text-[12.5px] font-semibold text-[#9d2219]">
                 <IconCheck size={12} /> {tr(f.label)}
                 {g.key === "D" && <span className="font-medium opacity-70">+{f.points}</span>}
               </li>
@@ -219,7 +219,7 @@ function Participants({ d, letters, masked }: { d: LotDetail; letters: Map<strin
                       </span>
                     )}
                     <span className="text-muted">— {roles.get(b.firm_id)}</span>
-                    <span className="rounded-full bg-[#fff3dc] px-1.5 py-px text-[11.5px] font-semibold text-[#94530a]">{tr("reestr tekshirilmagan")}</span>
+                    <span className="rounded-full bg-[#fff4e0] px-1.5 py-px text-[11.5px] font-semibold text-[#b54708]">{tr("reestr tekshirilmagan")}</span>
                   </li>
                 );
               })}
@@ -227,7 +227,7 @@ function Participants({ d, letters, masked }: { d: LotDetail; letters: Map<strin
           ) : (
             <p className="mt-1.5 text-ink-2">
               {tr("Bayonnoma takliflari bizning ma’lumotda yo‘q: rollari ko‘rsatilmaydi.")}{" "}
-              <span className="rounded-full bg-[#fff3dc] px-1.5 py-px text-[11.5px] font-semibold text-[#94530a]">{tr("reestr tekshirilmagan")}</span>
+              <span className="rounded-full bg-[#fff4e0] px-1.5 py-px text-[11.5px] font-semibold text-[#b54708]">{tr("reestr tekshirilmagan")}</span>
             </p>
           )}
         </details>
@@ -274,7 +274,7 @@ export function EvidenceCard({ d, letters }: { d: LotDetail; letters: Map<string
           return (
             <li key={g.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 px-3 py-3 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)_72px] sm:px-4">
               <div className="flex min-w-0 items-start gap-2.5">
-                <span className={cx("grid size-8 shrink-0 place-items-center rounded-xl", hit ? "bg-[#fdecea] text-[#c8392a]" : "bg-[#eef1f7] text-muted")}>
+                <span className={cx("grid size-8 shrink-0 place-items-center rounded-xl", hit ? "bg-[#feeceb] text-[#c8392a]" : "bg-[#eef1f7] text-muted")}>
                   <Icon size={16} />
                 </span>
                 <span className="min-w-0">
@@ -331,7 +331,7 @@ export function EvidenceCard({ d, letters }: { d: LotDetail; letters: Map<string
 
       <div className="mt-2.5 flex flex-col gap-1 text-[12.5px] leading-snug text-muted">
         {regUnchecked.length > 0 ? (
-          <p className="flex items-start gap-1.5 font-semibold text-[#94530a]">
+          <p className="flex items-start gap-1.5 font-semibold text-[#b54708]">
             <IconInfo size={14} className="mt-px shrink-0" />
             {tr("Reestr bu lot uchun tekshirilmagan: {g} guruhlari baholanmagan (0 emas).", { g: regUnchecked.join(", ") })}
           </p>

@@ -3,6 +3,7 @@ import { useAsync, useElementWidth, useReducedMotion } from "../lib/useAsync";
 import { tr } from "../lib/i18n";
 import { cx, ErrorState, GlassCard } from "./ui";
 import { IconShield, IconX } from "./Icons";
+import { ArchitectureFlow } from "./ArchitectureFlow";
 
 /*
  * "Bizning tahlil sxemasi" on Bosh sahifa: OUR pipeline and which external data it takes.
@@ -350,10 +351,17 @@ function buildItems(cat: Catalog) {
   return { items, later, covered, nWork, nOff };
 }
 
+type View = "arxitektura" | "manbalar";
+const VIEWS: [View, string][] = [
+  ["arxitektura", "Arxitektura"],
+  ["manbalar", "Manbalar katalogi"],
+];
+
 export function DataFlowSection() {
   const { data: cat, error, reload } = useAsync(() => loadCatalog(), []);
   const [open, setOpen] = useState<Source | null>(null);
   const [laterOpen, setLaterOpen] = useState(false);
+  const [view, setView] = useState<View>("arxitektura");
   const built = useMemo(() => (cat ? buildItems(cat) : null), [cat]);
 
   return (
@@ -362,23 +370,45 @@ export function DataFlowSection() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 id="oqim-title" className="font-display text-[22px] font-extrabold tracking-[-0.01em] text-ink sm:text-[24px]">
-              {tr("Bizning tahlil sxemasi: qayerdan nima olamiz")}
+              {view === "arxitektura" ? tr("Ma’lumot oqimi: qayerdan olinadi, qayerga boradi") : tr("Bizning tahlil sxemasi: qayerdan nima olamiz")}
             </h2>
-            <p className="text-[14px] text-ink-2">{tr("etender bayonnoma → orginfo reestr → solishtirish → xavf. Manbani bosing — nima berishini ko‘rasiz.")}</p>
+            <p className="text-[14px] text-ink-2">
+              {view === "arxitektura"
+                ? tr("Ochiq saytlar → pipeline (oflayn) → data/ → FastAPI → kabinetlar, fuqarolar va ochiq API.")
+                : tr("etender bayonnoma → orginfo reestr → solishtirish → xavf. Manbani bosing — nima berishini ko‘rasiz.")}
+            </p>
           </div>
-          {built && (
-            <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold lg:justify-end">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e2f7ee] px-2.5 py-1 text-[#0f7a4f]">
-                <span className="size-2 rounded-full bg-[#1fae74]" aria-hidden /> {tr("Ishlayapti")}: {built.nWork}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef1f7] px-2.5 py-1 text-[#4b5878]">
-                <span className="size-2 rounded-full border border-[#9aa6c0]" aria-hidden /> {tr("Ulanmagan")}: {built.nOff}
-              </span>
+          <div className="flex flex-col gap-2 lg:items-end">
+            <div role="tablist" aria-label={tr("Ko‘rinish")} className="glass-pill inline-flex self-start p-1 lg:self-end">
+              {VIEWS.map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === v}
+                  onClick={() => setView(v)}
+                  className={cx("h-9 rounded-full px-3.5 text-[13.5px] font-semibold transition-colors", view === v ? "pill-active" : "text-ink-2 hover:text-ink")}
+                >
+                  {tr(label)}
+                </button>
+              ))}
             </div>
-          )}
+            {built && view === "manbalar" && (
+              <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold lg:justify-end">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e2f7ee] px-2.5 py-1 text-[#0f7a4f]">
+                  <span className="size-2 rounded-full bg-[#1fae74]" aria-hidden /> {tr("Ishlayapti")}: {built.nWork}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef1f7] px-2.5 py-1 text-[#4b5878]">
+                  <span className="size-2 rounded-full border border-[#9aa6c0]" aria-hidden /> {tr("Ulanmagan")}: {built.nOff}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
-        {error && !cat ? (
+        {view === "arxitektura" ? (
+          <ArchitectureFlow />
+        ) : error && !cat ? (
           <ErrorState message={error.message} onRetry={reload} />
         ) : !built ? (
           <div className="skeleton mt-4 h-[420px]" />
@@ -432,7 +462,7 @@ function SourceCard({ s, onClose }: { s: Source; onClose: () => void }) {
     </section>
   );
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-[#13234b]/20 backdrop-blur-[2px]" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex justify-end bg-[#0f1e45]/20 backdrop-blur-[2px]" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <aside role="dialog" aria-modal="true" aria-labelledby="src-title" className="glass-strong fade-up flex h-full w-full max-w-[440px] flex-col !rounded-none p-5 sm:!rounded-l-[26px] sm:p-6">
         <div className="flex items-start gap-3">
           <Logo s={s} size={48} />
@@ -704,7 +734,7 @@ function Hub({ items, onOpen, onLater }: { items: Item[]; onOpen: (s: Source) =>
                   <path d="m11 18.5 4.2 4.2 7.8-8.4" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </g>
-              <text x={cx0} y={cy0 + 28} textAnchor="middle" fontSize="16" fontWeight={800} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
+              <text x={cx0} y={cy0 + 28} textAnchor="middle" fontSize="16" fontWeight={800} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
                 Risk
               </text>
             </svg>
@@ -780,7 +810,7 @@ function LaterDrawer({ list, onClose, onOpen }: { list: Source[]; onClose: () =>
     return () => document.removeEventListener("keydown", k);
   }, [onClose]);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#13234b]/20 p-4 backdrop-blur-[2px]" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1e45]/20 p-4 backdrop-blur-[2px]" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal="true" aria-labelledby="later-title" className="glass-strong fade-up w-full max-w-[440px] p-5">
         <div className="flex items-center justify-between">
           <h3 id="later-title" className="font-display text-[18px] font-extrabold text-ink">

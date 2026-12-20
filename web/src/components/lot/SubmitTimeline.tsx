@@ -20,8 +20,8 @@ export function SubmitTimeline({ bids, letters, highlight }: { bids: Bid[]; lett
 
   let minI = 1;
   for (let i = 2; i < pts.length; i++) if (pts[i].m - pts[i - 1].m < pts[minI].m - pts[minI - 1].m) minI = i;
-  const color = highlight ? "#ec5f4f" : "#1f5bf0";
-  const soft = highlight ? "#fdecea" : "#e7eeff";
+  const color = highlight ? "#f04438" : "#1d5cff";
+  const soft = highlight ? "#feeceb" : "#e7eeff";
   const ink = highlight ? "#b2392b" : "#1d47b8";
   const padX = Math.min(64, Math.max(44, width * 0.12));
   const x = (i: number) => padX + (i / (pts.length - 1)) * Math.max(10, width - padX * 2);
@@ -81,13 +81,13 @@ export function SubmitTimeline({ bids, letters, highlight }: { bids: Bid[]; lett
                 <g filter="url(#tl-shadow)">
                   <rect x={cx - bw / 2} y={4} width={bw} height={38} rx={10} fill="#fff" fillOpacity=".95" stroke="#fff" />
                 </g>
-                <text x={cx} y={20} textAnchor="middle" fontSize="12.5" fontWeight={700} fill="#13234b">
+                <text x={cx} y={20} textAnchor="middle" fontSize="12.5" fontWeight={700} fill="#0f1e45">
                   {L} firma
                 </text>
                 <text x={cx} y={35} textAnchor="middle" fontSize="12" fill="#2b3a63" className="tabular">
                   {fmtTime(p.b.submitted_at)}
                 </text>
-                <circle cx={cx} cy={lineY} r="8" fill="#fff" stroke={near ? color : "#1f5bf0"} strokeWidth="3" />
+                <circle cx={cx} cy={lineY} r="8" fill="#fff" stroke={near ? color : "#1d5cff"} strokeWidth="3" />
                 <text x={cx} y={H - 6} textAnchor="middle" fontSize="11.5" fill="#5b6888" className="tabular">
                   {fmtDateDots(p.b.submitted_at)}
                 </text>

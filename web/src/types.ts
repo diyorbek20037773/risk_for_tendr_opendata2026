@@ -320,7 +320,7 @@ export interface PointsFirm {
 
 export interface LotPoints {
   total: number;
-  band: { key: "review" | "watch"; label: string } | null;
+  band: { key: "review" | "queue" | "watch"; label: string } | null;
   groups: PointsGroup[];
   unchecked: string[];
   registry_checked: boolean;

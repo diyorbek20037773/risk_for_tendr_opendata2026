@@ -7,7 +7,8 @@ Qoida (egasi tasdiqlagan):
 - C "Bitta joy": bir manzil (uy darajasida) -> 20 (biznes markaz bo'lishi mumkin)
 - D "Xulq-atvor": yangi juftlik 20; ikkalasi 30 kun ichida ro'yxatdan o'tgan 10; bayonnoma dam olish kunida 5 (guruh max 20)
 - Qolgan hamma narsa (narx, vaqt, boshqa signallar) 0 ball: faqat "Qo'shimcha ma'lumot".
-- Daraja: >=40 "Ko'rish kerak"; 20-39 "Kuzatuv"; <20 daraja yo'q.
+- Daraja (svetofor, rol kabinetlari bilan bir xil): >=40 "Ko'rish kerak" (qizil); 25-39 "Navbatda" (sariq);
+  20-24 "Kuzatuv" (yashil); <20 daraja yo'q.
 - Reestr tekshirilmagan bo'lsa A-C "tekshirilmagan" (0 emas): match=None.
 
 Ma'lumot: data/risk_cases.json (pipeline/risk_cases.py) + NeoTech agenti (data/agent/agent_cases.json, links{}).
@@ -34,7 +35,7 @@ GROUPS = [
 ]
 REGISTRY_FIELDS = [f for g in GROUPS if g["registry"] for f, _, _ in g["fields"]] + ["reg_within_30d"]
 CAP = 100
-BANDS = [(40, "review", "Ko'rish kerak"), (20, "watch", "Kuzatuv")]
+BANDS = [(40, "review", "Ko'rish kerak"), (25, "queue", "Navbatda"), (20, "watch", "Kuzatuv")]
 DISCLAIMER = "Tekshirishga arziydi — ayblov emas"
 ETENDER_LOT = "https://etender.uzex.uz/lot/{trade_id}"
 ORGINFO_SEARCH = "https://orginfo.uz/uz/search/all/?q={stir}"

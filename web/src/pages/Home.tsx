@@ -67,6 +67,32 @@ function InspectorHome() {
         <p className="mt-1 text-[15px] text-ink-2">{tr("Ochiq ma’lumotlar asosida davlat xaridlari nazorati")}</p>
       </div>
 
+      <section className="dashboard-hero glass relative isolate order-0 hidden overflow-hidden rounded-[30px] px-8 py-7 lg:block xl:px-10 xl:py-9">
+        <div className="relative z-10 max-w-3xl">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/65 px-3 py-1.5 text-[12px] font-semibold text-primary shadow-sm backdrop-blur-xl">
+            <span className="size-2 rounded-full bg-primary shadow-[0_0_0_4px_rgba(22,79,168,.12)]" />
+            {tr("Ochiq maâ€™lumotlar")}
+          </div>
+          <p className="font-display text-[38px] font-bold leading-[1.12] tracking-[-0.035em] text-ink xl:text-[44px]">{tr("Davlat xaridlaridagi xavf signallari")}</p>
+          <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-2">{tr("Ochiq maâ€™lumotlar asosida davlat xaridlari nazorati")}</p>
+          <div className="mt-6 flex items-center gap-3">
+            <ButtonLink to="/navbat" className="h-11 px-5 shadow-[0_10px_24px_-12px_rgba(22,79,168,.8)]">{tr("Navbatni ochish")} <IconArrowRight size={17} /></ButtonLink>
+            {data?.data_as_of && <span className="rounded-full border border-white/80 bg-white/50 px-3.5 py-2 text-[12px] font-medium text-muted backdrop-blur-lg">{tr("Maâ€™lumot holati: {d}", { d: fmtDate(data.data_as_of) })}</span>}
+          </div>
+        </div>
+        <div className="pointer-events-none absolute bottom-0 right-[8%] top-0 hidden w-[30%] items-center justify-center lg:flex" aria-hidden>
+          <div className="relative grid size-44 place-items-center rounded-full border border-white/80 bg-white/35 shadow-[0_25px_70px_-35px_rgba(22,79,168,.55),inset_0_2px_8px_rgba(255,255,255,.9)] backdrop-blur-xl xl:size-52">
+            <div className="absolute inset-3 rounded-full border border-white/70" />
+            <div className="absolute inset-7 rounded-full border border-primary/10" />
+            <span className="grid size-24 place-items-center rounded-[30px] border border-white/90 bg-gradient-to-br from-white to-[#dce9fb] text-primary shadow-[0_14px_34px_-16px_rgba(22,79,168,.6),inset_0_2px_4px_#fff] xl:size-28">
+              <IconChart size={44} />
+            </span>
+            <span className="absolute right-1 top-8 size-3 rounded-full border-2 border-white bg-primary shadow-[0_0_0_6px_rgba(22,79,168,.12)]" />
+            <span className="absolute bottom-7 left-2 size-2 rounded-full bg-[#7da7e2] shadow-[0_0_0_5px_rgba(125,167,226,.16)]" />
+          </div>
+        </div>
+      </section>
+
       {/* KPI row (below the map on phones) */}
       <div className="order-2 grid grid-cols-2 items-stretch gap-3 sm:gap-4 lg:order-1 xl:grid-cols-4 xl:gap-5">
         <KpiCard
@@ -93,7 +119,7 @@ function InspectorHome() {
             value={k ? fmtInt(k.queue_size) : "—"}
             sub={tr("inspektorlar sig‘imi bo‘yicha")}
             spark={kt?.queue}
-            sparkColor="#2bb3a8"
+            sparkColor="#12b76a"
             loading={loading && !data}
           />
         </KpiLink>

@@ -26,7 +26,7 @@ export interface RingLink {
   sub?: string;
 }
 
-export const LINK_COLOR = { cobid: "#75819f", handoff: "#1f5bf0", registry: "#5b21b6" } as const;
+export const LINK_COLOR = { cobid: "#75819f", handoff: "#1d5cff", registry: "#5b21b6" } as const;
 
 type Tip = { x: number; y: number; l: RingLink; pinned: boolean };
 
@@ -212,7 +212,7 @@ export function GroupRing({ firms, links, selected, onSelect }: { firms: RingFir
                     l.count != null && (
                       <g pointerEvents="none">
                         <rect x={mid[0] - 11} y={mid[1] - 9} width={22} height={18} rx={9} fill="#fff" stroke={col} strokeOpacity=".5" />
-                        <text x={mid[0]} y={mid[1] + 4} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={l.kind === "handoff" ? "#1846d1" : "#3d4866"}>
+                        <text x={mid[0]} y={mid[1] + 4} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={l.kind === "handoff" ? "#0f3dc0" : "#3d4866"}>
                           {l.count}
                         </text>
                       </g>
@@ -268,9 +268,9 @@ export function GroupRing({ firms, links, selected, onSelect }: { firms: RingFir
                 }}
               >
                 <title>{f.name}</title>
-                <rect width={nodeW} height={nodeH} rx={nodeH / 2} fill="#fff" fillOpacity=".97" stroke={sel ? "#1f5bf0" : "#e3e9f6"} strokeWidth={sel ? 2.5 : 1.2} filter={`url(#${P("node")})`} />
+                <rect width={nodeW} height={nodeH} rx={nodeH / 2} fill="#fff" fillOpacity=".97" stroke={sel ? "#1d5cff" : "#e3e9f6"} strokeWidth={sel ? 2.5 : 1.2} filter={`url(#${P("node")})`} />
                 <circle cx={nodeH / 2} cy={nodeH / 2} r={r} fill="#e7eeff" />
-                <text x={nodeH / 2} y={nodeH / 2 + fs * 0.36} textAnchor="middle" fontSize={f.letter.length > 1 ? fs - 3 : fs} fontWeight={800} fill="#1f5bf0" style={{ fontFamily: "var(--font-display)" }}>
+                <text x={nodeH / 2} y={nodeH / 2 + fs * 0.36} textAnchor="middle" fontSize={f.letter.length > 1 ? fs - 3 : fs} fontWeight={800} fill="#1d5cff" style={{ fontFamily: "var(--font-display)" }}>
                   {f.letter}
                 </text>
                 <text x={nodeH + 2} y={nodeH / 2 + fs * 0.36} fontSize={fs} fontWeight={700} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>

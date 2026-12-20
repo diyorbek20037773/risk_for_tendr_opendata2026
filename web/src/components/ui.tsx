@@ -22,14 +22,12 @@ export function GlassCard({ className, children, ...rest }: HTMLAttributes<HTMLD
 /* ---------------- Button ---------------- */
 type Variant = "primary" | "secondary" | "ghost";
 const BTN: Record<Variant, string> = {
-  primary:
-    "text-white bg-gradient-to-b from-[#2a66ff] to-[#1846d1] shadow-[0_8px_20px_-8px_rgba(31,91,240,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] hover:from-[#2f6bff] hover:to-[#1a4fd6] active:translate-y-px",
-  secondary:
-    "text-ink bg-white/80 border border-white shadow-[0_4px_14px_-8px_rgba(25,45,110,0.35)] hover:bg-white active:translate-y-px",
+  primary: "pill-active hover:bg-primary-600 active:translate-y-px",
+  secondary: "glass-pill text-ink hover:bg-white/90 active:translate-y-px",
   ghost: "text-primary hover:bg-primary-soft/70",
 };
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-4 h-10 text-[14px] font-semibold transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-full px-4 h-10 text-[14px] font-semibold transition-[background-color,box-shadow,transform] duration-150 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap";
 
 export function Button({
   variant = "primary",
@@ -46,9 +44,9 @@ export function ButtonLink({ variant = "primary", className, ...rest }: LinkProp
 /* ---------------- RiskRing ---------------- */
 /** Honest score bands (score is for ordering only): 0-30 past, 30-50 o'rta, 50+ yuqori. */
 export function scoreBand(s: number) {
-  if (s >= 50) return { key: "high", label: "yuqori", color: "#ec5f4f", light: "#f6a58f" };
-  if (s >= 30) return { key: "mid", label: "o‘rta", color: "#f2a33a", light: "#f7cd83" };
-  return { key: "low", label: "past", color: "#2bb3a8", light: "#86d8d3" };
+  if (s >= 50) return { key: "high", label: "yuqori", color: "#f04438", light: "#f6a58f" };
+  if (s >= 30) return { key: "mid", label: "o‘rta", color: "#f79009", light: "#f7cd83" };
+  return { key: "low", label: "past", color: "#12b76a", light: "#86d8d3" };
 }
 
 export function RiskRing({ score, size = 52, stroke = 5 }: { score: number | null | undefined; size?: number; stroke?: number }) {
@@ -89,10 +87,10 @@ export function FamilyGlyph({ family, size = 16 }: { family: Family; size?: numb
 }
 
 /** Large soft gradient tile with a bold icon (mockup style). */
-export function IconTile({ children, from = "#ffffff", to = "#e4ecff", color = "#1f5bf0", size = 46, round = false }: { children: ReactNode; from?: string; to?: string; color?: string; size?: number; round?: boolean }) {
+export function IconTile({ children, from = "#f6f9ff", to = "#e6eeff", color = "#1d5cff", size = 46, round = false }: { children: ReactNode; from?: string; to?: string; color?: string; size?: number; round?: boolean }) {
   return (
     <span
-      className={cx("grid shrink-0 place-items-center border border-white shadow-[0_8px_18px_-10px_rgba(31,90,224,0.45),inset_0_1px_0_#fff]", round ? "rounded-full" : "rounded-2xl")}
+      className={cx("grid shrink-0 place-items-center border border-white/90 shadow-[inset_0_1px_0_#fff,0_4px_12px_-8px_rgba(31,90,224,0.35)]", round ? "rounded-full" : "rounded-[14px]")}
       style={{ width: size, height: size, background: `linear-gradient(150deg, ${from} 0%, ${to} 100%)`, color }}
       aria-hidden
     >
@@ -105,8 +103,8 @@ export function FamilyIcon({ family, size = 40 }: { family: Family; size?: numbe
   const f = FAMILY[family];
   return (
     <span
-      className="grid shrink-0 place-items-center rounded-2xl border border-white shadow-[0_8px_18px_-10px_rgba(31,90,224,0.4),inset_0_1px_0_#fff]"
-      style={{ width: size, height: size, background: `linear-gradient(150deg, #fff 0%, ${f.soft} 100%)`, color: f.color }}
+      className="grid shrink-0 place-items-center rounded-[14px] border border-white/90 shadow-[inset_0_1px_0_#fff]"
+      style={{ width: size, height: size, background: `linear-gradient(160deg, #ffffffcc 0%, ${f.soft} 100%)`, color: f.color }}
       title={f.label}
       aria-label={`Signal oilasi: ${f.label}`}
       role="img"
@@ -143,6 +141,22 @@ export function FamilyDot({ family }: { family: Family }) {
   );
 }
 
+/* ---------------- Smooth line (Catmull-Rom → cubic bezier), shared by all line charts ---------------- */
+export function smoothPath(pts: number[][]): string {
+  if (!pts.length) return "";
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
 /* ---------------- Sparkline ---------------- */
 export function Sparkline({ values, color, width = 120, height = 44 }: { values: number[]; color: string; width?: number; height?: number }) {
   const id = useId().replace(/:/g, "");
@@ -154,24 +168,14 @@ export function Sparkline({ values, color, width = 120, height = 44 }: { values:
     pad + (i / (values.length - 1)) * (width - pad * 2),
     height - pad - ((v - min) / (max - min || 1)) * (height - pad * 2),
   ]);
-  // Catmull-Rom → cubic bezier for a smooth line
-  let d = `M${pts[0][0]},${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] ?? p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-  }
+  const d = smoothPath(pts);
   const area = `${d} L${width - pad},${height} L${pad},${height} Z`;
   const last = pts[pts.length - 1];
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden className="overflow-visible">
       <defs>
         <linearGradient id={`a${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={color} stopOpacity=".28" />
+          <stop offset="0" stopColor={color} stopOpacity=".18" />
           <stop offset="1" stopColor={color} stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`l${id}`} x1="0" y1="0" x2="1" y2="0">
@@ -180,7 +184,7 @@ export function Sparkline({ values, color, width = 120, height = 44 }: { values:
         </linearGradient>
       </defs>
       <path d={area} fill={`url(#a${id})`} />
-      <path d={d} fill="none" stroke={`url(#l${id})`} strokeWidth="2.2" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={`url(#l${id})`} strokeWidth="1.8" strokeLinecap="round" />
       <circle cx={last[0]} cy={last[1]} r="3" fill="#fff" stroke={color} strokeWidth="2" />
     </svg>
   );
@@ -209,11 +213,11 @@ export function KpiCard({
   className?: string;
 }) {
   return (
-    <GlassCard className={cx("relative flex h-full min-h-[112px] flex-col items-start gap-1 overflow-hidden px-3.5 py-3.5 sm:flex-row sm:gap-3.5 sm:px-6 sm:py-4", className)}>
+    <GlassCard className={cx("dashboard-kpi lift relative flex h-full min-h-[124px] flex-col items-start gap-1 overflow-hidden px-3.5 py-3.5 sm:flex-row sm:gap-3.5 sm:px-5 sm:py-4", className)}>
       <div className="-mb-1 mt-0.5 shrink-0 origin-top-left scale-[0.8] sm:mb-0 sm:scale-100">{icon}</div>
       <div className="relative z-10 flex min-w-0 flex-1 flex-col self-stretch">
         {/* title slot is always 2 lines tall, so the numbers of all cards share one baseline */}
-        <div className="line-clamp-2 text-[14px] font-semibold leading-tight text-ink-2 sm:min-h-[2.5em] sm:text-[16px]">{title}</div>
+        <div className="line-clamp-2 text-[13px] font-medium leading-tight text-muted sm:min-h-[2.5em] sm:text-[14px]">{title}</div>
         {loading ? (
           <div className="skeleton mt-3 h-9 w-28" />
         ) : (
@@ -229,9 +233,9 @@ export function KpiCard({
         )}
         {/* caption + sparkline row sits at the bottom of every card */}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
-          <div className="min-h-[1.375em] min-w-0 text-[12px] leading-snug text-muted sm:text-[13px] [text-shadow:0_0_6px_#fff,0_0_2px_#fff]">{!loading && sub}</div>
+          <div className="min-h-[1.375em] min-w-0 text-[12px] leading-snug text-muted sm:text-[12.5px]">{!loading && sub}</div>
           {spark && !loading && (
-            <div className="pointer-events-none hidden shrink-0 opacity-70 sm:block">
+            <div className="pointer-events-none hidden shrink-0 opacity-80 sm:block">
               <Sparkline values={spark} color={sparkColor} width={72} height={32} />
             </div>
           )}
@@ -243,14 +247,14 @@ export function KpiCard({
 
 /** Big number with the unit on a smaller line-height so long amounts ("8,5 mlrd so'm") never overflow. */
 function KpiValue({ value }: { value: ReactNode }) {
-  const big = "font-display font-extrabold leading-none tracking-[-0.02em] text-ink tabular";
+  const big = "font-display font-bold leading-none tracking-[-0.03em] text-ink tabular";
   if (typeof value === "string") {
     const m = value.match(/^([\d\s\u00A0,.\u2212-]+?)[\s\u00A0]+(.+)$/);
     if (m)
       return (
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
           <span className={cx(big, "text-[26px] sm:text-[34px] xl:text-[36px]")}>{m[1]}</span>
-          <span className="whitespace-nowrap font-display text-[15px] font-bold text-ink-2 sm:text-[18px]">{m[2]}</span>
+          <span className="whitespace-nowrap font-display text-[14px] font-semibold text-muted sm:text-[16px]">{m[2]}</span>
         </span>
       );
   }
@@ -262,8 +266,8 @@ export function KpiGlyph({ kind }: { kind: "doc" | "users" | "coins" | "bell" })
   const id = useId().replace(/:/g, "");
   const g = `url(#k${id})`;
   return (
-    <span className="grid size-[52px] place-items-center rounded-2xl border border-white bg-gradient-to-b from-white to-[#e6eeff] shadow-[0_8px_18px_-10px_rgba(31,90,224,0.45),inset_0_1px_0_#fff]">
-    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden>
+    <span className="grid size-11 place-items-center rounded-[14px] border border-white/90 bg-gradient-to-b from-white/80 to-[#e6eeff] shadow-[inset_0_1px_0_#fff]">
+    <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden>
       <defs>
         <linearGradient id={`k${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#5b8cff" />
@@ -343,7 +347,7 @@ export function DemoPill() {
 export function ErrorState({ message, onRetry }: { message?: string; onRetry?: () => void }) {
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-10 text-center" role="alert">
-      <div className="grid size-12 place-items-center rounded-2xl bg-[#fdeceb] text-coral">!</div>
+      <div className="grid size-12 place-items-center rounded-full bg-[#fdeceb] font-bold text-[#b42318]">!</div>
       <div className="font-semibold text-ink">{tr("Ma’lumotni yuklab bo‘lmadi")}</div>
       {message && <div className="max-w-sm text-sm text-muted">{message}</div>}
       {onRetry && (

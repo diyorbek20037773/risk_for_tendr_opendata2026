@@ -320,7 +320,7 @@ function AgentJurnalInspector() {
             </div>
             <div className="flex items-center gap-3 text-[13px] text-muted" aria-live="polite">
               <div className="h-1.5 w-36 overflow-hidden rounded-full bg-white/80" aria-hidden>
-                <div className="h-full rounded-full bg-gradient-to-r from-[#7c5cf0] to-[#2a66ff]" style={{ width: `${total ? (shown / total) * 100 : 0}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-[#7c5cf0] to-[#3a75ff]" style={{ width: `${total ? (shown / total) * 100 : 0}%` }} />
               </div>
               <span className="tabular">
                 {fmtInt(shown)} / {fmtInt(total)} {tr("qadam")}
@@ -384,7 +384,7 @@ function AgentJurnalInspector() {
 }
 
 /* ---------------- parts ---------------- */
-function SummaryCard({ label, value, hint, accent = "#1f5bf0", action }: { label: string; value: number; hint: string; accent?: string; action?: ReactNode }) {
+function SummaryCard({ label, value, hint, accent = "#1d5cff", action }: { label: string; value: number; hint: string; accent?: string; action?: ReactNode }) {
   return (
     <GlassCard className="flex flex-col gap-1 px-5 py-4">
       <div className="text-[13px] font-semibold text-muted">{label}</div>

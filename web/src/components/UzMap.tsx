@@ -517,7 +517,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                       textAnchor="middle"
                       fontSize={fs}
                       fontWeight={700}
-                      fill="#13234b"
+                      fill="#0f1e45"
                       stroke="#fff"
                       strokeWidth={3.2}
                       strokeOpacity=".85"
@@ -529,7 +529,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                     {count !== undefined && !compact && !small && (top5.has(f.code) || hover?.code === f.code || selected === f.code) && (
                       <g transform={`translate(${x} ${y + 12 * k + pillH / 2})`}>
                         <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} fill="#fff" fillOpacity=".88" stroke="#fff" />
-                        <text y={4 * k} textAnchor="middle" fontSize={11 * k} fontWeight={700} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
+                        <text y={4 * k} textAnchor="middle" fontSize={11 * k} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
                           {pillText}
                         </text>
                       </g>
@@ -551,11 +551,11 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
               const h = (compact ? 22 : 40) * (compact ? 1 : k);
               return (
                 <g className="cursor-pointer" pointerEvents="all" onMouseMove={(e) => tipFromEvent(e, "UZ-TK", "region")} onClick={() => go("UZ-TK")}>
-                  <line x1={x} y1={y} x2={bx} y2={by + h / 2} stroke="#13234b" strokeWidth="1.3" strokeOpacity=".7" />
-                  <circle cx={x} cy={y} r={3.4 * k + 0.6} fill="#13234b" stroke="#fff" strokeWidth="1.6" />
+                  <line x1={x} y1={y} x2={bx} y2={by + h / 2} stroke="#0f1e45" strokeWidth="1.3" strokeOpacity=".7" />
+                  <circle cx={x} cy={y} r={3.4 * k + 0.6} fill="#0f1e45" stroke="#fff" strokeWidth="1.6" />
                   <g transform={`translate(${bx - w / 2} ${by - h / 2})`}>
                     <rect width={w} height={h} rx={compact ? 7 : 12} fill="#fff" fillOpacity=".9" stroke="#fff" filter={`url(#${P("lift")})`} />
-                    <text x={w / 2} y={compact ? 14.5 : 16 * k} textAnchor="middle" fontSize={(compact ? 9.5 : 12.5) * (compact ? 1 : k)} fontWeight={700} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
+                    <text x={w / 2} y={compact ? 14.5 : 16 * k} textAnchor="middle" fontSize={(compact ? 9.5 : 12.5) * (compact ? 1 : k)} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
                       {tr("Toshkent shahri")}
                     </text>
                     {!compact && stat && (

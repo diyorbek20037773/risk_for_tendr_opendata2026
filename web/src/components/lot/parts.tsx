@@ -92,7 +92,7 @@ export function FamilyTiles({ d, families, neutral, onPick }: { d: LotDetail; fa
           >
             <span
               className="grid size-10 shrink-0 place-items-center self-start rounded-2xl border border-white shadow-[0_8px_18px_-10px_rgba(31,90,224,0.4),inset_0_1px_0_#fff] sm:size-12 sm:self-center"
-              style={{ color: needsLink ? "#8a95b0" : neutral ? "#1f5bf0" : meta.color, background: `linear-gradient(150deg, #fff, ${needsLink ? "#eef1f7" : meta.soft})` }}
+              style={{ color: needsLink ? "#8a95b0" : neutral ? "#1d5cff" : meta.color, background: `linear-gradient(150deg, #fff, ${needsLink ? "#eef1f7" : meta.soft})` }}
             >
               <FamilyGlyph family={f} size={24} />
             </span>
@@ -100,7 +100,7 @@ export function FamilyTiles({ d, families, neutral, onPick }: { d: LotDetail; fa
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className={cx("text-[15px] font-bold", needsLink ? "text-muted" : "text-ink")}>{meta.label}</span>
                 {!neutral && (
-                  <span className={cx("ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold", on ? "bg-[#fdecea] text-[#b2392b]" : "bg-[#e2f7ee] text-[#0f7a4f]")}>
+                  <span className={cx("ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold", on ? "bg-[#feeceb] text-[#b2392b]" : "bg-[#e2f7ee] text-[#0f7a4f]")}>
                     {on ? "Belgi bor" : tr("Belgi yo‘q")}
                   </span>
                 )}
@@ -129,7 +129,7 @@ export function SignalDetails({ d, families, open, setOpen, inspector, hideText 
         return (
           <section key={f} id={`sig-${f}`} className="glass scroll-mt-24 overflow-hidden !rounded-[18px]">
             <button type="button" aria-expanded={isOpen} onClick={() => setOpen(f, !isOpen)} className="flex w-full items-center gap-3 px-4 py-3 text-left sm:px-5">
-              <span style={{ color: inspector ? meta.color : "#1f5bf0" }}>
+              <span style={{ color: inspector ? meta.color : "#1d5cff" }}>
                 <FamilyGlyph family={f} size={18} />
               </span>
               <span className="font-display text-[15.5px] font-bold text-ink">{meta.label}</span>
@@ -203,7 +203,7 @@ function StatusChip({ fired, applicable, inspector }: { fired: boolean | null; a
     return <span className="rounded-full bg-[#eef1f7] px-2 py-0.5 text-[11.5px] font-semibold text-muted">{tr("hisoblanmadi")}</span>;
   if (fired)
     return (
-      <span className={cx("rounded-full px-2 py-0.5 text-[11.5px] font-semibold", inspector ? "bg-[#fdecea] text-[#b2392b]" : "bg-primary-soft text-primary")}>
+      <span className={cx("rounded-full px-2 py-0.5 text-[11.5px] font-semibold", inspector ? "bg-[#feeceb] text-[#b2392b]" : "bg-primary-soft text-primary")}>
         {inspector ? "belgi bor" : tr("kuzatildi")}
       </span>
     );
@@ -233,7 +233,7 @@ export function PairFacts({ pair, letters, reserveStat, inspector }: { pair: Pai
                 key={`${h.lot_id}-${i}`}
                 title={`${h.date ? fmtDateDots(h.date) + " · " : ""}${lostHere ? `${label(lose)} yutqazgan` : `${label(lose)} yutgan`}`}
                 className="size-6 rounded-[7px] border-2 border-white shadow-sm"
-                style={{ background: lostHere ? (inspector ? "#ec5f4f" : "#5b8cff") : "#dfe6f2" }}
+                style={{ background: lostHere ? (inspector ? "#f04438" : "#5b8cff") : "#dfe6f2" }}
               />
             );
           })}

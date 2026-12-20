@@ -12,10 +12,9 @@ import Home from "./Home";
 import { RiskHero } from "../components/risk/RiskHero";
 import { AgentTicker } from "../components/risk/AgentTicker";
 import { DataFlowSection } from "../components/DataFlow";
-import { RiskGlowMap, ORANGE, riskBuckets } from "../components/risk/RiskGlowMap";
+import { RiskGlowMap, riskBuckets } from "../components/risk/RiskGlowMap";
 import { RiskCard } from "../components/risk/RiskCard";
 import { RiskDrawer } from "../components/risk/RiskDrawer";
-import { RED } from "../components/risk/meta";
 import { BAND_META, pointsBand } from "../components/PointsPill";
 import { getRisks, type RiskLot } from "../components/risk/riskApi";
 import { RIcon } from "../components/risk/RiskIcons";
@@ -33,8 +32,8 @@ export default function RisksIndex() {
 /** The home list is a short "start here" list: top N by points (the full list lives on /navbat). */
 const TOP_N = 5;
 
-/* filters by the open points band (api/points.py): ≥40 "Ko'rish kerak", 20–39 "Kuzatuv" */
-type Filter = "all" | "review" | "watch";
+/* traffic-light filter by the open points band (api/points.py): ≥40 red, 25–39 amber, 20–24 green */
+type Filter = "all" | "review" | "queue" | "watch";
 const pass = (l: RiskLot, f: Filter) => f === "all" || pointsBand(l.points_total) === f;
 const byPoints = (a: RiskLot, b: RiskLot) => (b.points_total ?? 0) - (a.points_total ?? 0) || (b.amount_som ?? 0) - (a.amount_som ?? 0);
 
@@ -101,8 +100,9 @@ function Risks() {
   const buckets = useMemo(() => riskBuckets(byFilter), [byFilter]);
   const chips: { f: Filter; label: string; dot?: string }[] = [
     { f: "all", label: tr("Hammasi") },
-    { f: "review", label: `${tr(BAND_META.review.label)} (≥40)`, dot: BAND_META.review.dot },
-    { f: "watch", label: `${tr(BAND_META.watch.label)} (20–39)`, dot: BAND_META.watch.dot },
+    { f: "review", label: `${tr("Qizil")} · ${tr(BAND_META.review.label)} (≥40)`, dot: BAND_META.review.dot },
+    { f: "queue", label: `${tr("Sariq")} · ${tr(BAND_META.queue.label)} (25–39)`, dot: BAND_META.queue.dot },
+    { f: "watch", label: `${tr("Yashil")} · ${tr(BAND_META.watch.label)} (20–24)`, dot: BAND_META.watch.dot },
   ];
 
   return (
@@ -131,7 +131,7 @@ function Risks() {
           </h2>
           <RiskGlowMap
             regions={ov.data?.regions ?? []}
-            arcs={ov.data?.arcs ?? []}
+            arcs={[]}
             lots={byFilter}
             active={active}
             region={region}
@@ -140,22 +140,18 @@ function Risks() {
             onRegion={(c) => setRegion((r) => (r === c ? null : c))}
           />
           <div className="mt-1 flex flex-wrap items-center gap-1.5 px-1 text-[12px] font-medium text-ink-2">
-            <LegendPill color="#f1695a">{tr("Yuqori (≥ {n} lot)", { n: buckets.hi })}</LegendPill>
-            <LegendPill color="#f2d97c">{tr("O‘rtacha ({a}–{b})", { a: buckets.mid, b: Math.max(buckets.mid, buckets.hi - 1) })}</LegendPill>
-            <LegendPill color="#8fd0ec">{tr("Past (< {n})", { n: buckets.mid })}</LegendPill>
-            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 shadow-sm"><RIcon k="map" size={13} /> {tr("Jami: {n} ta hudud", { n: buckets.regions })}</span>
+            <LegendPill color="#f6675c">{tr("Yuqori (≥ {n} lot)", { n: buckets.hi })}</LegendPill>
+            <LegendPill color="#fcd862">{tr("O‘rtacha ({a}–{b})", { a: buckets.mid, b: Math.max(buckets.mid, buckets.hi - 1) })}</LegendPill>
+            <LegendPill color="#7fd99f">{tr("Past (< {n})", { n: buckets.mid })}</LegendPill>
+            <span className="glass-tile ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"><RIcon k="map" size={13} /> {tr("Jami: {n} ta hudud", { n: buckets.regions })}</span>
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[12px] text-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block size-2.5 rounded-full" style={{ background: RED }} /> {tr("bog‘liq firmalar")}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block size-2.5 rounded-full" style={{ background: ORANGE }} /> {tr("yangi juftlik")}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-[3px] w-5 rounded-full bg-gradient-to-r from-[#4d86ff] to-[#ef6a55]" /> {tr("bir guruh firmalar ikki viloyatda yutgan")}
-            </span>
-            <span>{tr("Raqam — viloyatdagi xavfli lotlar soni.")}</span>
+            {(["review", "queue", "watch"] as const).map((b) => (
+              <span key={b} className="inline-flex items-center gap-1.5">
+                <span className="inline-block size-2.5 rounded-full" style={{ background: BAND_META[b].dot }} /> {tr(BAND_META[b].label)}
+              </span>
+            ))}
+            <span>{tr("Nuqta rangi — lotning xavf darajasi. Raqam — viloyatdagi xavfli lotlar soni (tanlangan rang bo‘yicha).")}</span>
             {noRegion > 0 && <span className="text-faint">{tr("{n} ta lotning viloyati aniqlanmagan.", { n: noRegion })}</span>}
           </div>
         </section>
@@ -163,7 +159,7 @@ function Risks() {
         <section aria-labelledby="risk-list-title" className="glass flex min-w-0 flex-col px-3 pb-4 pt-4 sm:px-4">
           <div className="px-1">
             <h2 id="risk-list-title" className="flex items-center gap-2 font-display text-[19px] font-bold tracking-[-0.01em] text-ink sm:text-[21px]">
-              <RIcon k="alert" size={20} className="text-[#e0413a]" />
+              <RIcon k="alert" size={20} className="text-[#f04438]" />
               {tr("Eng yuqori ball: top {n}", { n: TOP_N })}
             </h2>
             {data && (
@@ -192,7 +188,7 @@ function Risks() {
                 hint={region ? tr("Boshqa hududni tanlang yoki filtrni olib tashlang.") : tr("Boshqa filtrni tanlang.")}
                 action={
                   region ? (
-                    <button type="button" onClick={() => setRegion(null)} className="h-10 rounded-full bg-white px-4 text-[13.5px] font-semibold text-primary shadow-sm">
+                    <button type="button" onClick={() => setRegion(null)} className="glass-tile h-10 rounded-full px-4 text-[13.5px] font-semibold text-primary hover:bg-white">
                       {tr("Hamma hududlar")}
                     </button>
                   ) : undefined
@@ -221,7 +217,7 @@ function Risks() {
           </div>
           <Link
             to="/navbat"
-            className="mt-3 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-white/85 text-[14px] font-semibold text-primary shadow-sm hover:bg-white"
+            className="glass-tile mt-3 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold text-primary hover:bg-white"
           >
             {tr("Navbatda barchasini ochish")} <IconArrowRight size={15} />
           </Link>
@@ -254,7 +250,7 @@ function Risks() {
 
 function LegendPill({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 shadow-sm">
+    <span className="glass-tile inline-flex items-center gap-1.5 rounded-full px-2.5 py-1">
       <span className="inline-block size-2.5 rounded-full" style={{ background: color }} />
       {children}
     </span>
@@ -269,13 +265,13 @@ function FilterChip({ on, onClick, label, n, dot, unit }: { on: boolean; onClick
       aria-pressed={on}
       className={cx(
         "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors",
-        on ? "bg-ink text-white" : "bg-white/80 text-ink-2 hover:bg-white",
+        on ? "pill-active" : "glass-tile text-ink-2 hover:bg-white/90",
       )}
     >
       {dot && <span className="size-2 rounded-full" style={{ background: dot }} aria-hidden />}
       {label}
       {n !== undefined && (
-        <span className={cx("tabular text-[12px]", on ? "text-white/70" : "text-faint")}>
+        <span className={cx("tabular text-[12px]", on ? "text-white/80" : "text-muted")}>
           {n}
           {unit ? ` ${unit}` : ""}
         </span>

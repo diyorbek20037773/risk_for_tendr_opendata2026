@@ -3,18 +3,20 @@ import { cx } from "./ui";
 
 /**
  * Open points (api/points.py): winner vs 2nd-place firm, grouped signals, max 100.
- * ≥40 "Ko‘rish kerak" (red) · 20–39 "Kuzatuv" (amber) · <20 no band.
+ * Traffic light (same as the role cabinets): ≥40 "Ko‘rish kerak" (red) · 25–39 "Navbatda" (amber) ·
+ * 20–24 "Kuzatuv" (green) · <20 no band.
  */
-export type PointsBand = "review" | "watch" | null;
+export type PointsBand = "review" | "queue" | "watch" | null;
 
 export function pointsBand(total: number | null | undefined): PointsBand {
   const t = total ?? 0;
-  return t >= 40 ? "review" : t >= 20 ? "watch" : null;
+  return t >= 40 ? "review" : t >= 25 ? "queue" : t >= 20 ? "watch" : null;
 }
 
-export const BAND_META: Record<"review" | "watch", { label: string; bg: string; ink: string; dot: string; ring: string }> = {
-  review: { label: "Ko‘rish kerak", bg: "#fdecea", ink: "#b2271d", dot: "#e0413a", ring: "#f3b3ab" },
-  watch: { label: "Kuzatuv", bg: "#fff3dc", ink: "#94530a", dot: "#f0a020", ring: "#f5d29a" },
+export const BAND_META: Record<"review" | "queue" | "watch", { label: string; bg: string; ink: string; dot: string; ring: string }> = {
+  review: { label: "Ko‘rish kerak", bg: "#feeceb", ink: "#b42318", dot: "#f04438", ring: "#fbbab4" },
+  queue: { label: "Navbatda", bg: "#fff4e0", ink: "#b54708", dot: "#f79009", ring: "#fcd59b" },
+  watch: { label: "Kuzatuv", bg: "#e6f8ee", ink: "#067647", dot: "#12b76a", ring: "#a6e7c3" },
 };
 
 /** "Ko‘rish kerak · 90 ball" (band first) — compact pill for lists (risk cards, queue rows). */

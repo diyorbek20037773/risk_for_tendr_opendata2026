@@ -90,7 +90,7 @@ export const STATUS_ORDER: CaseStatus[] = ["new", "viewing", "info_request", "in
 export const STATUS_META: Record<CaseStatus, { cls: string; label: string }> = {
   new: { cls: "bg-[#e3f6ee] text-[#11734c]", label: "Yangi" },
   viewing: { cls: "bg-[#eef3ff] text-[#1d47b8]", label: "Ko‘rilmoqda" },
-  info_request: { cls: "bg-[#fff3dc] text-[#94530a]", label: "Ma’lumot so‘raldi" },
+  info_request: { cls: "bg-[#fff4e0] text-[#b54708]", label: "Ma’lumot so‘raldi" },
   investigate: { cls: "bg-[#e7eeff] text-primary", label: "Tekshiruvga yuborildi" },
   dismiss: { cls: "bg-[#eef1f7] text-ink-2", label: "Yopildi" },
 };

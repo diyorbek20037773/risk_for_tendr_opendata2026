@@ -52,9 +52,9 @@ const CUST_KEY = "risk.commission.customer";
 /* ---------------- static meta ---------------- */
 
 const LEVEL_META: Record<Level, { label: string; bg: string; ink: string; dot: string; bar: string }> = {
-  high: { label: "Yuqori xavf", bg: "#fdecea", ink: "#b2271d", dot: "#e0413a", bar: "#ec5f4f" },
-  medium: { label: "O‘rta xavf", bg: "#fff3dc", ink: "#94530a", dot: "#f0a020", bar: "#f2a33a" },
-  low: { label: "Past xavf", bg: "#e5f6f4", ink: "#17706a", dot: "#2bb3a8", bar: "#2bb3a8" },
+  high: { label: "Yuqori xavf", bg: "#feeceb", ink: "#b42318", dot: "#f04438", bar: "#f04438" },
+  medium: { label: "O‘rta xavf", bg: "#fff4e0", ink: "#b54708", dot: "#f79009", bar: "#f79009" },
+  low: { label: "Past xavf", bg: "#e6f8ee", ink: "#067647", dot: "#12b76a", bar: "#12b76a" },
 };
 
 const ASPECTS: Aspect[] = ["requirements", "affiliation", "conflict"];
@@ -65,8 +65,8 @@ const ASPECT_META: Record<Aspect, { title: string; sub: string; icon: typeof Ico
 };
 
 const STATUS_META: Record<IndicatorStatus, { label: string; bg: string; ink: string }> = {
-  full: { label: "to‘liq", bg: "#e5f6f4", ink: "#17706a" },
-  partial: { label: "qisman", bg: "#fff3dc", ink: "#94530a" },
+  full: { label: "to‘liq", bg: "#e6f8ee", ink: "#067647" },
+  partial: { label: "qisman", bg: "#fff4e0", ink: "#b54708" },
   integration: { label: "integratsiya", bg: "#eef3ff", ink: "#1d47b8" },
   none: { label: "yo‘q", bg: "#eef1f7", ink: "#4b5878" },
 };
@@ -129,7 +129,7 @@ interface Filters {
   fn: string;
   customer: string;
   indicator: number | null;
-  low: boolean;
+  level: Level | "all" | "";
 }
 
 interface LoadState {
@@ -151,19 +151,19 @@ function useRoleLots(who: Who, f: Filters) {
     ctlRef.current?.abort();
     ctlRef.current = ctl;
     setS((p) => ({ ...p, loading: true, error: null, moreError: null }));
-    getRoleLots(who, { limit: PAGE, offset: 0, q: f.q, region: f.region, function: f.fn, customer: f.customer, indicator: f.indicator, includeLow: f.low }, ctl.signal)
+    getRoleLots(who, { limit: PAGE, offset: 0, q: f.q, region: f.region, function: f.fn, customer: f.customer, indicator: f.indicator, level: f.level }, ctl.signal)
       .then((d) => setS({ data: d, items: d.items ?? [], loading: false, more: false, error: null, moreError: null }))
       .catch((e: unknown) => {
         if (ctl.signal.aborted) return;
         setS((p) => ({ ...p, loading: false, error: e instanceof Error ? e : new Error(String(e)) }));
       });
     return () => ctl.abort();
-  }, [who, f.q, f.region, f.fn, f.customer, f.indicator, f.low, tick]);
+  }, [who, f.q, f.region, f.fn, f.customer, f.indicator, f.level, tick]);
 
   const loadMore = useCallback(() => {
     const ctl = ctlRef.current;
     setS((p) => ({ ...p, more: true, moreError: null }));
-    getRoleLots(who, { limit: PAGE, offset: s.items.length, q: f.q, region: f.region, function: f.fn, customer: f.customer, indicator: f.indicator, includeLow: f.low }, ctl?.signal)
+    getRoleLots(who, { limit: PAGE, offset: s.items.length, q: f.q, region: f.region, function: f.fn, customer: f.customer, indicator: f.indicator, level: f.level || s.data?.level }, ctl?.signal)
       .then((d) =>
         setS((p) => {
           const seen = new Set(p.items.map((i) => i.lot_id));
@@ -174,7 +174,7 @@ function useRoleLots(who: Who, f: Filters) {
         if (ctl?.signal.aborted) return;
         setS((p) => ({ ...p, more: false, moreError: e instanceof Error ? e : new Error(String(e)) }));
       });
-  }, [who, f.q, f.region, f.fn, f.customer, f.indicator, f.low, s.items.length]);
+  }, [who, f.q, f.region, f.fn, f.customer, f.indicator, f.level, s.items.length, s.data?.level]);
 
   const reload = useCallback(() => setTick((t) => t + 1), []);
   return { ...s, loadMore, reload };
@@ -221,10 +221,15 @@ function Cabinet({ role }: { role: Role }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const low = params.get("past") === "1";
-  const lots = useRoleLots(who, { q, region, fn, customer, indicator, low });
+  const darajaParam = params.get("daraja");
+  const level: Level | "all" | "" =
+    darajaParam === "high" || darajaParam === "medium" || darajaParam === "low" || darajaParam === "all"
+      ? darajaParam
+      : params.get("past") === "1"
+        ? "all"
+        : "";
+  const lots = useRoleLots(who, { q, region, fn, customer, indicator, level });
   const data = lots.data;
-  const hiddenLow = data?.hidden_low ?? 0;
 
   // the server filters by indicator; keep the lot list as returned
   const visible = lots.items;
@@ -256,6 +261,8 @@ function Cabinet({ role }: { role: Role }) {
       <Header role={role} data={data} loading={firstLoad} />
 
       {isCommission && <CustomerBar value={customer} name={customerName} onPick={pickCustomer} />}
+
+      <TriageBar data={data} loading={firstLoad} active={data?.level ?? (level || null)} onPick={(v) => setParam("daraja", v)} />
 
       {(who === "agency" || who === "commission") && <KinshipCheck who={who} />}
 
@@ -317,25 +324,10 @@ function Cabinet({ role }: { role: Role }) {
                     />
                   ) : (
                     <>
-                      <p className="mb-2 text-[13px] text-muted">{tr("{n} ta lot", { n: fmtInt(data?.total ?? visible.length) })}</p>
-                      {(hiddenLow > 0 || low) && (
-                        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-white/70 px-3 py-2 text-[13px] text-muted">
-                          <span>
-                            {low
-                              ? tr("Past xavfli lotlar ham ko‘rsatilmoqda.")
-                              : tr("Yana {n} ta past xavfli lot yashirilgan (masalan: 2 ishtirokchi, narx deyarli tushmagan).", {
-                                  n: fmtInt(hiddenLow),
-                                })}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setParam("past", low ? null : "1")}
-                            className="font-semibold text-primary hover:underline"
-                          >
-                            {low ? tr("Yashirish") : tr("Ko‘rsatish")}
-                          </button>
-                        </div>
-                      )}
+                      <p className="mb-3 text-[13px] text-muted">
+                        {tr("{n} ta lot", { n: fmtInt(data?.total ?? visible.length) })}
+                        {data?.level && data.level !== "all" && <> · {tr(TRIAGE_META[data.level].title)}</>}
+                      </p>
                       <ul className="flex flex-col gap-3">
                         {visible.map((it) => (
                           <LotCard key={it.lot_id} item={it} who={who} />
@@ -350,7 +342,7 @@ function Cabinet({ role }: { role: Role }) {
                         type="button"
                         onClick={lots.loadMore}
                         disabled={lots.more}
-                        className="h-11 w-full rounded-xl bg-white/85 text-[14px] font-semibold text-primary shadow-sm hover:bg-white disabled:opacity-60"
+                        className="glass-tile h-11 w-full rounded-full text-[14px] font-semibold text-primary hover:bg-white disabled:opacity-60"
                       >
                         {lots.more ? tr("Yuklanmoqda…") : `${tr("Yana ko‘rsatish")} (${fmtInt(data.total - lots.items.length)})`}
                       </button>
@@ -366,13 +358,101 @@ function Cabinet({ role }: { role: Role }) {
   );
 }
 
+/* ---------------- triage (svetofor): qizil -> sariq -> yashil ---------------- */
+
+const TRIAGE_META: Record<Level, { title: string; hint: string }> = {
+  high: { title: "Shoshilinch", hint: "≥ 40 ball: kuchli dalil (masalan, reestr bog‘lanishi). Avval shulardan boshlang." },
+  medium: { title: "Navbatda", hint: "25–39 ball: bir nechta belgi birga uchragan. Qizillardan keyin." },
+  low: { title: "Kuzatuvda", hint: "< 25 ball: bitta kuchsiz belgi. Tekshiruv shart emas, kuzatib boriladi." },
+};
+
+function TriageBar({
+  data,
+  loading,
+  active,
+  onPick,
+}: {
+  data: RoleLotsResponse | null;
+  loading: boolean;
+  active: Level | "all" | null;
+  onPick: (v: Level | "all") => void;
+}) {
+  if (loading || !data?.levels) {
+    return (
+      <div className="grid gap-3 sm:grid-cols-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="skeleton h-[104px] rounded-2xl" />
+        ))}
+      </div>
+    );
+  }
+  const lv = data.levels;
+  const arch = data.levels_archive;
+  const all = lv.high + lv.medium + lv.low;
+  return (
+    <section aria-label={tr("Xavf darajasi bo‘yicha saralash")}>
+      <div className="grid gap-3 sm:grid-cols-3" role="tablist">
+        {(["high", "medium", "low"] as Level[]).map((k) => {
+          const m = LEVEL_META[k];
+          const t = TRIAGE_META[k];
+          const on = active === k;
+          const n = lv[k];
+          const a = arch?.[k] ?? 0;
+          return (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              disabled={n === 0}
+              onClick={() => onPick(k)}
+              className={cx(
+                "lift relative min-w-0 overflow-hidden rounded-[20px] border-2 bg-white/65 p-4 pl-5 text-left shadow-[inset_0_1px_0_#fff,0_14px_34px_-22px_rgba(16,36,94,0.3)] backdrop-blur-xl",
+                n === 0 ? "cursor-default opacity-50" : "hover:bg-white",
+              )}
+              style={{ borderColor: on ? m.dot : "transparent" }}
+            >
+              <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: m.bar }} aria-hidden />
+              <span className="flex items-center gap-2 text-[13px] font-bold" style={{ color: m.ink }}>
+                <span className="size-2.5 rounded-full" style={{ background: m.dot }} aria-hidden />
+                {tr(t.title)}
+                <span className="font-semibold text-muted">· {tr(m.label)}</span>
+              </span>
+              <span className="mt-1 block font-display text-[30px] font-extrabold leading-none tabular text-ink">{fmtInt(n)}</span>
+              <span className="mt-1.5 block text-[12.5px] leading-snug text-ink-2">{tr(t.hint)}</span>
+              {a > 0 && <span className="mt-1 block text-[12px] text-muted">{tr("shundan {n} tasi arxiv (12 oydan eski)", { n: fmtInt(a) })}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-2 text-[12.5px] text-muted">
+        {active === "all" ? (
+          <>
+            {tr("Barcha {n} ta lot rang tartibida ko‘rsatilmoqda.", { n: fmtInt(all) })}{" "}
+            <button type="button" onClick={() => onPick(lv.high ? "high" : lv.medium ? "medium" : "low")} className="font-semibold text-primary hover:underline">
+              {tr("Faqat bitta rangni ko‘rsatish")}
+            </button>
+          </>
+        ) : (
+          <>
+            {tr("Inspektor avval qizil, keyin sariq lotlarni ko‘radi; yashillar faqat kuzatuvda.")}{" "}
+            <button type="button" onClick={() => onPick("all")} className="font-semibold text-primary hover:underline">
+              {tr("Hammasini ko‘rsatish ({n})", { n: fmtInt(all) })}
+            </button>
+          </>
+        )}
+      </p>
+    </section>
+  );
+}
+
 /* ---------------- header: body + legal basis ---------------- */
 
 function Header({ role, data, loading }: { role: Role; data: RoleLotsResponse | null; loading: boolean }) {
   const body = data?.body;
   return (
     <GlassCard className="p-5 sm:p-7">
-      <p className="flex items-start gap-2 rounded-xl border border-[#f5d29a] bg-[#fff8ea] px-3 py-2 text-[13px] leading-snug text-[#7a4a06]">
+      <p className="flex items-start gap-2 rounded-xl border border-[#fcd59b] bg-[#fff8ea] px-3 py-2 text-[13px] leading-snug text-[#7a4a06]">
         <IconShield size={16} className="mt-0.5 shrink-0" />
         <span lang={data?.disclaimer ? "uz" : undefined}>
           {data?.disclaimer ? uz(data.disclaimer) : tr("Natijalar xavf signali, ayblov emas. Yakuniy qarorni inson qabul qiladi.")}
@@ -431,7 +511,7 @@ function LegalChip({ title, number, date, url, verified }: { title: string; numb
       </span>
       {url && <IconExternal size={13} className="mt-[2px] shrink-0" />}
       {!verified && (
-        <span className="shrink-0 rounded-full bg-[#fff3dc] px-1.5 py-[1px] text-[11px] font-semibold text-[#94530a]" title={tr("Hujjat rekvizitlari hali rasmiy manbada tekshirilmagan")}>
+        <span className="shrink-0 rounded-full bg-[#fff4e0] px-1.5 py-[1px] text-[11px] font-semibold text-[#b54708]" title={tr("Hujjat rekvizitlari hali rasmiy manbada tekshirilmagan")}>
           {tr("tekshirilmagan")}
         </span>
       )}
@@ -506,7 +586,7 @@ function FunctionTabs({ role, functions, loading, active, onPick }: { role: Role
                 {f.legal_ref && (
                   <span className="mt-auto flex flex-wrap items-center gap-1.5 pt-2 text-[11.5px] text-muted" lang="uz">
                     <span className="[overflow-wrap:anywhere]">§ {f.legal_ref}</span>
-                    {!f.verified && <span className="rounded-full bg-[#fff3dc] px-1.5 py-[1px] font-semibold text-[#94530a]">{tr("tekshirilmagan")}</span>}
+                    {!f.verified && <span className="rounded-full bg-[#fff4e0] px-1.5 py-[1px] font-semibold text-[#b54708]">{tr("tekshirilmagan")}</span>}
                   </span>
                 )}
               </button>
@@ -620,7 +700,7 @@ function CustomerBar({ value, name, onPick }: { value: string; name: string | nu
           />
         ) : (
           <div className="flex shrink-0 gap-2">
-            <button type="button" onClick={() => setEditing(true)} className="h-10 rounded-xl bg-white/85 px-3.5 text-[13.5px] font-semibold text-primary shadow-sm hover:bg-white">
+            <button type="button" onClick={() => setEditing(true)} className="glass-tile h-10 rounded-full px-4 text-[13.5px] font-semibold text-primary hover:bg-white">
               {tr("Tashkilotni o‘zgartirish")}
             </button>
             <button type="button" onClick={() => onPick(null)} className="h-10 rounded-xl px-3 text-[13.5px] font-semibold text-muted hover:bg-white/70" aria-label={tr("Tashkilot tanlovini bekor qilish")}>
@@ -855,7 +935,7 @@ function LotCard({ item, who }: { item: RoleItem; who: Who }) {
   const winner = item.winner ? maskName(clean(item.winner)) : null;
   const reserve = item.reserve ? maskName(clean(item.reserve)) : null;
   return (
-    <li className="relative min-w-0 overflow-hidden rounded-2xl border border-white bg-white/80 p-4 pl-5 shadow-[0_10px_26px_-22px_rgba(25,45,110,0.55)]">
+    <li className="relative min-w-0 overflow-hidden rounded-[20px] border border-white/85 bg-white/75 p-4 pl-5 shadow-[inset_0_1px_0_#fff,0_14px_34px_-24px_rgba(16,36,94,0.3)]">
       <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: m.bar }} aria-hidden />
       <div className="flex flex-wrap items-center gap-2">
         <LevelChip level={item.level} />
@@ -866,6 +946,14 @@ function LotCard({ item, who }: { item: RoleItem; who: Who }) {
         )}
         <span className="text-[12.5px] text-muted tabular">Lot {item.lot_id}</span>
         {item.protocol_date && <span className="text-[12.5px] text-muted tabular">· {fmtDateDots(item.protocol_date)}</span>}
+        {item.archive && (
+          <span
+            className="rounded-full bg-[#eef1f7] px-2 py-[3px] text-[11.5px] font-semibold text-[#4b5878]"
+            title={tr("12 oydan eski lot: shartnoma allaqachon bajarilgan bo‘lishi mumkin. O‘z rangi ichida oxirida turadi.")}
+          >
+            {tr("Arxiv")}
+          </span>
+        )}
       </div>
 
       <h3 className="mt-2 font-display text-[16.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere]" lang="uz">
@@ -908,12 +996,16 @@ function LotCard({ item, who }: { item: RoleItem; who: Who }) {
         </p>
       )}
 
-      <div className="mt-3">{who === "commission" ? <AspectFindings findings={item.findings} /> : <FindingList findings={item.findings} who={who} />}</div>
+      <div className="mt-3">{who === "commission" ? (
+          <AspectFindings findings={item.findings} urgent={item.level === "high"} />
+        ) : (
+          <FindingList findings={item.findings} who={who} urgent={item.level === "high"} />
+        )}</div>
 
       <div className="mt-3 flex flex-wrap gap-2">
         <Link
           to={`/lot/${encodeURIComponent(item.lot_id)}`}
-          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13.5px] font-semibold text-white hover:bg-[#1a4fd6]"
+          className="pill-active inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold hover:bg-primary-600"
         >
           {tr("Lot sahifasi")} <IconArrowRight size={15} />
         </Link>
@@ -922,7 +1014,7 @@ function LotCard({ item, who }: { item: RoleItem; who: Who }) {
             href={item.etender_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/85 px-3.5 text-[13.5px] font-semibold text-primary shadow-sm hover:bg-white"
+            className="glass-tile inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold text-primary hover:bg-white"
           >
             etender.uzex.uz <IconExternal size={14} />
           </a>
@@ -932,20 +1024,20 @@ function LotCard({ item, who }: { item: RoleItem; who: Who }) {
   );
 }
 
-function FindingList({ findings, who }: { findings: RoleFinding[]; who: Who }) {
+function FindingList({ findings, who, urgent }: { findings: RoleFinding[]; who: Who; urgent: boolean }) {
   if (!findings?.length) return <p className="text-[13px] text-muted">{tr("Bu lotda vakolatingizga oid topilma yo‘q")}</p>;
   return (
     <ul className="flex flex-col gap-2">
       {findings.map((f, i) => (
         <li key={`${f.code}-${i}`}>
-          <Finding f={f} label={findingLabel(f, who)} sub={who === "antimonopoly" && f.indicator != null ? f.function_title : null} />
+          <Finding f={f} label={findingLabel(f, who)} sub={who === "antimonopoly" && f.indicator != null ? f.function_title : null} urgent={urgent} />
         </li>
       ))}
     </ul>
   );
 }
 
-function AspectFindings({ findings }: { findings: RoleFinding[] }) {
+function AspectFindings({ findings, urgent }: { findings: RoleFinding[]; urgent: boolean }) {
   const by = (a: Aspect) => (findings ?? []).filter((f) => (f.aspect ?? f.function_id) === a);
   return (
     <ul className="flex flex-col gap-2">
@@ -954,9 +1046,9 @@ function AspectFindings({ findings }: { findings: RoleFinding[] }) {
         const meta = ASPECT_META[a];
         const I = meta.icon;
         return (
-          <li key={a} className={cx("rounded-xl border p-2.5", list.length ? "border-[#f5d29a] bg-[#fffaf0]" : "border-[#e3e9f4] bg-white/50")}>
+          <li key={a} className={cx("rounded-xl border p-2.5", list.length ? "border-[#fcd59b] bg-[#fffaf0]" : "border-[#e3e9f4] bg-white/50")}>
             <div className="flex items-start gap-2">
-              <span className={cx("grid size-7 shrink-0 place-items-center rounded-lg", list.length ? "bg-[#fff3dc] text-[#94530a]" : "bg-[#e5f6f4] text-[#17706a]")}>
+              <span className={cx("grid size-7 shrink-0 place-items-center rounded-lg", list.length ? "bg-[#fff4e0] text-[#b54708]" : "bg-[#e6f8ee] text-[#067647]")}>
                 {list.length ? <I size={15} /> : <IconCheck size={15} />}
               </span>
               <div className="min-w-0 flex-1">
@@ -970,7 +1062,7 @@ function AspectFindings({ findings }: { findings: RoleFinding[] }) {
               <ul className="mt-1.5 flex flex-col gap-2 divide-y divide-[#f5e2bd] sm:pl-9">
                 {list.map((f, i) => (
                   <li key={`${f.code}-${i}`} className={cx(i > 0 && "pt-2")}>
-                    <Finding f={f} label={null} sub={null} plain />
+                    <Finding f={f} label={null} sub={null} plain urgent={urgent} />
                   </li>
                 ))}
               </ul>
@@ -982,7 +1074,7 @@ function AspectFindings({ findings }: { findings: RoleFinding[] }) {
   );
 }
 
-function Finding({ f, label, sub, plain = false }: { f: RoleFinding; label: string | null; sub: string | null; plain?: boolean }) {
+function Finding({ f, label, sub, plain = false, urgent = true }: { f: RoleFinding; label: string | null; sub: string | null; plain?: boolean; urgent?: boolean }) {
   return (
     <div className={cx("min-w-0", !plain && "rounded-xl border border-[#e3e9f4] bg-white/70 p-3")}>
       {(label || f.title) && (
@@ -1002,11 +1094,18 @@ function Finding({ f, label, sub, plain = false }: { f: RoleFinding; label: stri
           ))}
         </ul>
       )}
-      {f.check && (
-        <p className="mt-2 rounded-lg bg-[#eef3ff] px-2.5 py-1.5 text-[13px] leading-snug text-ink-2 [overflow-wrap:anywhere]">
-          <b className="text-[#1d47b8]">{tr("Nima tekshirish kerak:")}</b> {uz(f.check)}
-        </p>
-      )}
+      {f.check &&
+        (urgent ? (
+          <p className="mt-2 rounded-lg bg-[#eef3ff] px-2.5 py-1.5 text-[13px] leading-snug text-ink-2 [overflow-wrap:anywhere]">
+            <b className="text-[#1d47b8]">{tr("Nima tekshirish kerak:")}</b> {uz(f.check)}
+          </p>
+        ) : (
+          // sariq / yashil: tekshiruv ko'rsatmasi yig'ilgan — kartada "tekshiring" faqat qizil lotlarda turadi
+          <details className="mt-2 text-[13px] leading-snug text-ink-2">
+            <summary className="cursor-pointer select-none font-semibold text-muted hover:text-primary">{tr("Kerak bo‘lsa nimani tekshirish mumkin")}</summary>
+            <p className="mt-1 rounded-lg bg-[#f4f6fb] px-2.5 py-1.5 [overflow-wrap:anywhere]">{uz(f.check)}</p>
+          </details>
+        ))}
       {f.legal_ref && <p className="mt-1.5 text-[11.5px] leading-snug text-muted [overflow-wrap:anywhere]">§ {f.legal_ref}</p>}
     </div>
   );

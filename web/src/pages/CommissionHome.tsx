@@ -131,7 +131,7 @@ export function CommissionHome() {
                         <FactChip n={factsOf(it)} />
                       </td>
                       <td className="py-3 pr-4 text-right">
-                        <Link to={`/lot/${encodeURIComponent(it.lot_id)}`} className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-b from-[#2a66ff] to-[#1846d1] px-4 text-[14px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(31,91,240,0.7)]">
+                        <Link to={`/lot/${encodeURIComponent(it.lot_id)}`} className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] font-semibold pill-active hover:bg-primary-600">
                           {tr("Faktlarni ko‘rish")} <IconArrowRight size={16} />
                         </Link>
                       </td>

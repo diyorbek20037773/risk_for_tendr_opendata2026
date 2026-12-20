@@ -4,28 +4,49 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #13234b;
-  --color-ink-2: #2b3a63;
-  --color-muted: #4b5878;
-  --color-faint: #75819f;
-  --color-line: #e3e9f4;
-  --color-canvas: #f3f6fc;
+  /* ---- Palette (one place; every page reads these) ----
+     neutrals: clean, slightly cool. AA: ink 16:1, ink-2 11:1, muted 7:1, faint 4.9:1 on white */
+  --color-ink: #11120f;
+  --color-ink-2: #34362f;
+  --color-muted: #62645b;
+  --color-faint: #77796f;
+  --color-line: #dce4f0;
+  --color-canvas: #eef2f8;
 
-  --color-primary: #1f5bf0;
-  --color-primary-600: #1a4fd6;
-  --color-primary-700: #163fb0;
-  --color-primary-soft: #e7eeff;
+  /* primary: vivid royal blue (white text 5.2:1) */
+  --color-primary: #164fa8;
+  --color-primary-600: #12458f;
+  --color-primary-700: #0d3673;
+  --color-primary-soft: #eaf1fb;
+  /* accent: bright azure for highlights / secondary data */
+  --color-accent: #3978d4;
 
-  --color-teal: #2bb3a8;
-  --color-amber: #f2a33a;
-  --color-coral: #ec5f4f;
+  /* traffic light — meaning is fixed app-wide: red = ko'rish kerak, amber = navbatda, green = kuzatuv */
+  --color-risk-high: #f04438;
+  --color-risk-high-ink: #b42318;
+  --color-risk-high-soft: #feeceb;
+  --color-risk-mid: #f79009;
+  --color-risk-mid-ink: #b54708;
+  --color-risk-mid-soft: #fff4e0;
+  --color-risk-low: #12b76a;
+  --color-risk-low-ink: #067647;
+  --color-risk-low-soft: #e6f8ee;
 
-  --color-narx: #f2a52a;
+  /* legacy names kept for existing classes */
+  --color-teal: #12b76a;
+  --color-amber: #f79009;
+  --color-coral: #d92d20; /* used for small red text: 4.8:1 on white */
+
+  /* signal families (categorical) */
+  --color-narx: #f59e0b;
   --color-ishtirok: #2f6bff;
   --color-vaqt: #8b5cf6;
-  --color-boglanish: #1fae74;
+  --color-boglanish: #12b76a;
 
-  --radius-glass: 22px;
+  --radius-glass: 20px;
+
+  /* minimal glass: headings use bold instead of heavy extrabold (one token, whole app) */
+  --font-weight-extrabold: 700;
 }
 
 @layer base {
@@ -46,32 +67,105 @@
   ::selection {
     background: #cfdcff;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 }
 
-/* Frosted glass card */
+/* ---------- Glass system (white + blue, minimal) ----------
+   card   = .glass         translucent white, 24px blur, hairline white rim + top highlight, soft long shadow
+   float  = .glass-strong  menus, tooltips, sheets: more opaque, deeper shadow
+   pill   = .glass-pill    nav bar, search, switchers: fully rounded
+   tile   = .glass-tile    inner surfaces inside a card (rows, chips, inputs)                         */
 @utility glass {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.58));
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(247, 250, 255, 0.56) 55%, rgba(232, 240, 252, 0.48) 100%);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  backdrop-filter: blur(30px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 8px 32px rgba(31, 90, 224, 0.08),
-    0 14px 34px -18px rgba(25, 45, 110, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(210, 226, 249, 0.28),
+    0 2px 5px rgba(27, 53, 93, 0.035),
+    0 18px 48px -24px rgba(31, 66, 123, 0.24);
   border-radius: var(--radius-glass);
 }
 
 @utility glass-strong {
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 18px 40px -16px rgba(25, 45, 110, 0.32),
-    0 2px 8px rgba(25, 45, 110, 0.06);
+    0 2px 6px rgba(25, 28, 18, 0.05),
+    0 24px 48px -20px rgba(25, 28, 18, 0.3);
   border-radius: 16px;
+}
+
+@utility glass-pill {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(240, 246, 255, 0.58));
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 10px 28px -17px rgba(30, 62, 112, 0.28);
+  border-radius: 9999px;
+}
+
+@utility glass-tile {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* no backdrop-filter support: near-solid surfaces so text keeps its contrast */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .glass-strong {
+    background: #fff;
+  }
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+/* active nav item / selected segment: solid blue pill with a liquid-glass top rim */
+@utility pill-active {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(10, 30, 110, 0.25),
+    0 6px 16px -8px rgba(22, 79, 168, 0.42);
+}
+
+/* calm card hover (no movement when reduced motion is requested) */
+@utility lift {
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 200ms ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 2px 4px rgba(25, 28, 18, 0.05),
+      0 20px 44px -22px rgba(25, 28, 18, 0.28);
+  }
+}
+
+/* small uppercase-free section eyebrow used above titles */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-muted);
 }
 
 @utility font-display {
@@ -82,7 +176,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Background blobs ---------- */
+/* ---------- Background: airy white + blue, a few large soft orbs for the glass to refract ---------- */
 .bg-blobs {
   position: absolute;
   inset: 0;
@@ -91,35 +185,69 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(60vw 600px at 8% 0px, rgba(190, 216, 255, 0.95), transparent 70%),
-    radial-gradient(45vw 520px at 92% 120px, rgba(222, 210, 255, 0.85), transparent 70%),
-    radial-gradient(50vw 620px at 0% 900px, rgba(196, 240, 228, 0.8), transparent 70%),
-    radial-gradient(55vw 620px at 100% 1500px, rgba(208, 222, 255, 0.9), transparent 70%),
-    radial-gradient(50vw 600px at 10% 2200px, rgba(226, 214, 255, 0.7), transparent 70%),
-    radial-gradient(55vw 620px at 95% 2900px, rgba(196, 236, 230, 0.7), transparent 70%),
-    linear-gradient(180deg, #edf2fc 0%, #f3f5fc 50%, #eef2fb 100%);
+    radial-gradient(55vw 560px at 6% -40px, rgba(205, 221, 245, 0.72), transparent 70%),
+    radial-gradient(42vw 480px at 96% 80px, rgba(222, 231, 244, 0.76), transparent 70%),
+    radial-gradient(48vw 600px at 0% 1000px, rgba(214, 226, 244, 0.68), transparent 70%),
+    radial-gradient(52vw 620px at 100% 1700px, rgba(202, 219, 243, 0.62), transparent 70%),
+    radial-gradient(48vw 600px at 8% 2500px, rgba(222, 231, 243, 0.58), transparent 70%),
+    radial-gradient(52vw 620px at 96% 3300px, rgba(205, 220, 241, 0.52), transparent 70%),
+    linear-gradient(180deg, #f2f5fa 0%, #edf2f8 45%, #e9eff7 100%);
+}
+.glass-shell {
+  background: linear-gradient(135deg, rgba(255,255,255,.82), rgba(242,247,255,.64));
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(28px) saturate(175%);
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: 0 14px 42px -28px rgba(24,58,112,.32), inset 0 1px 0 #fff;
+}
+.dashboard-hero {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(99, 151, 228, .2), transparent 42%),
+    linear-gradient(120deg, rgba(255,255,255,.86), rgba(235,243,255,.55) 56%, rgba(255,255,255,.64));
+}
+.dashboard-hero::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: 5%;
+  top: -135px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.62);
+  box-shadow: 0 0 0 22px rgba(255,255,255,.12), 0 0 0 46px rgba(255,255,255,.08);
+  pointer-events: none;
+}
+.dashboard-kpi {
+  background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(239,245,254,.58));
+}
+.dashboard-kpi::before {
+  content: "";
+  position: absolute;
+  inset: 0 18% auto 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.98), transparent);
 }
 .bg-blobs::before,
 .bg-blobs::after {
   content: "";
   position: absolute;
   border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.75;
+  filter: blur(80px);
+  opacity: 0.7;
 }
 .bg-blobs::before {
-  width: 38vw;
-  height: 38vw;
-  left: 28vw;
-  top: 22vh;
-  background: #d9e6ff;
+  width: 34vw;
+  height: 34vw;
+  left: 30vw;
+  top: 18vh;
+  background: radial-gradient(circle, #d4e2f7 0%, rgba(211, 226, 255, 0) 70%);
 }
 .bg-blobs::after {
   width: 26vw;
   height: 26vw;
-  right: 4vw;
-  top: 48vh;
-  background: #e7defd;
+  right: 6vw;
+  top: 52vh;
+  background: radial-gradient(circle, #e1eaf7 0%, rgba(217, 236, 251, 0) 70%);
 }
 
 /* ---------- Map animations ---------- */
@@ -186,8 +314,8 @@
   outline: none;
 }
 .map-region:focus-visible {
-  filter: brightness(1.05) drop-shadow(0 0 0 #1f5bf0);
-  stroke: #1f5bf0;
+  filter: brightness(1.05) drop-shadow(0 0 0 #164fa8);
+  stroke: #164fa8;
   stroke-width: 3;
 }
 .fade-up {
@@ -215,8 +343,12 @@
   .skeleton {
     animation: none !important;
   }
-  .map-region {
+  .map-region,
+  .lift {
     transition: none;
+  }
+  .lift:hover {
+    transform: none;
   }
 }
 
@@ -247,7 +379,8 @@
     max-width: none !important;
   }
   .glass,
-  .glass-strong {
+  .glass-strong,
+  .glass-pill {
     background: #fff !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -279,7 +412,7 @@
   height: 22px;
   border-radius: 9999px;
   background: #fff;
-  border: 3px solid #1f5bf0;
+  border: 3px solid #164fa8;
   box-shadow: 0 4px 10px -4px rgba(25, 45, 110, 0.5);
   cursor: pointer;
 }
@@ -289,11 +422,11 @@
   height: 18px;
   border-radius: 9999px;
   background: #fff;
-  border: 3px solid #1f5bf0;
+  border: 3px solid #164fa8;
   cursor: pointer;
 }
 .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
-  outline: 2.5px solid #1f5bf0;
+  outline: 2.5px solid #164fa8;
   outline-offset: 2px;
 }
 

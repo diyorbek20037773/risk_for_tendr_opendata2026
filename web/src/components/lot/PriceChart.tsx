@@ -8,10 +8,10 @@ import { tr } from "../../lib/i18n";
 type Variant = "inspector" | "commission";
 
 const C = {
-  navy: "#13234b",
-  blue: "#1f5bf0",
+  navy: "#0f1e45",
+  blue: "#1d5cff",
   blueSoft: "#8fb0ff",
-  coral: "#ec5f4f",
+  coral: "#f04438",
   grid: "#dfe6f3",
   muted: "#4b5878",
 };
@@ -218,7 +218,7 @@ export function PriceChart({
                     return (
                       <g transform={`translate(${cx} ${geo.calloutY})`}>
                         <path d={`M${it.cx - cx},${y - geo.calloutY + 10} L${it.cx - cx},-12`} stroke={C.coral} strokeWidth="1.6" strokeDasharray="2 3" />
-                        <rect x={-w / 2} y={-12} width={w} height={24} rx={12} fill="#fdecea" stroke="#f6b3aa" />
+                        <rect x={-w / 2} y={-12} width={w} height={24} rx={12} fill="#feeceb" stroke="#f6b3aa" />
                         <text y={4.5} textAnchor="middle" fontSize="12.5" fontWeight={800} fill="#b2392b">
                           {label}
                         </text>

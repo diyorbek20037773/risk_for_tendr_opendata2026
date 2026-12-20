@@ -185,7 +185,7 @@ function InspectorLot({ d }: { d: LotDetail }) {
     <span
       className={cx(
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-semibold",
-        decision.action === "investigate" ? "bg-primary text-white" : decision.action === "info_request" ? "bg-[#fff3dc] text-[#94530a]" : "bg-[#eef1f7] text-ink-2",
+        decision.action === "investigate" ? "bg-primary text-white" : decision.action === "info_request" ? "bg-[#fff4e0] text-[#b54708]" : "bg-[#eef1f7] text-ink-2",
       )}
     >
       {decision.action === "investigate" ? <IconPlay size={12} /> : decision.action === "info_request" ? <IconInfo size={13} /> : <IconX size={13} />}
@@ -322,7 +322,7 @@ function InspectorLot({ d }: { d: LotDetail }) {
 
       {/* mobile decision bottom sheet */}
       {sheet && (
-        <div className="no-print fixed inset-0 z-50 flex items-end bg-[#13234b]/25 backdrop-blur-[2px] lg:hidden" onClick={(e) => e.target === e.currentTarget && setSheet(null)}>
+        <div className="no-print fixed inset-0 z-50 flex items-end bg-[#0f1e45]/25 backdrop-blur-[2px] lg:hidden" onClick={(e) => e.target === e.currentTarget && setSheet(null)}>
           <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" className="glass-strong fade-up w-full !rounded-b-none !rounded-t-[26px] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
             <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#cfd8ea]" aria-hidden />
             <h2 id="sheet-title" className="font-display text-[19px] font-extrabold text-ink">
@@ -400,7 +400,7 @@ function InspectorLot({ d }: { d: LotDetail }) {
             )}
           />
           <div id="reason-help" className="mt-1 flex items-center justify-between text-[12.5px]">
-            <span className={err ? "font-semibold text-coral" : prefilled ? "font-semibold text-[#94530a]" : "text-muted"}>
+            <span className={err ? "font-semibold text-coral" : prefilled ? "font-semibold text-[#b54708]" : "text-muted"}>
               {err ?? (prefilled ? tr("Sabab tayyorlandi: tahrirlang va «Qo‘shimcha ma’lumot so‘rash» ni yana bosing.") : tr("Sabab majburiy, jurnalga yoziladi."))}
             </span>
             <span className="text-muted tabular">{reason.trim().length} / 10+</span>
@@ -485,7 +485,7 @@ function ProcessBar() {
               <span
                 className={cx(
                   "inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[13.5px] font-semibold",
-                  cur ? "bg-gradient-to-b from-[#2a66ff] to-[#1846d1] text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.8)]" : done ? "bg-white/85 text-ink" : "text-muted",
+                  cur ? "pill-active" : done ? "glass-tile text-ink" : "text-muted",
                 )}
               >
                 <span className={cx("grid size-5 place-items-center rounded-full text-[11px] font-bold", cur ? "bg-white/25" : done ? "bg-[#e2f7ee] text-[#0f7a4f]" : "bg-[#eef1f7]")}>

@@ -4,6 +4,7 @@ import { FAMILIES, FAMILY } from "../lib/risk";
 import { fmtPct, monthLong, monthShort } from "../lib/format";
 import { useElementWidth } from "../lib/useAsync";
 import { tr } from "../lib/i18n";
+import { smoothPath } from "./ui";
 
 function niceMax(v: number) {
   const steps = [0.1, 0.2, 0.25, 0.4, 0.5, 0.6, 0.75, 0.8, 1];
@@ -44,9 +45,9 @@ export function TrendChart({ data, height = 150 }: { data: TrendPoint[]; height?
             type="button"
             aria-pressed={!hidden.has(f)}
             onClick={() => toggle(f)}
-            className="flex items-center gap-2 rounded-full px-2.5 py-1 text-[14px] font-medium text-ink-2 transition-opacity hover:bg-white/70 aria-[pressed=false]:opacity-40"
+            className="flex items-center gap-2 rounded-full px-2.5 py-1 text-[13px] font-medium text-ink-2 transition-opacity hover:bg-white/70 aria-[pressed=false]:opacity-40"
           >
-            <span className="inline-block size-3 rounded-full" style={{ boxShadow: `inset 0 0 0 3px ${FAMILY[f].color}`, background: "#fff" }} aria-hidden />
+            <span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: FAMILY[f].color }} aria-hidden />
             {FAMILY[f].label}
           </button>
         ))}
@@ -56,28 +57,37 @@ export function TrendChart({ data, height = 150 }: { data: TrendPoint[]; height?
           <svg width={width} height={height} className="block overflow-visible" role="img" aria-label="Signallar dinamikasi: so‘nggi 12 oyda har bir oiladagi signal yongan lotlar ulushi">
             {ticks.map((t) => (
               <g key={t}>
-                <line x1={padL} x2={width - padR} y1={y(t)} y2={y(t)} stroke="#dfe6f3" strokeDasharray={t === 0 ? undefined : "3 4"} />
-                <text x={padL - 10} y={y(t) + 4} textAnchor="end" fontSize="12" fill="#5b6888" className="tabular">
+                <line x1={padL} x2={width - padR} y1={y(t)} y2={y(t)} stroke={t === 0 ? "#d5ddeb" : "#e3e9f4"} strokeDasharray={t === 0 ? undefined : "2 5"} />
+                <text x={padL - 10} y={y(t) + 4} textAnchor="end" fontSize="11.5" fill="#5b6888" className="tabular">
                   {fmtPct(t, 0)}
                 </text>
               </g>
             ))}
             {data.map((d, i) =>
               narrow && (data.length - 1 - i) % 2 === 1 ? null : (
-                <text key={d.month} x={x(i)} y={height - 6} textAnchor="middle" fontSize="12.5" fill="#2b3a63">
+                <text key={d.month} x={x(i)} y={height - 6} textAnchor="middle" fontSize="11.5" fill="#4b5878">
                   {monthShort(d.month)}
                 </text>
               ),
             )}
-            {hi !== null && <line x1={x(hi)} x2={x(hi)} y1={padT} y2={padT + ih} stroke="#1f5bf0" strokeOpacity=".25" strokeWidth="1.5" />}
+            {hi !== null && <line x1={x(hi)} x2={x(hi)} y1={padT} y2={padT + ih} stroke="#1d5cff" strokeOpacity=".22" strokeWidth="1" strokeDasharray="3 3" />}
             {FAMILIES.filter((f) => !hidden.has(f)).map((f) => {
-              const pts = data.map((d, i) => `${x(i).toFixed(1)},${y(d[f]).toFixed(1)}`);
+              const pts = data.map((d, i) => [x(i), y(d[f])]);
+              const line = smoothPath(pts);
+              const area = `${line} L${x(data.length - 1).toFixed(1)},${padT + ih} L${x(0).toFixed(1)},${padT + ih} Z`;
               return (
                 <g key={f}>
-                  <polyline points={pts.join(" ")} fill="none" stroke={FAMILY[f].color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-                  {data.map((d, i) => (
-                    <circle key={i} cx={x(i)} cy={y(d[f])} r={hi === i ? 4.5 : 3.2} fill="#fff" stroke={FAMILY[f].color} strokeWidth="1.8" />
-                  ))}
+                  <defs>
+                    <linearGradient id={`tc-${f}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stopColor={FAMILY[f].color} stopOpacity=".12" />
+                      <stop offset="1" stopColor={FAMILY[f].color} stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d={area} fill={`url(#tc-${f})`} />
+                  <path d={line} fill="none" stroke={FAMILY[f].color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                  {/* points only on hover: the resting chart stays a clean curve */}
+                  {hi !== null && data[hi] && <circle cx={x(hi)} cy={y(data[hi][f])} r={4} fill="#fff" stroke={FAMILY[f].color} strokeWidth="2" />}
+                  {data.length === 1 && <circle cx={x(0)} cy={y(data[0][f])} r={3.5} fill="#fff" stroke={FAMILY[f].color} strokeWidth="2" />}
                 </g>
               );
             })}

@@ -25,9 +25,9 @@ const MAP_STOPS: [number, string][] = [
   [0, "#8fd0ec"],
   [0.2, "#84dccb"],
   [0.4, "#b3e3a2"],
-  [0.58, "#f2d97c"],
+  [0.58, "#fcd862"],
   [0.78, "#f7a562"],
-  [1, "#f1695a"],
+  [1, "#f6675c"],
 ];
 export const mapColor = (t: number) => ramp(MAP_STOPS, t);
 
@@ -42,10 +42,28 @@ const WALL_STOPS: [number, string][] = [
 ];
 export const wallColor = (t: number) => ramp(WALL_STOPS, t);
 
-export const RISK = { teal: "#2bb3a8", amber: "#f2a33a", coral: "#ec5f4f" };
+/** Traffic-light map fill for the risk map: green (few risky lots) → yellow → red (many). Vivid but light enough for dark labels. */
+const TRAFFIC_STOPS: [number, string][] = [
+  [0, "#b5edc9"],
+  [0.3, "#7fd99f"],
+  [0.55, "#fcd862"],
+  [0.78, "#fda55a"],
+  [1, "#f6675c"],
+];
+export const trafficColor = (t: number) => ramp(TRAFFIC_STOPS, t);
+const TRAFFIC_WALL_STOPS: [number, string][] = [
+  [0, "#7cc99a"],
+  [0.3, "#47b673"],
+  [0.55, "#dcb437"],
+  [0.78, "#e3812d"],
+  [1, "#d4433a"],
+];
+export const trafficWall = (t: number) => ramp(TRAFFIC_WALL_STOPS, t);
+
+export const RISK = { teal: "#12b76a", amber: "#f79009", coral: "#f04438" };
 
 export const FAMILY: Record<Family, { label: string; color: string; soft: string; ink: string }> = {
-  narx: { get label() { return getLang() === "ru" ? "Цена" : "Narx"; }, color: "#f2a52a", soft: "#fff3dc", ink: "#8a5300" },
+  narx: { get label() { return getLang() === "ru" ? "Цена" : "Narx"; }, color: "#f2a52a", soft: "#fff4e0", ink: "#8a5300" },
   ishtirok: { get label() { return getLang() === "ru" ? "Участие" : "Ishtirok"; }, color: "#2f6bff", soft: "#e6eeff", ink: "#1d47b8" },
   vaqt: { get label() { return getLang() === "ru" ? "Время" : "Vaqt"; }, color: "#8b5cf6", soft: "#f0eaff", ink: "#5b34c4" },
   boglanish: { get label() { return getLang() === "ru" ? "Связи" : "Bog‘liqlik"; }, color: "#1fae74", soft: "#e2f7ee", ink: "#0f7a4f" },

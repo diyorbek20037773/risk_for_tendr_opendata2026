@@ -41,20 +41,20 @@ function MethodCard({
   const sample = sampleText(cases, controls);
   const tip = loading ? undefined : `${hint}\n${sample}`;
   return (
-    <div data-testid={testId} title={tip} className="glass relative flex min-w-0 items-center gap-4 overflow-hidden px-5 py-4 sm:px-6">
-      <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-[16px] bg-gradient-to-b from-[#eef3ff] to-[#dbe6ff] text-primary shadow-[inset_0_1px_0_#fff]">
-        <RIcon k={icon} size={24} />
+    <div data-testid={testId} title={tip} className="glass lift relative flex min-w-0 items-center gap-4 overflow-hidden px-5 py-4 sm:px-6">
+      <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-white/90 bg-gradient-to-b from-white/80 to-[#e3ecff] text-primary shadow-[inset_0_1px_0_#fff]">
+        <RIcon k={icon} size={22} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="font-display text-[16px] font-bold text-ink">{name}</div>
+        <div className="text-[14px] font-semibold text-muted">{name}</div>
         {loading ? (
           <div className="skeleton my-1 h-[40px] w-44" />
         ) : (
-          <div className="flex items-baseline gap-2.5 font-display font-extrabold tracking-[-0.03em] tabular">
+          <div className="flex items-baseline gap-2.5 font-display font-bold tracking-[-0.035em] tabular">
             <span className="text-[38px] leading-[1.05] sm:text-[42px]" style={{ color: RED }}>
               {a}%
             </span>
-            <span className="text-[17px] font-bold text-ink-2">vs</span>
+            <span className="text-[15px] font-semibold text-muted">vs</span>
             <span className="text-[38px] leading-[1.05] text-ink sm:text-[42px]">{b}%</span>
           </div>
         )}
@@ -83,7 +83,7 @@ export function RiskHero({ data, loading }: { data: RisksResponse | null; loadin
     <section aria-labelledby="risk-hero" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5 px-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 id="risk-hero" className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-ink sm:text-[24px]">
+          <h1 id="risk-hero" className="font-display text-[22px] font-bold tracking-[-0.025em] text-ink sm:text-[30px]">
             {tr("Tenderlarda bog‘liq ishtirokchilarni avtomatik aniqlash")}
           </h1>
           {asOf && (
@@ -133,7 +133,7 @@ export function RiskHero({ data, loading }: { data: RisksResponse | null; loadin
 
       <div className="flex justify-center px-1">
         <span
-          className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 rounded-full bg-white/70 px-3.5 py-1 text-center text-[13px] font-semibold text-ink-2 shadow-sm"
+          className="glass-pill inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-3.5 py-1 text-center text-[13px] font-semibold text-ink-2"
           title={`${tr("Bog‘liq firmalar yoki yangi juftlik (≥20 ball)")}\n${sampleText(cases, controls)}`}
         >
           <RIcon k="chart" size={14} className="text-faint" />

@@ -1,12 +1,25 @@
 // Force-directed procurement network. Ported from NeoTech "Risk" (Tarmoq tahlili: NeoTech (Risk)),
 // restyled for our glass UI: shapes = node type, colour = descriptive community or signal level.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import ForceGraph2D, { type ForceGraphMethods, type LinkObject, type NodeObject } from "react-force-graph-2d";
 import { forceX, forceY } from "d3-force-3d";
 import { NotFoundError, type NetEdgeType, type NetGraph, type NetLink, type NetNode, type NetNodeType } from "../api";
 import { fmtInt, fmtSom } from "../lib/format";
+import { useReducedMotion } from "../lib/useAsync";
 
 export type ColorMode = "cluster" | "risk";
+
+/** Three signal levels used across the app (red / amber / green). Derived only from real node fields:
+ *  qizil = risk_level "qizil"; sariq = has high-signal lots but below the node threshold; yashil = no high-signal lots. */
+export type Sig3 = "qizil" | "sariq" | "yashil";
+export const SIG3_COLOR: Record<Sig3, string> = { qizil: "#f04438", sariq: "#f79009", yashil: "#12b76a" };
+export function sig3(n: { risk_level?: string | null; red_lots?: number | null }): Sig3 {
+  if (n.risk_level === "qizil") return "qizil";
+  return (n.red_lots ?? 0) > 0 ? "sariq" : "yashil";
+}
+/** Imperative camera controls for the page toolbar (zoom in / out / fit). */
+export type NetControls = { zoomIn: () => void; zoomOut: () => void; fit: () => void };
+
 
 /* ---- registry-link edges (winner–reserve linked in the company registry): our strongest, proven evidence ---- */
 export type NetEdgeKind = NetEdgeType | "registry";
@@ -202,16 +215,16 @@ export const NET_COLORS = {
   ink: "#13234b",
   muted: "#4b5878",
   faint: "#75819f",
-  primary: "#1f5bf0",
-  red: "#ec5f4f",
+  primary: "#1d5cff",
+  red: "#f04438",
   registry: "#5b21b6",
   cobid: "#75819f",
-  handoff: "#1f5bf0",
-  green: "#2bb3a8",
+  handoff: "#1d5cff",
+  green: "#12b76a",
   bg: "rgba(247,249,254,0.55)",
   labelBg: "rgba(255,255,255,0.88)",
   edge: "rgba(117,129,159,0.45)",
-  clusters: ["#2f6bff", "#8b5cf6", "#1fae74", "#f2a52a", "#0ea5c6", "#e8618c", "#5b6ee1", "#b7791f", "#2bb3a8", "#7c8aa5"],
+  clusters: ["#2f6bff", "#8b5cf6", "#1fae74", "#f2a52a", "#0ea5c6", "#e8618c", "#5b6ee1", "#b7791f", "#14b8a6", "#7c8aa5"],
 };
 
 export const EDGE_LABEL: Record<NetEdgeKind, string> = {
@@ -269,8 +282,8 @@ export function edgeColor(type: NetEdgeKind, strong = false): string {
 
 export const clusterColor = (cluster: number) => NET_COLORS.clusters[Math.abs(cluster ?? 0) % NET_COLORS.clusters.length];
 
-export function nodeColor(n: Pick<NetNode, "cluster" | "risk_level">, mode: ColorMode) {
-  if (mode === "risk") return n.risk_level === "qizil" ? NET_COLORS.red : NET_COLORS.green;
+export function nodeColor(n: Pick<NetNode, "cluster" | "risk_level" | "red_lots">, mode: ColorMode) {
+  if (mode === "risk") return SIG3_COLOR[sig3(n)];
   return clusterColor(n.cluster);
 }
 
@@ -294,21 +307,35 @@ export function drawShape(ctx: CanvasRenderingContext2D, type: NetNodeType, x: n
   }
 }
 
+/** Container size. Measured synchronously before the first paint (useLayoutEffect), then kept current by a
+ *  ResizeObserver plus a window-resize fallback. Relying on the observer alone left the canvas at its 300×300
+ *  placeholder wherever the first observer callback is delayed (background tabs, headless renders). */
 function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const [size, setSize] = useState({ w: 300, h: 300 });
-  useEffect(() => {
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => {
-      const r = e.contentRect;
-      setSize({ w: Math.max(200, Math.floor(r.width)), h: Math.max(200, Math.floor(r.height)) });
-    });
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      const w = Math.max(200, Math.floor(r.width));
+      const h = Math.max(200, Math.floor(r.height));
+      setSize((p) => (p.w === w && p.h === h ? p : { w, h }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
   return { ref, ...size };
 }
+
+/** Screen area (px) covered by floating panels on each side; the fit keeps the graph inside the rest. */
+export type FitInsets = { top: number; right: number; bottom: number; left: number };
 
 type PosEnd = { id?: string; x?: number; y?: number };
 /** A link after the simulation has replaced source/target ids with node objects. */
@@ -329,6 +356,10 @@ export default function NetCanvas({
   onLinkSelect,
   rich = false,
   pair = null,
+  controls,
+  dimExcept = null,
+  fitPad = 30,
+  fitInsets,
 }: {
   data: NetGraphX;
   colorMode?: ColorMode;
@@ -345,7 +376,17 @@ export default function NetCanvas({
   rich?: boolean;
   /** Pair-centred view (/tarmoq?pair=a,b): both firms in the centre, every non-registry edge is grey "kontekst". */
   pair?: [string, string] | null;
+  /** Filled with zoom in / out / fit callbacks for the page toolbar. */
+  controls?: MutableRefObject<NetControls | null>;
+  /** Signal filter: nodes outside this set are dimmed (no halo, unlike `highlight`). */
+  dimExcept?: Set<string> | null;
+  /** zoomToFit padding (px) for the force view: leaves room for the floating panels. */
+  fitPad?: number;
+  /** Overlay-covered margins: the fit centres the graph in the uncovered rectangle. */
+  fitInsets?: FitInsets;
 }) {
+  const reduced = useReducedMotion();
+  const ms = (x: number) => (reduced ? 0 : x);
   const inPair = useCallback((id: string) => !!pair && (id === pair[0] || id === pair[1]), [pair]);
   const fgRef = useRef<ForceGraphMethods<N, L> | undefined>(undefined);
   const { ref, w, h } = useSize<HTMLDivElement>();
@@ -424,10 +465,6 @@ export default function NetCanvas({
   }, [data, centerId, rich, pair?.[0], pair?.[1], rich ? Math.round((w / h) * 4) : 0]);
   const maxSize = useMemo(() => Math.max(1, ...data.nodes.map((n) => n.size || 0)), [data]);
   const radius = useCallback((n: NetNodeX) => (n.id === centerId ? 15 : 3.5 + Math.sqrt((n.size || 0) / maxSize) * 12), [maxSize, centerId]);
-  const labelled = useMemo(
-    () => new Set([...data.nodes].sort((a, b) => Number(!!b.registry) - Number(!!a.registry) || (b.pagerank || 0) - (a.pagerank || 0)).slice(0, labelTop).map((n) => n.id)),
-    [data, labelTop],
-  );
   const neighbours = useMemo(() => {
     const m = new Map<string, Set<string>>();
     for (const l of data.links) {
@@ -442,6 +479,86 @@ export default function NetCanvas({
   }, [data]);
   const active = selected ?? hover;
   const activeSet = useMemo(() => (active ? new Set([active, ...(neighbours.get(active) ?? [])]) : null), [active, neighbours]);
+  /** The best-connected nodes: the only "ordinary" nodes labelled at overview zoom. */
+  const topDeg = useMemo(
+    () =>
+      new Set(
+        [...data.nodes]
+          .sort((a, b) => (neighbours.get(b.id)?.size ?? 0) - (neighbours.get(a.id)?.size ?? 0) || (b.pagerank || 0) - (a.pagerank || 0))
+          .slice(0, labelTop)
+          .map((n) => n.id),
+      ),
+    [data, neighbours, labelTop],
+  );
+
+  /** Force view labels, drawn once per frame after all nodes so they can avoid each other.
+   *  Priority: selected / centre > hovered > neighbours of the active node > chosen ring > red > amber > best-connected.
+   *  A label that would overlap an already placed one (or an important node) tries below / above / right / left and is
+   *  otherwise skipped; past a zoom threshold every node is a candidate. Full names stay in the hover tooltip. */
+  const drawLabels = useCallback(
+    (ctx: CanvasRenderingContext2D, scale: number) => {
+      const nodes = graphData.nodes as unknown as (NetNodeX & { x?: number; y?: number })[];
+      const ringOn = !!highlight && highlight.size > 0;
+      const zoomAll = scale >= 2.2;
+      type C = { n: NetNodeX & { x: number; y: number }; pr: number; deg: number };
+      const cands: C[] = [];
+      const obstacles: [number, number, number, number][] = [];
+      for (const n of nodes) {
+        if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) continue;
+        const dim = activeSet ? !activeSet.has(n.id) : (ringOn && !highlight!.has(n.id)) || (!!dimExcept && !dimExcept.has(n.id));
+        if (dim) continue;
+        const r = radius(n);
+        obstacles.push([n.x! - r, n.y! - r, n.x! + r, n.y! + r]);
+        const lv = sig3(n);
+        const pr =
+          n.id === selected || n.id === centerId ? 0 : n.id === hover ? 1 : active && activeSet?.has(n.id) ? 2 : ringOn && highlight!.has(n.id) ? 3 : lv === "qizil" ? 4 : lv === "sariq" ? 5 : 6;
+        if (pr === 6 && !zoomAll && !topDeg.has(n.id)) continue;
+        cands.push({ n: n as C["n"], pr, deg: neighbours.get(n.id)?.size ?? 0 });
+      }
+      cands.sort((a, b) => a.pr - b.pr || b.deg - a.deg || (b.n.pagerank || 0) - (a.n.pagerank || 0));
+      const placed: [number, number, number, number][] = [];
+      const overlaps = (b: [number, number, number, number], list: [number, number, number, number][]) => list.some((p) => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1]);
+      ctx.save();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      for (const { n, pr } of cands) {
+        const r = radius(n);
+        const strong = pr <= 1;
+        const fs = (strong ? 13 : 11.5) / scale;
+        ctx.font = `${strong ? 700 : 600} ${fs}px Inter, system-ui, sans-serif`;
+        const label = n.label.length > 28 ? `${n.label.slice(0, 26).trimEnd()}…` : n.label;
+        const px = 5 / scale;
+        const py = 2.5 / scale;
+        const gap = 3 / scale;
+        const w = ctx.measureText(label).width + 2 * px;
+        const h = fs + 2 * py;
+        const spots: [number, number][] = [
+          [n.x - w / 2, n.y + r + gap],
+          [n.x - w / 2, n.y - r - gap - h],
+          [n.x + r + gap, n.y - h / 2],
+          [n.x - r - gap - w, n.y - h / 2],
+        ];
+        // own node is not an obstacle for its own label
+        const others = obstacles.filter((o) => !(o[0] <= n.x && o[2] >= n.x && o[1] <= n.y && o[3] >= n.y));
+        let box = spots.map(([x, y]) => [x, y, x + w, y + h] as [number, number, number, number]).find((b) => !overlaps(b, placed) && (pr <= 2 || !overlaps(b, others)));
+        if (!box) {
+          if (pr > 0) continue;
+          box = [spots[0][0], spots[0][1], spots[0][0] + w, spots[0][1] + h];
+        }
+        placed.push(box);
+        roundRect(ctx, box[0], box[1], w, h, Math.min(h / 2, 6 / scale));
+        ctx.fillStyle = strong ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.86)";
+        ctx.fill();
+        ctx.lineWidth = 1 / scale;
+        ctx.strokeStyle = strong ? withAlpha(NET_COLORS.primary, 0.35) : "rgba(19,35,75,0.08)";
+        ctx.stroke();
+        ctx.fillStyle = strong ? NET_COLORS.ink : "#2b3a63";
+        ctx.fillText(label, box[0] + px, box[1] + py + 0.5 / scale);
+      }
+      ctx.restore();
+    },
+    [graphData, highlight, activeSet, dimExcept, radius, selected, centerId, hover, active, topDeg, neighbours],
+  );
 
   useEffect(() => {
     const fg = fgRef.current;
@@ -456,16 +573,68 @@ export default function NetCanvas({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     fg.d3Force("y", forceY(0).strength(g) as any);
     fg.d3ReheatSimulation();
-    const pad = rich ? (pair ? (w < 640 ? 28 : 120) : 50) : 30;
-    const timers = (rich ? [60, 400] : [800, 2000, 3800]).map((ms) => window.setTimeout(() => fgRef.current?.zoomToFit(400, pad), ms));
+    const timers = (rich || reduced ? [60, 400] : [300, 800, 2000, 3800]).map((t) => window.setTimeout(() => fitRef.current(400), t));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [graphData, radius, data.nodes.length, rich, pair, w < 640]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graphData, radius, data.nodes.length, rich, pair, w < 640, w > 0, fitPad, reduced]);
+
+  const padNow = rich ? (pair ? (w < 640 ? 28 : 120) : 50) : fitPad;
+  const insetKey = fitInsets ? `${fitInsets.top},${fitInsets.right},${fitInsets.bottom},${fitInsets.left}` : "";
+  /** zoomToFit that respects the overlay insets (react-force-graph's own fit only knows the full canvas). */
+  const fitNow = (dur: number) => {
+    const fg = fgRef.current;
+    if (!fg || w <= 0 || h <= 0) return;
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const n of graphData.nodes as { x?: number; y?: number }[]) {
+      if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) continue;
+      x0 = Math.min(x0, n.x!);
+      x1 = Math.max(x1, n.x!);
+      y0 = Math.min(y0, n.y!);
+      y1 = Math.max(y1, n.y!);
+    }
+    if (!Number.isFinite(x0)) return;
+    // inset only what still leaves a usable area (phones: fall back to the full canvas)
+    const ins = fitInsets && w - fitInsets.left - fitInsets.right > 240 && h - fitInsets.top - fitInsets.bottom > 200 ? fitInsets : { top: 0, right: 0, bottom: 0, left: 0 };
+    const aw = Math.max(60, w - ins.left - ins.right - 2 * padNow);
+    const ah = Math.max(60, h - ins.top - ins.bottom - 2 * padNow);
+    // node radius + label below it, in graph units (labels are screen-sized, so this is approximate)
+    const bw = Math.max(1, x1 - x0) + 40;
+    const bh = Math.max(1, y1 - y0) + 52;
+    const k = Math.max(0.2, Math.min(rich ? 1.6 : 5, aw / bw, ah / bh));
+    const fx = ins.left + (w - ins.left - ins.right) / 2;
+    const fy = ins.top + (h - ins.top - ins.bottom) / 2;
+    fg.centerAt((x0 + x1) / 2 + (w / 2 - fx) / k, (y0 + y1) / 2 + 8 + (h / 2 - fy) / k, ms(dur));
+    fg.zoom(k, ms(dur));
+  };
+  const fitRef = useRef(fitNow);
+  fitRef.current = fitNow;
+  useEffect(() => {
+    if (!controls) return;
+    controls.current = {
+      zoomIn: () => {
+        const fg = fgRef.current;
+        if (fg) fg.zoom(fg.zoom() * 1.4, ms(250));
+      },
+      zoomOut: () => {
+        const fg = fgRef.current;
+        if (fg) fg.zoom(fg.zoom() / 1.4, ms(250));
+      },
+      fit: () => fitRef.current(400),
+    };
+    return () => {
+      controls.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controls, padNow, reduced]);
 
   // Re-fit when the container is resized (side panel opening, window resize).
   useEffect(() => {
-    const t = window.setTimeout(() => fgRef.current?.zoomToFit(300, rich ? (pair ? (w < 640 ? 28 : 120) : 50) : 30), 120);
+    const t = window.setTimeout(() => fitRef.current(300), 120);
     return () => window.clearTimeout(t);
-  }, [w, h, rich, pair]);
+  }, [w, h, rich, pair, padNow, insetKey]);
 
   const richR = useCallback((n: NetNodeX) => (n.id === centerId || n.id === selected || inPair(n.id) ? 30 : 22), [centerId, selected, inPair]);
   const paintRich = useCallback(
@@ -474,20 +643,20 @@ export default function NetCanvas({
       if (!Number.isFinite(n.x) || !Number.isFinite(n.y)) return;
       const r = richR(n);
       const big = n.id === centerId || n.id === selected || inPair(n.id);
-      const dim = activeSet ? !activeSet.has(n.id) : false;
+      const dim = activeSet ? !activeSet.has(n.id) : !!dimExcept && !dimExcept.has(n.id);
       const reg = !!n.registry;
       ctx.globalAlpha = dim ? 0.3 : 1;
       if (big) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, r + 9, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(31,91,240,0.10)";
+        ctx.fillStyle = "rgba(29,92,255,0.10)";
         ctx.fill();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "rgba(31,91,240,0.35)";
+        ctx.strokeStyle = "rgba(29,92,255,0.35)";
         ctx.stroke();
       }
       ctx.save();
-      ctx.shadowColor = reg ? "rgba(91,33,182,0.28)" : "rgba(31,91,240,0.22)";
+      ctx.shadowColor = reg ? "rgba(91,33,182,0.28)" : "rgba(29,92,255,0.22)";
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 3;
       if (n.type === "customer") roundRect(ctx, n.x - r * 1.25, n.y - r, r * 2.5, r * 2, 7);
@@ -522,7 +691,7 @@ export default function NetCanvas({
       ctx.fillText(label, n.x, ty);
       ctx.globalAlpha = 1;
     },
-    [richR, centerId, selected, activeSet, inPair],
+    [richR, centerId, selected, activeSet, inPair, dimExcept],
   );
   const areaRich = useCallback(
     (node: N, color: string, ctx: CanvasRenderingContext2D) => {
@@ -559,8 +728,8 @@ export default function NetCanvas({
     [rich, graphData],
   );
   const framePost = useCallback(
-    (ctx: CanvasRenderingContext2D) => {
-      if (!rich) return;
+    (ctx: CanvasRenderingContext2D, scale: number) => {
+      if (!rich) return drawLabels(ctx, scale);
       const links = [...(graphData.links as unknown as PosLink[])];
       const nContracts = links.filter((l) => l.type === "contract").length;
       const placed: [number, number, number][] = [];
@@ -602,7 +771,7 @@ export default function NetCanvas({
         ctx.restore();
         if (l.type !== "registry") {
           ctx.lineWidth = 0.8;
-          ctx.strokeStyle = l.type === "handoff" ? "rgba(31,91,240,0.45)" : "rgba(117,129,159,0.45)";
+          ctx.strokeStyle = l.type === "handoff" ? "rgba(29,92,255,0.45)" : "rgba(117,129,159,0.45)";
           ctx.stroke();
         } else {
           // document glyph: page outline with a folded corner
@@ -624,13 +793,13 @@ export default function NetCanvas({
           ctx.stroke();
           ctx.restore();
         }
-        ctx.fillStyle = l.type === "registry" ? "#ffffff" : l.type === "handoff" ? "#1846d1" : "#3d4866";
+        ctx.fillStyle = l.type === "registry" ? "#ffffff" : l.type === "handoff" ? "#0f3dc0" : "#3d4866";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(text, mx + icon / 2, my + 0.5);
       }
     },
-    [rich, graphData, active, activeSet, centerId, pair, inPair],
+    [rich, graphData, active, activeSet, centerId, pair, inPair, drawLabels],
   );
 
   const paint = useCallback(
@@ -640,12 +809,12 @@ export default function NetCanvas({
       const r = radius(n);
       const ringOn = !!highlight && highlight.size > 0;
       const inRing = ringOn && highlight!.has(n.id);
-      const dim = activeSet ? !activeSet.has(n.id) : ringOn && !inRing;
+      const dim = activeSet ? !activeSet.has(n.id) : (ringOn && !inRing) || (!!dimExcept && !dimExcept.has(n.id));
       ctx.globalAlpha = dim ? (activeSet ? 0.15 : 0.28) : 1;
       if (inRing) {
         drawShape(ctx, n.type, n.x, n.y, r + 4 / scale + 3);
         ctx.lineWidth = 3.2 / scale;
-        ctx.strokeStyle = "#f2a33a";
+        ctx.strokeStyle = "#f79009";
         ctx.stroke();
       }
       if (n.id === selected || n.id === centerId) {
@@ -656,32 +825,17 @@ export default function NetCanvas({
       drawShape(ctx, n.type, n.x, n.y, r);
       ctx.fillStyle = nodeColor(n, colorMode);
       ctx.fill();
-      if (colorMode === "cluster" && n.risk_level === "qizil") {
+      if (colorMode === "cluster" && sig3(n) !== "yashil") {
         ctx.lineWidth = 2.5 / scale;
-        ctx.strokeStyle = NET_COLORS.red;
+        ctx.strokeStyle = SIG3_COLOR[sig3(n)];
       } else {
         ctx.lineWidth = 1 / scale;
         ctx.strokeStyle = "#ffffff";
       }
       ctx.stroke();
-      const show =
-        !dim &&
-        (scale > 2.6 || labelled.has(n.id) || inRing || n.id === active || n.id === centerId || (activeSet !== null && activeSet.size <= 15 && activeSet.has(n.id)));
-      if (show) {
-        const fs = Math.max(12 / scale, 2.5);
-        ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        const label = n.label.length > 32 ? `${n.label.slice(0, 30)}…` : n.label;
-        const tw = ctx.measureText(label).width;
-        ctx.fillStyle = NET_COLORS.labelBg;
-        ctx.fillRect(n.x - tw / 2 - 2 / scale, n.y + r + 2 / scale, tw + 4 / scale, fs + 3 / scale);
-        ctx.fillStyle = NET_COLORS.ink;
-        ctx.fillText(label, n.x, n.y + r + 3 / scale);
-      }
       ctx.globalAlpha = 1;
     },
-    [radius, activeSet, selected, centerId, colorMode, labelled, active, highlight],
+    [radius, activeSet, selected, centerId, colorMode, highlight, dimExcept],
   );
 
   const area = useCallback(
@@ -697,6 +851,7 @@ export default function NetCanvas({
 
   return (
     <div ref={ref} className="relative h-full w-full" role="img" aria-label={ariaLabel ?? `Tarmoq grafi: ${data.nodes.length} ta tugun, ${data.links.length} ta bog‘lanish`}>
+      {w > 0 && h > 0 && (
       <ForceGraph2D<NetNodeX, NetLinkX>
         ref={fgRef}
         width={w}
@@ -712,6 +867,7 @@ export default function NetCanvas({
         linkColor={(l) => {
           const ty = (l as NetLinkX).type;
           if (!activeSet) {
+            if (dimExcept && !(dimExcept.has(idOf(l.source)) || dimExcept.has(idOf(l.target)))) return withAlpha(NET_COLORS.faint, 0.1);
             if (highlight && highlight.size > 0) return highlight.has(idOf(l.source)) && highlight.has(idOf(l.target)) ? edgeColor(ty, true) : withAlpha(NET_COLORS.faint, 0.12);
             return edgeColor(ty);
           }
@@ -752,12 +908,14 @@ export default function NetCanvas({
           onSelect?.(null);
           onLinkSelect?.(null);
         }}
-        cooldownTicks={rich ? 0 : 160}
+        cooldownTicks={rich || reduced ? 0 : 160}
+        warmupTicks={reduced && !rich ? 160 : 0}
         d3AlphaDecay={0.035}
         minZoom={0.2}
         maxZoom={rich ? 1.6 : 5} // a pair with few neighbours must not blow up to poster size
-        onEngineStop={() => fgRef.current?.zoomToFit(400, rich ? (pair ? (w < 640 ? 28 : 120) : 50) : 30)}
+        onEngineStop={() => fitRef.current(400)}
       />
+      )}
     </div>
   );
 }

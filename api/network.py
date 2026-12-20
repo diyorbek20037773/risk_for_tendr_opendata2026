@@ -221,6 +221,17 @@ class Net:
     timeline: pd.DataFrame
     tl_ids: np.ndarray
     alias_to_pos: dict[str, int] = field(default_factory=dict)
+    # qirraning birinchi / oxirgi yili (first_month / last_month); sanasi yo'q qirralar (birga qatnashish, tovar
+    # guruhi, hudud, reestr) uchun -1 — yil filtri ularni ko'rsatmaydi
+    fy: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int16))
+    ly: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int16))
+
+
+def _years(col: pd.Series | None, n: int) -> np.ndarray:
+    if col is None:
+        return np.full(n, -1, np.int16)
+    y = pd.to_numeric(col.astype(object).where(col.notna(), None).astype(str).str[:4], errors="coerce")
+    return y.fillna(-1).astype(np.int16).to_numpy()
 
 
 def _build() -> Net:
@@ -323,7 +334,8 @@ def _build() -> Net:
     reg_pos[ti[rm]] = True
     nodes["has_registry"] = reg_pos
     return Net(nodes, pos, ntype, edges, si, ti, etype, w, inc_ptr, inc_idx, clusters, tl,
-               tl["node_id"].to_numpy(dtype=object), alias_to_pos)
+               tl["node_id"].to_numpy(dtype=object), alias_to_pos,
+               _years(edges.get("first_month"), len(edges)), _years(edges.get("last_month"), len(edges)))
 
 
 class _Cache:
@@ -419,7 +431,7 @@ def warm() -> None:
     try:
         if cache.net() is not None:
             network_view(types=None, risk="all", min_weight=1, cluster=None, limit_nodes=DEFAULT_LIMIT,
-                         sort="mixed", context=1, role="inspector", mask=1, masked=None)
+                         sort="mixed", context=1, role="inspector", mask=1, masked=None, year=None)
         cache.lots()
     except Exception as e:
         log.warning("network warm-up failed: %r", e)
@@ -588,18 +600,23 @@ def network_view(
     role: Literal["inspector", "commission"] = "inspector",
     mask: int = Query(1, ge=0, le=1),
     masked: Optional[int] = Query(None, ge=0, le=1),
+    year: Optional[int] = Query(None, ge=2000, le=2100,
+                                description="faqat shu yilda faol bo'lgan, sanasi bor qirralar (shartnoma, g'olib o'zgargan)"),
 ):
     """O'qiladigan umumiy ko'rinish: PageRank va/yoki signal bo'yicha yetakchi tugunlar, ularning eng kuchli
     hamkorlari, so'ng tovar guruhi/hudud konteksti (ko'rinishning <= 15%)."""
     _guard(role)
     filters = {"types": sorted(_parse_types(types)), "risk": risk, "min_weight": min_weight, "cluster": cluster,
-               "limit_nodes": limit_nodes, "sort": sort}
+               "limit_nodes": limit_nodes, "sort": sort, "year": year}
     N = _net_or_none()
     if N is None:
         return _empty({"filters": filters})
     m = _is_masked(mask, masked)
     tset = set(filters["types"])
     em = _edge_mask(N, tset, min_weight)
+    if year is not None and len(N.fy) == len(em):
+        # yil filtri: sanasi yo'q qirralar (birga qatnashish, reestr, tovar guruhi, hudud) ko'rsatilmaydi
+        em &= (N.fy >= 0) & (N.fy <= year) & (N.ly >= year)
     nodes = N.nodes
     active = np.zeros(len(nodes), bool)
     active[N.si[em]] = True
@@ -1102,3 +1119,108 @@ def registry_pairs(
         x["n_types"] = len(plain)
     out.sort(key=lambda x: (x["address_only"], -x["n_types"], -x["score"]))
     return {"pairs": out, "available": True}
+
+
+# ---------------------------------------------------------------- tahlil paneli (umumiy ko'rsatkichlar, munosabatlar)
+_OVERVIEW: dict = {"sig": None, "data": None}
+
+
+@router.get("/overview")
+def overview(role: Literal["inspector", "commission"] = "inspector"):
+    """Tarmoq tahlili paneli uchun yengil yig'indi: oylik faollik (buyurtmachi tomoni — har bir shartnoma lot bir
+    marta), yillar bo'yicha sanasi bor qirralar soni, tugun/qirra turlari soni va lot signali bo'yicha 3 daraja:
+    qizil (risk_level=qizil), sariq (yuqori signalli lot bor, ulushi chegaradan past), yashil (yuqori signalli lot yo'q)."""
+    _guard(role)
+    N = _net_or_none()
+    if N is None:
+        return {"available": False, "months": [], "years": [], "node_types": {}, "edge_types": {}, "signal": {},
+                "clusters": 0}
+    sig = id(N)
+    if _OVERVIEW["sig"] == sig:
+        return _OVERVIEW["data"]
+    nodes = N.nodes
+    cust = set(nodes.loc[nodes["type"] == "customer", "id"])
+    tl = N.timeline[N.timeline["node_id"].isin(cust)]
+    mon = tl.groupby("month", sort=True).agg(lots=("lots", "sum"), red=("red", "sum"), amount=("amount", "sum"))
+    months = [{"month": str(k), "lots": int(r.lots), "red": int(r.red), "amount": _f(r.amount, 0)}
+              for k, r in mon.iterrows()]
+    years: dict[int, dict] = {}
+    for x in months:
+        y = int(x["month"][:4])
+        d = years.setdefault(y, {"year": y, "lots": 0, "red": 0, "edges": 0})
+        d["lots"] += x["lots"]
+        d["red"] += x["red"]
+    if len(N.fy) == len(N.etype):
+        for y, d in years.items():
+            d["edges"] = int(((N.fy >= 0) & (N.fy <= y) & (N.ly >= y)).sum())
+    core = nodes["type"].isin(CORE_TYPES).to_numpy()
+    red = core & (nodes["risk_level"] == "qizil").to_numpy()
+    amber = core & ~red & (nodes["red_lots"].fillna(0) > 0).to_numpy()
+    data = {
+        "available": True,
+        "months": months,
+        "years": [years[k] for k in sorted(years)],
+        "node_types": {t: int((nodes["type"] == t).sum()) for t in NODE_TYPES},
+        "edge_types": {t: int((N.etype == i).sum()) for i, t in enumerate(EDGE_TYPES)},
+        "signal": {"qizil": int(red.sum()), "sariq": int(amber.sum()), "yashil": int((core & ~red & ~amber).sum())},
+        "clusters": int(len(N.clusters)),
+        "dated_edges": ["contract", "handoff"],
+        "disclaimer": DISCLAIMER,
+        "credit": CREDIT,
+    }
+    _OVERVIEW.update(sig=sig, data=data)
+    return data
+
+
+REL_ORDER = ("registry", "handoff", "cobid", "contract", "sells", "located")
+
+
+@router.get("/relations/{node_id}")
+def relations(
+    node_id: str,
+    per_type: int = Query(40, ge=1, le=200),
+    role: Literal["inspector", "commission"] = "inspector",
+    mask: int = Query(1, ge=0, le=1),
+    masked: Optional[int] = Query(None, ge=0, le=1),
+):
+    """Daraxt ko'rinishi: tugunning barcha bevosita aloqalari qirra turi bo'yicha guruhlangan (aniq son) va har
+    guruhdan eng ko'p lotli `per_type` ta hamkor. Faqat o'qish; ism/STIR niqobi boshqa endpointlardagidek."""
+    _guard(role)
+    N = net()
+    m = _is_masked(mask, masked)
+    c = _resolve(N, node_id)
+    row = N.nodes.iloc[c]
+    P = _partners(N, c, m)
+    groups = []
+    if len(P):
+        nb = N.nodes.iloc[P["nb"].to_numpy()]
+        P = P.assign(red_lots=nb["red_lots"].fillna(0).astype(int).to_numpy(),
+                     n_lots=nb["n_lots"].fillna(0).astype(int).to_numpy(),
+                     is_person=(nb["is_person"].astype(bool) & m).to_numpy())
+        for t in REL_ORDER:
+            S = P[P["edge_type"] == t]
+            if not len(S):
+                continue
+            S = S.sort_values(["count", "amount"], ascending=False)
+            items = []
+            for r in S.head(per_type).itertuples(index=False):
+                it = {"id": str(r.oid), "label": str(r.label), "type": str(r.type), "risk_level": str(r.risk_level),
+                      "red_lots": int(r.red_lots), "lots": int(r.n_lots), "count": int(r.count),
+                      "amount": _f(r.amount, 0), "masked": bool(r.is_person)}
+                if t == "handoff":
+                    it["direction"] = r.direction
+                if t == "registry":
+                    it["fields"] = [f for f in str(r.fields).split(",") if f]
+                items.append(it)
+            groups.append({"type": t, "count": int(len(S)), "lots": int(S["count"].sum()), "items": items,
+                           "truncated": bool(len(S) > per_type)})
+    return {
+        "center": {"id": row["mid"] if m else row["id"], "type": row["type"],
+                   "label": row["mlabel"] if m else row["name"], "risk_level": row["risk_level"],
+                   "risk_score": _f(row["risk_score"], 1) or 0.0, "red_lots": int(row["red_lots"]),
+                   "lots": int(row["n_lots"]), "masked": bool(m and row["is_person"]),
+                   "region": row["region"] or None},
+        "groups": groups,
+        "disclaimer": DISCLAIMER,
+        "credit": CREDIT,
+    }

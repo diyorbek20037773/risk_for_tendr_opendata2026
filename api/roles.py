@@ -27,7 +27,10 @@ Runtime indikatorlar (xotirada, parquet o'zgarmaydi):
 
 Ball (score, 0-100): har bir topilmaning kuchi (STRENGTH) bir marta (kod bo'yicha) qo'shiladi, ko'pi bilan 100.
 Reestr: bitta shaxs boshqaradi 50, bitta aloqa 40, bitta joy 20 (points.py bilan bir xil). Kontekst / zaif belgilar 5-10.
-Bilvosita (INDIRECT) VM-653 moslamasi yarim kuch. Daraja: high >= 40, medium >= 20, aks holda low.
+Bilvosita (INDIRECT) VM-653 moslamasi yarim kuch. Daraja: high >= 40, medium >= 25, aks holda low.
+medium chegarasi 25: bitta 20 ballik belgi yolg'iz o'zi (masalan, faqat komissiya konsentratsiyasi) "kuzatuv"da qoladi,
+aks holda kabinetdagi lotlarning ko'pi bir xil "sariq" ko'rinib, inspektor nimadan boshlashni bilmaydi.
+Arxiv: bayonnoma ma'lumot sanasidan (meta.data_as_of) 12 oydan eski bo'lsa; o'z darajasi ichida oxiriga tushadi.
 """
 from __future__ import annotations
 
@@ -52,6 +55,8 @@ ROLES = ("agency", "antimonopoly", "commission")
 DISCLAIMER = "Bu ayblov emas — vakolatingiz doirasida tekshirishga arziydigan signal. Yakuniy qarorni inson qabul qiladi."
 KIN_NOTE = "Qarindoshlik yoki tanishlikni tasdiqlash uchun reestr/rasmiy so'rov kerak."
 LEVELS = {"high": 0, "medium": 1, "low": 2}
+MEDIUM_MIN = 25
+ARCHIVE_DAYS = 365
 
 # ====================================================================== vakolatlar (mandates.json, ichki zaxira)
 BUILTIN = {
@@ -504,6 +509,8 @@ def _build(doc):
             F(lid).rep = h
 
     out = {"reserve": reserve, "rows": rows, "counts": {}}
+    as_of = pd.to_datetime(str((st.meta or {}).get("data_as_of") or "")[:10] or None, errors="coerce")
+    cut = (as_of - pd.Timedelta(days=ARCHIVE_DAYS)).strftime("%Y-%m-%d") if not pd.isna(as_of) else None
     for who in ROLES:
         entries, by_id = [], {}
         for lid, f in facts.items():
@@ -511,13 +518,14 @@ def _build(doc):
             if not fs:
                 continue
             item = _item(f, fs, reserve)
+            item["archive"] = bool(cut and item["protocol_date"] and item["protocol_date"] < cut)
             row = f.row
             e = dict(item=item, s=(str(item["title"] or "") + " " + str(item["customer"] or "")).lower(),
                      region=row["region"], region_name=(row["region_name"] or ""), ckey=row["ckey"],
                      funcs={x["function_id"] for x in fs})
             entries.append(e)
             by_id[lid] = e
-        entries.sort(key=lambda e: (LEVELS[e["item"]["level"]], -e["item"]["score"], -(e["item"]["amount_som"] or 0)))
+        entries.sort(key=lambda e: (LEVELS[e["item"]["level"]], e["item"]["archive"], -e["item"]["score"], -(e["item"]["amount_som"] or 0)))
         out[who] = dict(entries=entries, by_id=by_id)
     # komissiya: buyurtmachilar
     n_lots = Lc.groupby("ck").size().to_dict()
@@ -553,7 +561,7 @@ def _item(f: _Facts, findings, reserve):
         s = x.pop("_w", 0)
         seen[x["code"]] = max(seen.get(x["code"], 0), s)
     score = min(100, int(round(sum(seen.values()))))
-    level = "high" if score >= 40 else "medium" if score >= 20 else "low"
+    level = "high" if score >= 40 else "medium" if score >= MEDIUM_MIN else "low"
     rz = reserve.get(f.lot_id)
     rname = _firm(*rz) if rz else (_firm(f.reg["reserve"].get("name")) if f.reg and f.reg["reserve"].get("name") else None)
     pd_ = r["protocol_date"]
@@ -868,7 +876,7 @@ def _function_list(who, entries):
 def role_lots(who: str, limit: int = Query(50, ge=1, le=500), offset: int = Query(0, ge=0),
               region: Optional[str] = None, q: Optional[str] = None, function: Optional[str] = None,
               customer: Optional[str] = None, indicator: Optional[int] = Query(None, ge=1, le=25),
-              include_low: int = 0):
+              level: Optional[str] = Query(None, pattern="^(high|medium|low|all)$"), include_low: int = 0):
     _who(who)
     idx = _index()
     entries = idx[who]["entries"]
@@ -884,14 +892,20 @@ def role_lots(who: str, limit: int = Query(50, ge=1, le=500), offset: int = Quer
         rows = [e for e in rows if s in e["s"]]
     if indicator and who == "antimonopoly":
         rows = [e for e in rows if any(x["indicator"] == indicator for x in e["item"]["findings"])]
-    # Past darajadagi lotlar (asosan "2 ishtirokchi, narx tushmagan" kabi kuchsiz belgi) sukut bo'yicha yashiriladi:
-    # aks holda kabinetda ~20 000 "buzilish" ko'rinib, chalg'itadi. Agentlik ro'yxati kichik; komissiya o'z
-    # tashkilotini tanlaganda va aniq indikator so'ralganda hammasi ko'rsatiladi.
-    hidden_low = 0
-    if not (include_low or who == "agency" or (who == "commission" and customer) or indicator):
-        strong = [e for e in rows if e["item"]["level"] != "low"]
-        hidden_low = len(rows) - len(strong)
-        rows = strong
+    # Rang bo'yicha saralash (svetofor): inspektor avval qizil, keyin sariq, eng oxirida yashil lotlarni ko'radi.
+    # level berilmasa birinchi bo'sh bo'lmagan daraja tanlanadi (odatda faqat qizillar); "all" = hammasi.
+    # include_low (eski parametr) = hammasi.
+    fn_rows = [e for e in rows if function in e["funcs"]] if function else rows
+    levels = {k: 0 for k in LEVELS}
+    archive = {k: 0 for k in LEVELS}
+    for e in fn_rows:
+        lv = e["item"]["level"]
+        levels[lv] += 1
+        archive[lv] += e["item"]["archive"]
+    if not level:
+        level = "all" if include_low else next((k for k in LEVELS if levels[k]), "high")
+    if level != "all":
+        rows = [e for e in rows if e["item"]["level"] == level]
     functions = _function_list(who, rows)
     if function:
         rows = [e for e in rows if function in e["funcs"]]
@@ -905,7 +919,8 @@ def role_lots(who: str, limit: int = Query(50, ge=1, le=500), offset: int = Quer
         items.append(it)
     st = _store()
     return dict(role=who, body=dict(name=m["name"], short=m["short"], legal_basis=m["legal_basis"]),
-                functions=functions, total=len(rows), hidden_low=hidden_low,
+                functions=functions, total=len(rows), hidden_low=0, level=level, levels=levels,
+                levels_archive=archive,
                 data_as_of=str((st.meta or {}).get("data_as_of") or "")[:10],
                 disclaimer=DISCLAIMER, items=items)
 

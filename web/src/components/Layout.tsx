@@ -13,18 +13,18 @@ function Logo() {
   const gid = `logo${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <NavLink to="/" className="flex items-center gap-2 rounded-xl pr-1" aria-label={tr("Risk — bosh sahifa")}>
-      <svg width="34" height="38" viewBox="0 0 34 38" aria-hidden>
+      <svg width="30" height="34" viewBox="0 0 34 38" aria-hidden>
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#2f5fe0" />
-            <stop offset="1" stopColor="#13234b" />
+            <stop offset="1" stopColor="#0f1e45" />
           </linearGradient>
         </defs>
         <path d="M17 1.5 2.5 6.6v10.2c0 9.3 6.1 16.6 14.5 19.7 8.4-3.1 14.5-10.4 14.5-19.7V6.6L17 1.5Z" fill={`url(#${gid})`} />
         <path d="M17 5.6 6.3 9.4v7.5c0 7 4.4 12.6 10.7 15.2 6.3-2.6 10.7-8.2 10.7-15.2V9.4L17 5.6Z" fill="#fff" />
         <path d="m11 18.5 4.2 4.2 7.8-8.4" fill="none" stroke={`url(#${gid})`} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="font-display text-[28px] font-extrabold tracking-[-0.02em] text-ink">Risk</span>
+      <span className="font-display text-[25px] font-bold tracking-[-0.03em] text-ink">Risk</span>
     </NavLink>
   );
 }
@@ -69,7 +69,7 @@ function useNavItems() {
 function NavItems() {
   const { items, on } = useNavItems();
   return (
-    <nav aria-label={tr("Asosiy menyu")} className="flex items-center gap-1 2xl:gap-2">
+    <nav aria-label={tr("Asosiy menyu")} className="glass-pill flex items-center gap-0.5 p-1 2xl:gap-1">
       {items.map(({ to, label, icon: I, end }) => (
         <NavLink
           key={to}
@@ -77,14 +77,12 @@ function NavItems() {
           end={end}
           className={({ isActive }) =>
             cx(
-              "relative flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14.5px] font-semibold transition-colors 2xl:gap-2 2xl:px-5 2xl:text-[15px]",
-              on(to, isActive)
-                ? "bg-gradient-to-b from-[#2a66ff] to-[#1846d1] text-white shadow-[0_8px_20px_-8px_rgba(31,91,240,0.75)]"
-                : "text-ink-2 hover:bg-white/60 hover:text-ink",
+              "relative flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14px] font-semibold transition-colors duration-200 2xl:gap-2 2xl:px-4 2xl:text-[14.5px]",
+              on(to, isActive) ? "pill-active" : "text-ink-2 hover:bg-white/70 hover:text-ink",
             )
           }
         >
-          <I size={20} />
+          <I size={18} />
           <span>{label}</span>
         </NavLink>
       ))}
@@ -187,7 +185,7 @@ function SearchBox({ className }: { className?: string }) {
       <label htmlFor={inputId} className="sr-only">
         {tr("Lot, firma yoki STIR bo‘yicha qidirish")}
       </label>
-      <IconSearch size={20} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted" />
+      <IconSearch size={18} className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-muted" />
       <input
         id={inputId}
         name="q"
@@ -216,7 +214,7 @@ function SearchBox({ className }: { className?: string }) {
           }
         }}
         placeholder={tr("Lot, firma yoki STIR bo‘yicha qidirish")}
-        className="h-12 w-full rounded-2xl border border-white/90 bg-white/70 pl-12 pr-4 text-[15px] text-ink shadow-[inset_0_1px_0_#fff,0_6px_18px_-12px_rgba(25,45,110,0.35)] backdrop-blur-xl placeholder:text-muted/90 focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="glass-pill h-12 w-full pl-11 pr-4 text-[14.5px] text-ink placeholder:text-muted focus:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         enterKeyHint="search"
       />
       {showList && (
@@ -285,7 +283,7 @@ function RoleSwitcher() {
         aria-expanded={open}
         aria-label={`Rol: ${ROLE_LABEL[role]}. Almashtirish`}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-11 items-center gap-2 rounded-2xl border border-white/90 bg-white/70 px-3 text-[14px] font-semibold text-ink shadow-[inset_0_1px_0_#fff,0_6px_18px_-12px_rgba(25,45,110,0.35)] backdrop-blur-xl hover:bg-white sm:px-4"
+        className="glass-pill flex h-12 items-center gap-2 px-3.5 text-[14px] font-semibold text-ink hover:bg-white/90 sm:px-4"
       >
         <span className="text-primary">
           <IconUser size={19} />
@@ -346,14 +344,14 @@ function RoleSwitcher() {
 function LangSwitch() {
   const lang = useLang();
   return (
-    <div className="flex items-center rounded-xl border border-white/90 bg-white/60 p-0.5 text-[13px] font-bold" role="group" aria-label="Til / Язык">
+    <div className="glass-pill flex h-12 items-center p-1 text-[12.5px] font-bold" role="group" aria-label="Til / Язык">
       {(["uz", "ru"] as const).map((l) => (
         <button
           key={l}
           type="button"
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
-          className={cx("rounded-lg px-2 py-1 uppercase", lang === l ? "bg-primary text-white" : "text-ink-2 hover:text-ink")}
+          className={cx("h-full rounded-full px-2.5 uppercase transition-colors", lang === l ? "pill-active" : "text-ink-2 hover:text-ink")}
         >
           {l}
         </button>
@@ -366,7 +364,7 @@ function TopBar() {
   return (
     <header className="relative z-40 mx-auto w-full max-w-[1480px] px-4 pt-4 sm:px-6 lg:px-8 lg:pt-5">
       {/* Desktop */}
-      <div className="hidden items-center gap-4 xl:flex 2xl:gap-6">
+      <div className="glass-shell hidden items-center gap-4 rounded-[28px] px-4 py-3 xl:flex 2xl:gap-6">
         <div className="flex items-center gap-3">
           <Logo />
           <DemoPill />
@@ -381,7 +379,7 @@ function TopBar() {
         </div>
       </div>
       {/* Mobile / tablet */}
-      <div className="flex flex-col gap-3 xl:hidden">
+      <div className="glass-shell flex flex-col gap-3 rounded-[24px] p-3 xl:hidden">
         <div className="flex items-center gap-2">
           <Logo />
           <DemoPill />
@@ -398,8 +396,8 @@ function TopBar() {
 
 export function Footer() {
   return (
-    <footer className="mx-auto flex w-full max-w-[1480px] items-center justify-center gap-2 px-4 pb-5 pt-2 text-center text-[13px] text-ink-2 sm:px-6">
-      <IconShield size={18} className="shrink-0 text-primary" />
+    <footer className="mx-auto flex w-full max-w-[1480px] items-center justify-center gap-2 px-4 pb-6 pt-4 text-center text-[12.5px] text-muted sm:px-6">
+      <IconShield size={16} className="shrink-0 text-primary" />
       <span>{tr("Natijalar xavf signali, ayblov emas. Yakuniy qarorni inson qabul qiladi.")}</span>
     </footer>
   );
@@ -409,7 +407,7 @@ export function Footer() {
 function TabBar() {
   const { items, on } = useNavItems();
   return (
-    <nav aria-label={tr("Asosiy menyu (mobil)")} className="no-print glass-strong fixed inset-x-3 bottom-3 z-40 flex gap-1 !rounded-[22px] p-1.5 xl:hidden" style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
+    <nav aria-label={tr("Asosiy menyu (mobil)")} className="no-print glass-strong fixed inset-x-3 bottom-3 z-40 flex gap-1 !rounded-[26px] p-1.5 xl:hidden" style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}>
       {items.map(({ to, label, icon: I, end }) => (
         <NavLink
           key={to}
@@ -417,13 +415,13 @@ function TabBar() {
           end={end}
           className={({ isActive }) =>
             cx(
-              "flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-center font-semibold leading-tight transition-colors",
+              "flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-center font-semibold leading-tight transition-colors duration-200",
               items.length > 5 ? "text-[11px]" : "text-[12px]",
-              on(to, isActive) ? "bg-gradient-to-b from-[#2a66ff] to-[#1846d1] text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.8)]" : "text-ink-2 hover:bg-white/70",
+              on(to, isActive) ? "pill-active" : "text-ink-2 hover:bg-white/70",
             )
           }
         >
-          <I size={21} className="shrink-0" />
+          <I size={20} className="shrink-0" />
           <span className="line-clamp-2 max-w-full px-0.5 [overflow-wrap:anywhere]">{label}</span>
         </NavLink>
       ))}

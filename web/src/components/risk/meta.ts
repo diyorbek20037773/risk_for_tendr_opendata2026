@@ -3,8 +3,8 @@ import type { MatchField } from "./riskApi";
 import type { RIconKey } from "./RiskIcons";
 
 /** One accent red for risk across the page. */
-export const RED = "#e0413a";
-export const RED_SOFT = "#fdecea";
+export const RED = "#f04438";
+export const RED_SOFT = "#feeceb";
 
 export const MATCH_META: Record<MatchField, { icon: RIconKey; label: string; short: string }> = {
   same_address_house: { icon: "address", label: "bir manzil", short: "manzil" },

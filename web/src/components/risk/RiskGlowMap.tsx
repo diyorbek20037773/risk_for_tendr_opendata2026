@@ -3,7 +3,8 @@ import { useNavigate } from "react-router";
 import { geoMercator, geoPath, type GeoStream, type GeoStreamWrapper } from "d3-geo";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { Arc, RegionStat } from "../../types";
-import { mapColor, wallColor } from "../../lib/risk";
+import { trafficColor as mapColor, trafficWall as wallColor } from "../../lib/risk";
+import { BAND_META, pointsBand } from "../PointsPill";
 import { regionMeta } from "../../lib/regions";
 import { fmtInt, fmtPct, fmtSom } from "../../lib/format";
 import { useElementWidth, useReducedMotion } from "../../lib/useAsync";
@@ -415,8 +416,9 @@ export function RiskGlowMap({
           <g>
             {markers.map(({ lot, x, y, r }) => {
               const on = lot.lot_id === active;
-              const both = lot.methods.length === 2;
-              const fill = lot.has_link ? RED : ORANGE;
+              // traffic light by the open points band: red ≥40, amber 25–39, green 20–24
+              const band = pointsBand(lot.points_total) ?? "watch";
+              const fill = BAND_META[band].dot;
               return (
                 <g
                   key={lot.lot_id}
@@ -445,10 +447,9 @@ export function RiskGlowMap({
                     }
                   }}
                 >
-                  {!reduced && lot.has_link && <circle r={r} fill={fill} className="rgm-pulse" pointerEvents="none" style={{ animationDelay: `${(lot.evidence * 0.37) % 2.4}s` }} />}
+                  {!reduced && band === "review" && <circle r={r} fill={fill} className="rgm-pulse" pointerEvents="none" style={{ animationDelay: `${(lot.evidence * 0.37) % 2.4}s` }} />}
                   <circle r={r * 2.4} fill={fill} opacity={0.12} pointerEvents="none" />
                   <circle r={Math.max(r + 3, 9)} fill="transparent" />
-                  {both && <circle r={r + 3.2} fill="none" stroke={ORANGE} strokeWidth={2.2} />}
                   <circle r={on ? r + 2 : r} fill={fill} stroke="#fff" strokeWidth={on ? 3 : 1.8} />
                   <circle cx={-r * 0.28} cy={-r * 0.3} r={r * 0.34} fill="#fff" opacity=".6" />
                 </g>
@@ -473,11 +474,11 @@ export function RiskGlowMap({
                 <g key={f.code} transform={`translate(${(x + (f.code === "UZ-TO" ? 30 * Math.max(0.8, k) : 0)).toFixed(1)} ${(cy - (f.code === "UZ-TO" ? 14 * Math.max(0.8, k) : 0)).toFixed(1)})`}>
                   <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={9 * s1} fill="#fff" fillOpacity=".88" stroke="#d9e2f2" strokeWidth={0.8} />
                   {label && (
-                    <text y={(n ? -3 : 4) * s1} textAnchor="middle" fontSize={fs} fontWeight={700} fill="#13234b" style={{ fontFamily: "var(--font-display)" }}>
+                    <text y={(n ? -3 : 4) * s1} textAnchor="middle" fontSize={fs} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
                       {label}
                     </text>
                   )}
-                  <text y={(label ? 12 : 4.5) * s1} textAnchor="middle" fontSize={(compact ? 11 : 14) * s1} fontWeight={800} fill={n ? "#13234b" : "#9aa6c2"} style={{ fontFamily: "var(--font-display)" }}>
+                  <text y={(label ? 12 : 4.5) * s1} textAnchor="middle" fontSize={(compact ? 11 : 14) * s1} fontWeight={800} fill={n ? "#0f1e45" : "#9aa6c2"} style={{ fontFamily: "var(--font-display)" }}>
                     {n}
                   </text>
                 </g>

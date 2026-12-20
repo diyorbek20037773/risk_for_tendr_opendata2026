@@ -27,7 +27,7 @@ export type LotRequirements = {
 };
 
 const SEV: Record<string, { label: string; bg: string; ink: string }> = {
-  yuqori: { label: "yuqori", bg: "#fdecea", ink: "#b2392b" },
+  yuqori: { label: "yuqori", bg: "#feeceb", ink: "#b2392b" },
   orta: { label: "o‘rta", bg: "#fff4d6", ink: "#8a5a00" },
   past: { label: "past", bg: "#eef1f7", ink: "#4b5878" },
 };

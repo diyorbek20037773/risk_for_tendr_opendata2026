@@ -311,7 +311,7 @@ function StatusChip({ on, onClick, label, n, cls }: { on: boolean; onClick: () =
       aria-pressed={on}
       className={cx(
         "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors",
-        on ? "bg-ink text-white" : cls ? `${cls} hover:brightness-[0.97]` : "bg-white/80 text-ink-2 hover:bg-white",
+        on ? "pill-active" : cls ? `${cls} hover:brightness-[0.97]` : "glass-tile text-ink-2 hover:bg-white",
       )}
     >
       {label}

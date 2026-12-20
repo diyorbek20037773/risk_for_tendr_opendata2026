@@ -62,7 +62,7 @@ function DatasetCard({ d }: { d: Dataset }) {
       )}
       <div className="mt-auto flex flex-wrap gap-2 pt-3">
         {Object.entries(d.downloads).map(([fmt, href]) => (
-          <a key={fmt} href={href} download className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13.5px] font-semibold uppercase text-white hover:bg-[#1a4fd6]">
+          <a key={fmt} href={href} download className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13.5px] font-semibold uppercase text-white hover:bg-[#144ce6]">
             <IconDoc size={15} /> {fmt}
           </a>
         ))}
@@ -151,7 +151,7 @@ export default function OchiqMalumot() {
                 );
               })}
             </ul>
-            <pre className="mt-3 overflow-x-auto rounded-xl bg-[#13234b] p-3 text-[12px] leading-relaxed text-[#dfe7ff]">
+            <pre className="mt-3 overflow-x-auto rounded-xl bg-[#0f1e45] p-3 text-[12px] leading-relaxed text-[#dfe7ff]">
               {`curl ${origin}/api/open/risk-lots.json\ncurl -o lotlar.csv ${origin}/api/open/lots.csv`}
             </pre>
           </GlassCard>
@@ -193,7 +193,7 @@ export default function OchiqMalumot() {
 
       <GlassCard className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[14px] text-ink-2">{tr("Dasturchi emasmisiz? Xuddi shu ma’lumotni oddiy tilda ko‘ring.")}</p>
-        <Link to="/fuqaro" className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-[14px] font-semibold text-white hover:bg-[#1a4fd6]">
+        <Link to="/fuqaro" className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-[14px] font-semibold text-white hover:bg-[#144ce6]">
           {tr("Fuqarolar sahifasi")} <IconArrowRight size={16} />
         </Link>
       </GlassCard>

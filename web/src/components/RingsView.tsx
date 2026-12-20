@@ -267,7 +267,7 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
                   title={k ? tr(KIND_HINT[k] ?? "") : undefined}
                   className={cx(
                     "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl border px-3.5 text-[13.5px] font-semibold transition-colors",
-                    on ? "border-primary bg-primary text-white shadow-[0_8px_18px_-8px_rgba(31,91,240,0.7)]" : "border-white bg-white/75 text-ink-2 hover:bg-white",
+                    on ? "border-primary bg-primary text-white shadow-[0_8px_18px_-8px_rgba(29,92,255,0.7)]" : "border-white bg-white/75 text-ink-2 hover:bg-white",
                   )}
                 >
                   {I && <I size={16} />} {label} <span className={cx("tabular", on ? "text-white/80" : "text-muted")}>{fmtInt(n)}</span>

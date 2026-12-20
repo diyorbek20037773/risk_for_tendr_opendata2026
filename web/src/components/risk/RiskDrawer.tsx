@@ -170,7 +170,7 @@ export function RiskDrawer({ lotId, onClose }: { lotId: string; onClose: () => v
               )}
 
               <Section title={tr("Agent xulosasi")}>
-                <div className="rounded-[18px] border border-[#f8d5d1] bg-gradient-to-br from-[#fff4f2] to-[#fdecea] px-4 py-3 text-[14.5px] leading-relaxed text-ink" lang="uz">
+                <div className="rounded-[18px] border border-[#f8d5d1] bg-gradient-to-br from-[#fff4f2] to-[#feeceb] px-4 py-3 text-[14.5px] leading-relaxed text-ink" lang="uz">
                   {d.agent_summary_uz}
                   <div className="mt-1 text-[12px] text-faint">{d.disclaimer}</div>
                 </div>
@@ -213,7 +213,7 @@ export function RiskDrawer({ lotId, onClose }: { lotId: string; onClose: () => v
                 </div>
                 <Link
                   to={d.lot_page}
-                  className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2a66ff] to-[#1846d1] px-4 text-[14.5px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(31,91,240,0.7)] hover:from-[#2f6bff]"
+                  className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-4 text-[14.5px] font-semibold pill-active hover:bg-primary-600"
                 >
                   {tr("To‘liq lot sahifasi")} <IconArrowRight size={17} />
                 </Link>

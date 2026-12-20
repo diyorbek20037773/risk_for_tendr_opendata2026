@@ -62,6 +62,8 @@ export interface RoleItem {
   n_participants: number | null;
   level: Level;
   score: number | null;
+  /** bayonnoma ma'lumot sanasidan 12 oydan eski (o'z darajasi ichida oxirida) */
+  archive?: boolean;
   findings: RoleFinding[];
 }
 
@@ -72,6 +74,11 @@ export interface RoleLotsResponse {
   total: number;
   /** antimonopoly/commission: past darajadagi, yashirilgan lotlar soni */
   hidden_low?: number;
+  /** ko'rsatilayotgan daraja (server tanlagan yoki so'ralgan) */
+  level?: Level | "all";
+  /** joriy filtrlar bo'yicha har bir darajadagi lotlar soni (svetofor) */
+  levels?: Record<Level, number>;
+  levels_archive?: Record<Level, number>;
   data_as_of: string | null;
   disclaimer: string | null;
   items: RoleItem[];
@@ -101,6 +108,8 @@ export interface RoleLotsParams {
   customer?: string | null;
   indicator?: number | null;
   includeLow?: boolean;
+  /** "" yoki yo'q = server birinchi bo'sh bo'lmagan darajani tanlaydi */
+  level?: Level | "all" | "" | null;
 }
 
 export class RoleApiError extends Error {}
@@ -136,7 +145,7 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
 
 export function getRoleLots(who: Who, p: RoleLotsParams = {}, signal?: AbortSignal): Promise<RoleLotsResponse> {
   return getJson<RoleLotsResponse>(
-    `/api/role/${who}/lots${qs({ limit: p.limit ?? 50, offset: p.offset ?? 0, region: p.region, q: p.q, function: p.function, customer: p.customer, indicator: p.indicator, include_low: p.includeLow ? 1 : null })}`,
+    `/api/role/${who}/lots${qs({ limit: p.limit ?? 50, offset: p.offset ?? 0, region: p.region, q: p.q, function: p.function, customer: p.customer, indicator: p.indicator, include_low: p.includeLow ? 1 : null, level: p.level || null })}`,
     signal,
   );
 }

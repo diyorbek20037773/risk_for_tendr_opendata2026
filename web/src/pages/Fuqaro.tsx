@@ -13,7 +13,7 @@ import { IconArrowRight, IconCheck, IconChevronDown, IconDoc, IconExternal, Icon
 
 type Sort = "points" | "amount" | "date";
 
-function Stat({ value, label, tone = "#1f5bf0" }: { value: string; label: string; tone?: string }) {
+function Stat({ value, label, tone = "#1d5cff" }: { value: string; label: string; tone?: string }) {
   return (
     <div className="min-w-0 rounded-2xl border border-white bg-white/75 px-4 py-3">
       <div className="font-display text-[26px] font-extrabold leading-tight tabular" style={{ color: tone }}>
@@ -90,7 +90,7 @@ function LotCard({ lot, open, onToggle }: { lot: CitizenLot; open: boolean; onTo
               <p className="text-[14.5px] leading-relaxed text-ink">{ex.summary}</p>
               <div className="mt-3 grid gap-3 md:grid-cols-2">
                 <section className="rounded-xl bg-[#fff7ec] p-3">
-                  <h4 className="flex items-center gap-1.5 text-[13.5px] font-bold text-[#94530a]">
+                  <h4 className="flex items-center gap-1.5 text-[13.5px] font-bold text-[#b54708]">
                     <IconInfo size={16} /> {tr("Nega diqqatga loyiq?")}
                   </h4>
                   <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-[13.5px] leading-snug text-ink-2">
@@ -117,7 +117,7 @@ function LotCard({ lot, open, onToggle }: { lot: CitizenLot; open: boolean; onTo
           )}
           <div className="mt-3 flex flex-wrap gap-2">
             {lot.etender_url && (
-              <a href={lot.etender_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13.5px] font-semibold text-white hover:bg-[#1a4fd6]">
+              <a href={lot.etender_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-[13.5px] font-semibold text-white hover:bg-[#144ce6]">
                 {tr("etender.uzex.uz da ochish")} <IconExternal size={14} />
               </a>
             )}
@@ -196,8 +196,8 @@ export default function Fuqaro() {
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat value={data ? fmtInt(data.total_lots) : "—"} label={tr("lot tahlil qilindi")} />
-              <Stat value={data ? fmtInt(data.lots.length) : "—"} label={tr("tekshirishga arziydi")} tone="#e0413a" />
-              <Stat value={data ? fmtSom(totalAmount) : "—"} label={tr("shu lotlar summasi")} tone="#94530a" />
+              <Stat value={data ? fmtInt(data.lots.length) : "—"} label={tr("tekshirishga arziydi")} tone="#f04438" />
+              <Stat value={data ? fmtSom(totalAmount) : "—"} label={tr("shu lotlar summasi")} tone="#b54708" />
             </div>
           </div>
           <div className="rounded-2xl border border-white bg-white/70 p-4 sm:p-5">
@@ -297,7 +297,7 @@ export default function Fuqaro() {
             {data?.explanations_meta && <> {tr("Tushuntirishlar: {m}, {d}.", { m: data.explanations_meta.model, d: data.explanations_meta.generated_at.slice(0, 10) })}</>}
           </span>
         </p>
-        <Link to="/ochiq-malumot" className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-[14px] font-semibold text-white hover:bg-[#1a4fd6]">
+        <Link to="/ochiq-malumot" className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-[14px] font-semibold text-white hover:bg-[#144ce6]">
           {tr("Ma’lumotni yuklab olish")} <IconArrowRight size={16} />
         </Link>
       </GlassCard>
