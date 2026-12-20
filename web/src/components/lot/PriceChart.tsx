@@ -9,9 +9,9 @@ type Variant = "inspector" | "commission";
 
 const C = {
   navy: "#0f1e45",
-  blue: "#1d5cff",
+  blue: "#0b4aa8",
   blueSoft: "#8fb0ff",
-  coral: "#f04438",
+  coral: "#F61718",
   grid: "#dfe6f3",
   muted: "#4b5878",
 };

@@ -452,9 +452,9 @@ function Glyph({ name, size = 16 }: { name: IconName; size?: number }) {
 }
 
 /* ---------------- view ---------------- */
-const CANVAS_BG = "linear-gradient(160deg,#0a1330 0%,#0d1a3e 55%,#111b3c 100%)";
-const NODE_BG = "rgba(13,23,52,0.94)";
-const SUB_INK = "#a3b3d9";
+const CANVAS_BG = "var(--surface-strong)";
+const NODE_BG = "var(--surface-input)";
+const SUB_INK = "var(--ink-2)";
 
 export function ArchitectureFlow() {
   useLang();
@@ -471,6 +471,19 @@ export function ArchitectureFlow() {
   const [sel, setSel] = useState<NodeId | null>(null);
   const [hover, setHover] = useState<NodeId | null>(null);
   const [step, setStep] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (step == null || wide) return;
+    const id = STEPS[step].nodes.at(-1);
+    const timer = window.setTimeout(() => {
+      canvasRef.current?.querySelector<HTMLElement>(`[data-node="${id}"]`)?.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "center",
+        inline: "nearest",
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [step, wide, reduced]);
 
   // what is lit: a step > a flow chip > the hovered / selected node > everything
   const lit = useMemo(() => {
@@ -588,7 +601,7 @@ export function ArchitectureFlow() {
             ref={canvasRef}
             role="group"
             aria-label={tr("Ma’lumot oqimi arxitekturasi: manbalar, qayta ishlash, saqlash, server va foydalanuvchilar")}
-            className="relative overflow-hidden rounded-[18px] border border-[#1c2a57] shadow-[0_18px_40px_-20px_rgba(10,20,60,0.6)]"
+            className="relative overflow-hidden rounded-[18px] border border-line shadow-[0_18px_40px_-20px_rgba(10,20,60,0.6)]"
             style={{ height: Math.ceil(L.H * scale), background: CANVAS_BG }}
           >
             <div aria-hidden className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgba(150,170,230,0.17) 1px, transparent 1.3px)", backgroundSize: "18px 18px" }} />
@@ -657,7 +670,7 @@ export function ArchitectureFlow() {
                       style={{
                         left: g.label.x,
                         top: g.label.y,
-                        background: "#0b1533",
+                        background: "var(--surface-strong)",
                         borderColor: `${FLOWS[EDGES[i].flows[0]].color}66`,
                         color: FLOWS[EDGES[i].flows[0]].color,
                         opacity: !lit || lit.edges.has(i) ? 1 : 0.15,
@@ -685,7 +698,7 @@ export function ArchitectureFlow() {
                     type="button"
                     data-node={n.id}
                     aria-pressed={picked}
-                    aria-label={`${tr(n.title)}. ${tr(n.sub)}${badge ? `. ${badge}` : ""}`}
+                    aria-label={`${tr(n.title)}. ${tr(n.sub)}. ${tr(n.id === "neotech" || n.id === "agent" ? "Jonli · har 5 daqiqa" : "Surat: 02.12.2026")}${badge ? `. ${badge}` : ""}`}
                     onClick={() => {
                       setStep(null);
                       setSel(picked ? null : n.id);
@@ -695,7 +708,7 @@ export function ArchitectureFlow() {
                     onFocus={() => setHover(n.id)}
                     onBlur={() => setHover(null)}
                     className={cx(
-                      "absolute flex rounded-xl border text-left outline-none focus-visible:ring-2 focus-visible:ring-white",
+                      "absolute flex rounded-xl border text-left outline-none focus-visible:ring-2 focus-visible:ring-accent",
                       tall ? "flex-col items-start gap-2 p-2.5" : slim ? "items-center px-2.5 py-1.5" : "items-center gap-2 px-2 py-1.5",
                       n.offline && "border-dashed",
                     )}
@@ -717,7 +730,7 @@ export function ArchitectureFlow() {
                       </span>
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className={cx("font-bold leading-[1.15] text-[#eef3ff] [overflow-wrap:anywhere]", tall ? "block text-[14px]" : "line-clamp-2 text-[12.5px]")} lang="uz">
+                      <span className={cx("font-bold leading-[1.15] text-ink [overflow-wrap:anywhere]", tall ? "block text-[14px]" : "line-clamp-2 text-[13px]")} lang="uz">
                         {tr(title)}
                       </span>
                       <span className={cx("mt-0.5 font-mono text-[10.5px] leading-[1.25]", tall ? "block" : L.mode === "tall" || longTitle ? "line-clamp-1" : "line-clamp-2")} style={{ color: SUB_INK }}>
@@ -726,7 +739,7 @@ export function ArchitectureFlow() {
                       {tall && n.files && (
                         <span className="mt-3 flex flex-col gap-1.5">
                           {n.files.map((f) => (
-                            <span key={f} className="truncate rounded-md border px-1.5 py-1 font-mono text-[10.5px] text-[#dbe4ff]" style={{ borderColor: `${lc}40`, background: `${lc}10` }}>
+                            <span key={f} className="truncate rounded-md border px-1.5 py-1 font-mono text-[10.5px] text-ink-2" style={{ borderColor: `${lc}40`, background: `${lc}10` }}>
                               {f}
                             </span>
                           ))}
@@ -735,7 +748,10 @@ export function ArchitectureFlow() {
                     </span>
                     <span
                       className="absolute right-1.5 top-1.5 size-1.5 rounded-full"
-                      style={{ background: n.offline ? "#f5b942" : "#3ee08f", boxShadow: `0 0 6px ${n.offline ? "#f5b942" : "#3ee08f"}` }}
+                      style={{
+                        background: n.id === "neotech" || n.id === "agent" ? "#39d98a" : "#8eb4f2",
+                        boxShadow: `0 0 6px ${n.id === "neotech" || n.id === "agent" ? "#39d98a" : "#8eb4f2"}`,
+                      }}
                       aria-hidden
                     />
                     {badge && (
@@ -754,12 +770,6 @@ export function ArchitectureFlow() {
       <InfoPanel step={step} setStep={setStep} sel={sel} onClose={() => setSel(null)} live={live} />
 
       <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-[#1fae74]" aria-hidden /> {tr("ishlayapti")}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-[#f2a33a]" aria-hidden /> {tr("uzuq chegara — bir marta, oflayn ishga tushiriladi")}
-        </span>
         <span>{tr("Sxema loyiha kodidan (pipeline/, api/, web/); raqamlar /api/open/catalog va /api/risks javoblaridan.")}</span>
       </p>
     </div>
@@ -777,15 +787,22 @@ function LiveStrip({ live }: { live: Live | null }) {
   ];
   if (!live || cards.every((c) => c.v == null)) return null;
   return (
-    <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
-      {cards.map((c) => (
-        <div key={c.k} className="relative overflow-hidden rounded-2xl border border-white bg-white/75 py-2.5 pl-4 pr-3">
-          <span className="absolute inset-y-2 left-0 w-1 rounded-r-full" style={{ background: c.color }} aria-hidden />
-          <div className="text-[12px] font-semibold text-muted">{c.k}</div>
-          <div className="font-display text-[22px] font-extrabold leading-tight text-ink tabular">{c.v ?? "—"}</div>
-          <div className="truncate text-[12px] text-ink-2">{c.foot}</div>
-        </div>
-      ))}
+    <div className="mt-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2 text-[12px] text-ink-2">
+        <b className="font-semibold text-ink">{tr("Ma’lumot holati")}</b>
+        <span className="inline-flex items-center gap-1.5"><i className="size-1.5 rounded-full bg-[#8eb4f2]" /> {tr("Surat: 02.12.2026")} · etender, xarid, orginfo, AI</span>
+        <span className="inline-flex items-center gap-1.5"><i className="size-1.5 rounded-full bg-[#39d98a] shadow-[0_0_8px_#39d98a]" /> {tr("Jonli · har 5 daqiqa")} · NeoTech agent</span>
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
+        {cards.map((c) => (
+          <div key={c.k} className="relative overflow-hidden rounded-2xl border border-white bg-white/75 py-2.5 pl-4 pr-3">
+            <span className="absolute inset-y-2 left-0 w-1 rounded-r-full" style={{ background: c.color }} aria-hidden />
+            <div className="text-[12px] font-semibold text-muted">{c.k}</div>
+            <div className="font-display text-[22px] font-extrabold leading-tight text-ink tabular">{c.v ?? "—"}</div>
+            <div className="truncate text-[12px] text-ink-2">{c.foot}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

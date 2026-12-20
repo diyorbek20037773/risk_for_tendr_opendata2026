@@ -544,7 +544,7 @@ function CommissionLot({ d }: { d: LotDetail }) {
           <IconCalendar size={13} className="text-muted" /> <span className="tabular">{fmtDateDots(d.protocol_date)}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef3ff] px-3 py-1 text-[12.5px] font-semibold text-[#1d47b8]">
-          <IconUsers size={13} /> {tr("Ishtirokchilar haqida faktlar · ovoz berishdan oldin")}
+          <IconUsers size={13} /> {tr("Ishtirokchi faktlari")}
         </span>
       </LotHeaderCard>
 
@@ -565,7 +565,7 @@ function CommissionLot({ d }: { d: LotDetail }) {
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-primary shadow-[0_4px_12px_-6px_rgba(25,45,110,0.35)]">
                 <IconLink size={20} />
               </span>
-              <h2 className="font-display text-[19px] font-bold leading-snug text-ink">Bu firmalar avval {pair.together} marta birga qatnashgan</h2>
+              <h2 className="font-display text-[19px] font-bold leading-snug text-ink">{tr("Avval birga qatnashgan")} · {pair.together}</h2>
             </div>
             <div className="mt-auto flex items-center justify-center gap-3 pt-6">
               {[{ id: pair.a_id, n: pair.a }, { id: pair.b_id, n: pair.b }].sort((x, y) => (letters.get(x.id) ?? x.n).localeCompare(letters.get(y.id) ?? y.n)).map((f, i) => (
@@ -589,8 +589,9 @@ function CommissionLot({ d }: { d: LotDetail }) {
       {/* Bog'liqlik (reestr) faktlari komissiyaga ko'rsatilmaydi: RegistryCompare faqat inspektor sahifasida. */}
 
       {d.facts && d.facts.length > 0 && (
-        <GlassCard className="p-5 sm:p-6">
-          <h2 className="font-display text-[18px] font-bold text-ink">{tr("Faktlar")}</h2>
+        <GlassCard className="p-4 sm:p-5">
+          <details>
+          <summary className="cursor-pointer list-none font-display text-[16px] font-bold text-ink">{tr("Faktlar")} <span className="font-sans text-[12px] font-medium text-muted">· {d.facts.length}</span></summary>
           <ul className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
             {d.facts.map((f, i) => {
               const label = typeof f === "string" ? null : f.label;
@@ -606,10 +607,11 @@ function CommissionLot({ d }: { d: LotDetail }) {
               );
             })}
           </ul>
+          </details>
         </GlassCard>
       )}
 
-      <div className="glass flex items-start gap-3 !rounded-[18px] !border-[#d7e3ff] px-5 py-4 text-[14.5px] text-ink-2" style={{ background: "linear-gradient(180deg, rgba(232,239,255,0.92), rgba(221,232,255,0.85))" }}>
+      <div className="glass flex items-start gap-3 !rounded-[18px] px-4 py-3 text-[13px] text-ink-2">
         <span className="mt-0.5 text-primary">
           <IconInfo size={20} />
         </span>

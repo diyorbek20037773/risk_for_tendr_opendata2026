@@ -70,7 +70,7 @@ export function TrendChart({ data, height = 150 }: { data: TrendPoint[]; height?
                 </text>
               ),
             )}
-            {hi !== null && <line x1={x(hi)} x2={x(hi)} y1={padT} y2={padT + ih} stroke="#1d5cff" strokeOpacity=".22" strokeWidth="1" strokeDasharray="3 3" />}
+            {hi !== null && <line x1={x(hi)} x2={x(hi)} y1={padT} y2={padT + ih} stroke="#0b4aa8" strokeOpacity=".22" strokeWidth="1" strokeDasharray="3 3" />}
             {FAMILIES.filter((f) => !hidden.has(f)).map((f) => {
               const pts = data.map((d, i) => [x(i), y(d[f])]);
               const line = smoothPath(pts);

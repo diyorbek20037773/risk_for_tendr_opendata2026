@@ -56,9 +56,9 @@ export function RiskDrawer({ lotId, onClose }: { lotId: string; onClose: () => v
       <button type="button" aria-label={tr("Yopish")} onClick={onClose} className="absolute inset-0 h-full w-full cursor-default bg-[#0f1b3d]/30 backdrop-blur-[2px]" />
       <div
         ref={panelRef}
-        className="absolute inset-y-0 right-0 w-full overflow-y-auto overscroll-contain bg-[#f7f9fe] shadow-[-30px_0_60px_-30px_rgba(15,27,61,0.45)] sm:w-[600px] sm:rounded-l-[26px]"
+        className="glass-strong absolute inset-y-0 right-0 w-full overflow-y-auto overscroll-contain !rounded-none text-ink shadow-[-30px_0_60px_-30px_var(--shadow)] sm:w-[600px] sm:!rounded-l-[26px]"
       >
-        <div className="sticky top-0 z-[2] flex items-start justify-between gap-3 border-b border-[#e3e9f4] bg-[#f7f9fe]/95 px-5 py-3.5 backdrop-blur sm:px-7">
+        <div className="sticky top-0 z-[2] flex items-start justify-between gap-3 border-b border-line bg-surface-strong/95 px-5 py-3.5 backdrop-blur sm:px-7">
           <div className="flex min-w-0 items-start gap-3">
             <span aria-hidden className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-gradient-to-b from-[#eef3ff] to-[#dbe6ff] text-primary"><RIcon k="doc" size={20} /></span>
             <div className="min-w-0">
@@ -78,7 +78,7 @@ export function RiskDrawer({ lotId, onClose }: { lotId: string; onClose: () => v
             {d && d.methods.length > 0 && (
               <span
                 className="hidden items-center gap-1 rounded-full px-2.5 py-1 text-[12.5px] font-bold sm:inline-flex"
-                style={{ background: RED_SOFT, color: "#b4231c" }}
+                style={{ background: RED_SOFT, color: "var(--risk-high-ink)" }}
                 title={tr("Isbotlangan usul: jurnalist lotlarida 21% / 24%, oddiy lotlarda 1% / 5%. Ayblov emas.")}
               >
                 <RIcon k="pulse" size={14} /> {tr("kuchli signal")} <span aria-hidden className="ml-0.5 text-faint">ⓘ</span>
@@ -149,7 +149,7 @@ export function RiskDrawer({ lotId, onClose }: { lotId: string; onClose: () => v
                             </td>
                             <td className="px-3 py-2 text-right">
                               {hit ? (
-                                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12.5px] font-bold" style={ctx ? { background: "#e6e9f2", color: "#2b3a63" } : { background: RED_SOFT, color: "#b4231c" }}>
+                                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12.5px] font-bold" style={ctx ? { background: "var(--surface-soft)", color: "var(--ink-2)" } : { background: RED_SOFT, color: "var(--risk-high-ink)" }}>
                                   <IconCheck size={13} /> {tr("mos")}
                                 </span>
                               ) : (

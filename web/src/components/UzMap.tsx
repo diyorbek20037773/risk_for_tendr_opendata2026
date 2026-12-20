@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { geoMercator, geoPath, type GeoStream, type GeoStreamWrapper } from "d3-geo";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { Arc, RegionStat } from "../types";
-import { mapColor, wallColor } from "../lib/risk";
+import { mapColor, wallColor, useThemeTick } from "../lib/risk";
 import { regionMeta } from "../lib/regions";
 import { clean, fmtInt, fmtPct } from "../lib/format";
 import { useElementWidth, useReducedMotion } from "../lib/useAsync";
@@ -106,7 +106,8 @@ function useFill(regions: RegionStat[], ev: MapEvents | null) {
 const arcLabel = (a: MapArc) =>
   `${a.group_id} ${tr("guruh")}${a.n_firms ? `: ${a.n_firms} ${tr("firma")}` : ""}, ${a.lots} lot, ${regionMeta(a.from)?.short ?? a.from} → ${regionMeta(a.to)?.short ?? a.to}`;
 
-export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionStat[]; arcs: Arc[]; onSelect?: (code: string) => void; selected?: string | null }) {
+export function UzMap({ regions, arcs, onSelect, selected, showArcs = false }: { regions: RegionStat[]; arcs: Arc[]; onSelect?: (code: string) => void; selected?: string | null; showArcs?: boolean }) {
+  useThemeTick();
   const [wrapRef, width] = useElementWidth<HTMLDivElement>();
   const [geo, setGeo] = useState<FC | null>(null);
   const [geoErr, setGeoErr] = useState(false);
@@ -202,7 +203,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
   }, [geo, width, height, compact, depth]);
 
   // Arcs: ALL rows of arcs.parquet (12), drawn source (earlier) -> target (later).
-  const mapArcs = useMemo<MapArc[]>(() => evData?.arcs ?? arcs.map(fromOverviewArc), [evData, arcs]);
+  const mapArcs = useMemo<MapArc[]>(() => showArcs ? evData?.arcs ?? arcs.map(fromOverviewArc) : [], [evData, arcs, showArcs]);
   const arcGeom = useMemo<ArcGeom[]>(() => {
     if (!geom) return [];
     return mapArcs
@@ -327,9 +328,9 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                 ))}
               </clipPath>
               <linearGradient id={P("sheen")} x1="0" y1="0" x2="0.35" y2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-                <stop offset=".45" stopColor="#fff" stopOpacity=".12" />
-                <stop offset="1" stopColor="#2a3f7a" stopOpacity=".08" />
+                <stop offset="0" stopColor="#d8e8ff" stopOpacity=".18" />
+                <stop offset=".45" stopColor="#d8e8ff" stopOpacity=".04" />
+                <stop offset="1" stopColor="#08152d" stopOpacity=".12" />
               </linearGradient>
               <filter id={P("shadow")} x="-10%" y="-10%" width="120%" height="140%">
                 <feGaussianBlur stdDeviation={compact ? 6 : 14} />
@@ -338,15 +339,15 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                 <feGaussianBlur stdDeviation={compact ? 8 : 22} />
               </filter>
               <filter id={P("lift")} x="-20%" y="-20%" width="140%" height="150%">
-                <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#1d2f6b" floodOpacity=".28" />
+                <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#000814" floodOpacity=".5" />
               </filter>
               <marker id={P("arrow")} viewBox="0 0 10 10" refX="9" refY="5" markerWidth={10 * Math.max(0.8, k)} markerHeight={10 * Math.max(0.8, k)} markerUnits="userSpaceOnUse" orient="auto">
                 <path d="M0,1 L10,5 L0,9 L2.6,5 Z" fill="#ef6a55" />
               </marker>
               <radialGradient id={P("base")} cx="50%" cy="50%" r="50%">
-                <stop offset="0" stopColor="#ffffff" stopOpacity=".95" />
-                <stop offset=".55" stopColor="#e9f0ff" stopOpacity=".55" />
-                <stop offset="1" stopColor="#e9f0ff" stopOpacity="0" />
+                <stop offset="0" stopColor="#10366f" stopOpacity=".5" />
+                <stop offset=".55" stopColor="#0b1d3a" stopOpacity=".35" />
+                <stop offset="1" stopColor="#08152d" stopOpacity="0" />
               </radialGradient>
               {arcGeom.map(({ i, pa, pb }) => (
                 <linearGradient key={i} id={P(`arc${i}`)} gradientUnits="userSpaceOnUse" x1={pa[0]} y1={pa[1]} x2={pb[0]} y2={pb[1]}>
@@ -380,7 +381,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
               <g key={dy} transform={`translate(0 ${dy})`}>
                 {geom.feats.map((f) => {
                   const t = tOf(f.code);
-                  return <use key={f.code} href={`#${P(f.code)}`} fill={t < 0 ? "#b9c6dc" : wallColor(t)} />;
+                  return <use key={f.code} href={`#${P(f.code)}`} fill={t < 0 ? "var(--map-neutral)" : wallColor(t)} />;
                 })}
               </g>
             ))}
@@ -407,9 +408,9 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                     key={f.code}
                     href={`#${P(f.code)}`}
                     className="map-region"
-                    fill={t < 0 ? "#dfe6f2" : mapColor(t)}
-                    stroke="#fff"
-                    strokeOpacity=".95"
+                    fill={t < 0 ? "var(--map-neutral)" : mapColor(t)}
+                    stroke="#9cb5d9"
+                    strokeOpacity=".52"
                     strokeWidth={compact ? 0.9 : 1.4}
                     strokeLinejoin="round"
                     tabIndex={0}
@@ -437,7 +438,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
             {/* hovered region lifted */}
             {hoveredFeat && (
               <g pointerEvents="none" transform="translate(0 -4)" filter={`url(#${P("lift")})`}>
-                <use href={`#${P(hoveredFeat.code)}`} fill={tOf(hoveredFeat.code) < 0 ? "#e8eef8" : mapColor(tOf(hoveredFeat.code))} stroke="#fff" strokeWidth="2.4" />
+                <use href={`#${P(hoveredFeat.code)}`} fill={tOf(hoveredFeat.code) < 0 ? "var(--map-neutral)" : mapColor(tOf(hoveredFeat.code))} stroke="rgba(255,255,255,.7)" strokeWidth="2.4" />
                 <use href={`#${P(hoveredFeat.code)}`} fill="#fff" fillOpacity=".16" />
               </g>
             )}
@@ -459,7 +460,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
           >
             <ReplayFlashes day={day} feats={geom.feats} P={P} k={k} reduced={reduced} />
 
-            <ArcFlows
+            {showArcs && <ArcFlows
               arcs={arcGeom}
               reduced={reduced}
               k={k}
@@ -474,7 +475,7 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                 setHover({ x: mid[0], y: mid[1], code: g.a.from, kind: "arc", arc: g.a });
               }}
               label={arcLabel}
-            />
+            />}
 
             <QueuePulses
               pulses={pulses}
@@ -517,10 +518,10 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                       textAnchor="middle"
                       fontSize={fs}
                       fontWeight={700}
-                      fill="#0f1e45"
-                      stroke="#fff"
-                      strokeWidth={3.2}
-                      strokeOpacity=".85"
+                      fill="var(--map-label-ink)"
+                      stroke="var(--map-label)"
+                      strokeWidth={4.2}
+                      strokeOpacity=".78"
                       paintOrder="stroke"
                       style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.01em" }}
                     >
@@ -528,8 +529,8 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
                     </text>
                     {count !== undefined && !compact && !small && (top5.has(f.code) || hover?.code === f.code || selected === f.code) && (
                       <g transform={`translate(${x} ${y + 12 * k + pillH / 2})`}>
-                        <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} fill="#fff" fillOpacity=".88" stroke="#fff" />
-                        <text y={4 * k} textAnchor="middle" fontSize={11 * k} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
+                        <rect x={-pillW / 2} y={-pillH / 2} width={pillW} height={pillH} rx={pillH / 2} fill="var(--map-label)" fillOpacity=".96" stroke="var(--surface-border)" />
+                        <text y={4 * k} textAnchor="middle" fontSize={11 * k} fontWeight={700} fill="var(--map-label-ink)" style={{ fontFamily: "var(--font-display)" }}>
                           {pillText}
                         </text>
                       </g>
@@ -551,15 +552,15 @@ export function UzMap({ regions, arcs, onSelect, selected }: { regions: RegionSt
               const h = (compact ? 22 : 40) * (compact ? 1 : k);
               return (
                 <g className="cursor-pointer" pointerEvents="all" onMouseMove={(e) => tipFromEvent(e, "UZ-TK", "region")} onClick={() => go("UZ-TK")}>
-                  <line x1={x} y1={y} x2={bx} y2={by + h / 2} stroke="#0f1e45" strokeWidth="1.3" strokeOpacity=".7" />
-                  <circle cx={x} cy={y} r={3.4 * k + 0.6} fill="#0f1e45" stroke="#fff" strokeWidth="1.6" />
+                  <line x1={x} y1={y} x2={bx} y2={by + h / 2} stroke="var(--map-label-ink)" strokeWidth="1.3" strokeOpacity=".7" />
+                  <circle cx={x} cy={y} r={3.4 * k + 0.6} fill="var(--map-label-ink)" stroke="#fff" strokeWidth="1.6" />
                   <g transform={`translate(${bx - w / 2} ${by - h / 2})`}>
-                    <rect width={w} height={h} rx={compact ? 7 : 12} fill="#fff" fillOpacity=".9" stroke="#fff" filter={`url(#${P("lift")})`} />
-                    <text x={w / 2} y={compact ? 14.5 : 16 * k} textAnchor="middle" fontSize={(compact ? 9.5 : 12.5) * (compact ? 1 : k)} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
+                    <rect width={w} height={h} rx={compact ? 7 : 12} fill="var(--map-label)" fillOpacity=".96" stroke="var(--surface-border)" filter={`url(#${P("lift")})`} />
+                    <text x={w / 2} y={compact ? 14.5 : 16 * k} textAnchor="middle" fontSize={(compact ? 9.5 : 12.5) * (compact ? 1 : k)} fontWeight={700} fill="var(--map-label-ink)" style={{ fontFamily: "var(--font-display)" }}>
                       {tr("Toshkent shahri")}
                     </text>
                     {!compact && stat && (
-                      <text x={w / 2} y={32 * k} textAnchor="middle" fontSize={11.5 * k} fontWeight={700} fill="#4b5878" style={{ fontFamily: "var(--font-display)" }}>
+                      <text x={w / 2} y={32 * k} textAnchor="middle" fontSize={11.5 * k} fontWeight={700} fill="var(--ink-2)" style={{ fontFamily: "var(--font-display)" }}>
                         {tr("kuzatuvda {n}", { n: stat.risky_count })}
                       </text>
                     )}
@@ -756,7 +757,7 @@ export function MapLegend({ regions }: { regions: RegionStat[]; arcCount?: numbe
       )}
       {fromComm > 0 && (
         <span className="flex items-center gap-1.5">
-          <span className="inline-block size-2.5 rotate-45 border-2 border-white bg-[#2f6bff] shadow" aria-hidden />
+          <span className="inline-block size-2.5 rotate-45 border-2 border-white bg-[#0b4aa8] shadow" aria-hidden />
           {tr("Komissiyadan")}
         </span>
       )}

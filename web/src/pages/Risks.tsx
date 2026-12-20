@@ -10,6 +10,7 @@ import { cx, EmptyState, ErrorState, SkeletonRows } from "../components/ui";
 import { IconArrowRight, IconX } from "../components/Icons";
 import Home from "./Home";
 import { RiskHero } from "../components/risk/RiskHero";
+import { MethodologyDialog } from "../components/MethodologyDialog";
 import { AgentTicker } from "../components/risk/AgentTicker";
 import { DataFlowSection } from "../components/DataFlow";
 import { RiskGlowMap, riskBuckets } from "../components/risk/RiskGlowMap";
@@ -47,6 +48,7 @@ function Risks() {
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
+  const [methodOpen, setMethodOpen] = useState(false);
   const [region, setRegion] = useState<string | null>(null);
   const cardRefs = useRef(new Map<string, HTMLLIElement>());
 
@@ -107,7 +109,8 @@ function Risks() {
 
   return (
     <div className="flex flex-col gap-5">
-      <RiskHero data={data} loading={loading} />
+      <RiskHero data={data} loading={loading} onMethod={() => setMethodOpen(true)} />
+      <MethodologyDialog open={methodOpen} onClose={() => setMethodOpen(false)} />
 
       {error && !data && (
         <div className="glass">
@@ -140,9 +143,9 @@ function Risks() {
             onRegion={(c) => setRegion((r) => (r === c ? null : c))}
           />
           <div className="mt-1 flex flex-wrap items-center gap-1.5 px-1 text-[12px] font-medium text-ink-2">
-            <LegendPill color="#f6675c">{tr("Yuqori (≥ {n} lot)", { n: buckets.hi })}</LegendPill>
-            <LegendPill color="#fcd862">{tr("O‘rtacha ({a}–{b})", { a: buckets.mid, b: Math.max(buckets.mid, buckets.hi - 1) })}</LegendPill>
-            <LegendPill color="#7fd99f">{tr("Past (< {n})", { n: buckets.mid })}</LegendPill>
+            <LegendPill color="#F61718">{tr("Yuqori (≥ {n} lot)", { n: buckets.hi })}</LegendPill>
+            <LegendPill color="#F7F700">{tr("O‘rtacha ({a}–{b})", { a: buckets.mid, b: Math.max(buckets.mid, buckets.hi - 1) })}</LegendPill>
+            <LegendPill color="#22C55E">{tr("Past (< {n})", { n: buckets.mid })}</LegendPill>
             <span className="glass-tile ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1"><RIcon k="map" size={13} /> {tr("Jami: {n} ta hudud", { n: buckets.regions })}</span>
           </div>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[12px] text-muted">
@@ -159,7 +162,7 @@ function Risks() {
         <section aria-labelledby="risk-list-title" className="glass flex min-w-0 flex-col px-3 pb-4 pt-4 sm:px-4">
           <div className="px-1">
             <h2 id="risk-list-title" className="flex items-center gap-2 font-display text-[19px] font-bold tracking-[-0.01em] text-ink sm:text-[21px]">
-              <RIcon k="alert" size={20} className="text-[#f04438]" />
+              <RIcon k="alert" size={20} className="text-risk-high" />
               {tr("Eng yuqori ball: top {n}", { n: TOP_N })}
             </h2>
             {data && (
@@ -174,7 +177,7 @@ function Risks() {
               type="button"
               onClick={() => setRegion(null)}
               aria-label={tr("Hudud filtrini olib tashlash")}
-              className="mx-1 mt-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-full bg-ink px-3 text-[12.5px] font-semibold text-white"
+              className="mx-1 mt-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-full bg-primary px-3 text-[12.5px] font-semibold text-white"
             >
               {tr("Hudud")}: {regionShort(region)} <IconX size={14} />
             </button>

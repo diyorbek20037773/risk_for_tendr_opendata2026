@@ -230,8 +230,8 @@ function Body({ role, onClose }: { role: "inspector" | "commission"; onClose: ()
 
       <div className="relative flex flex-col items-center gap-1.5 px-5 pb-4 pt-2 sm:px-8">
         <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full" viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden>
-          <path d="M0,60 C150,20 300,95 450,55 C600,15 700,70 800,40 L800,100 L0,100 Z" fill="#dfe7ff" opacity=".55" />
-          <path d="M0,80 C200,50 330,105 520,70 C650,48 720,85 800,66 L800,100 L0,100 Z" fill="#ece4ff" opacity=".6" />
+          <path d="M0,60 C150,20 300,95 450,55 C600,15 700,70 800,40 L800,100 L0,100 Z" fill="var(--primary-soft)" opacity=".55" />
+          <path d="M0,80 C200,50 330,105 520,70 C650,48 720,85 800,66 L800,100 L0,100 Z" fill="var(--surface-soft)" opacity=".6" />
         </svg>
         <Button onClick={onClose} className="relative h-11 w-full max-w-[290px] rounded-full text-[16px]">
           {tr("Yopish")}

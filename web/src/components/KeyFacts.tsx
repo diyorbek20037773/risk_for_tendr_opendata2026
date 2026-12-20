@@ -34,7 +34,7 @@ function CompetitionBars({ rows }: { rows: { n: string; drop: number }[] }) {
         return (
           <div key={r.n} className="flex min-w-0 flex-1 flex-col items-center gap-1">
             <span className="text-[11px] font-bold tabular text-ink-2">{fmtDec(r.drop * 100, r.drop < 0.1 ? 1 : 0)}%</span>
-            <span className="w-full rounded-t-md" style={{ height: `${Math.max(4, (r.drop / max) * 78)}px`, background: low ? "#f79009" : "#8fb0ff" }} />
+            <span className="w-full rounded-t-md" style={{ height: `${Math.max(4, (r.drop / max) * 78)}px`, background: low ? "var(--risk-med)" : "#8fb0ff" }} />
             <span className="text-[11.5px] tabular text-muted">{r.n}</span>
           </div>
         );
@@ -51,7 +51,7 @@ function Bunching({ bins, threshold }: { bins: { from: number; to: number; count
       <div className="flex h-[104px] items-end gap-[3px]">
         {bins.map((b) => {
           const below = b.to <= threshold;
-          return <span key={b.from} className="min-w-0 flex-1 rounded-t-[4px]" style={{ height: `${Math.max(3, (b.count / max) * 100)}%`, background: below ? "#f79009" : "#8fb0ff" }} title={`${fmtInt(b.from)}–${fmtInt(b.to)} BHM: ${b.count} lot`} />;
+          return <span key={b.from} className="min-w-0 flex-1 rounded-t-[4px]" style={{ height: `${Math.max(3, (b.count / max) * 100)}%`, background: below ? "var(--risk-med)" : "#8fb0ff" }} title={`${fmtInt(b.from)}–${fmtInt(b.to)} BHM: ${b.count} lot`} />;
         })}
       </div>
       <div className="mt-1 flex justify-between text-[11.5px] tabular text-muted">

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { QueueItem } from "../types";
 import { clean, fmtHours, fmtInt, fmtSom, isCyrillic } from "../lib/format";
 import { regionShort } from "../lib/regions";
-import { ButtonLink, cx, FamilyIcon, RiskRing } from "./ui";
+import { ButtonLink, cx, RiskRing } from "./ui";
 import { IconChevronDown, IconDoc, IconFlag } from "./Icons";
 import { tr } from "../lib/i18n";
 import { AgentChip, isAgentItem } from "./AgentChip";
@@ -23,37 +23,20 @@ export function whyQueued(item: QueueItem): string | null {
 }
 
 /** Compact row for the home tr("Bugungi navbat — top 5") panel. */
-export function TopQueueRow({ item, last }: { item: QueueItem; last?: boolean }) {
-  const top = item.signals[0];
-  const why = whyQueued(item);
-  return (
-    <li>
-      <Link
-        to={`/lot/${encodeURIComponent(item.lot_id)}`}
-        className={cx(
-          "group -mx-2 flex items-center gap-3.5 rounded-2xl px-2 py-2.5 transition-colors hover:bg-white/70",
-          !last && "border-b border-[#e6ebf5]",
-        )}
-        aria-label={`${clean(item.title)}, ${regionShort(item.region, item.region_name)}, ${fmtSom(item.amount_som)}${item.points_total !== undefined ? `, ${item.points_total} ball` : ""}`}
-      >
-        {item.points_total !== undefined ? <PointsStack total={item.points_total} /> : <RiskRing score={item.score} size={56} stroke={6} />}
-        <div className="min-w-0 flex-1">
-          <div className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink group-hover:text-primary" title={clean(item.title)}>
-            <span lang="uz">{clean(item.title)}</span>
-          </div>
-          <div className="mt-0.5 truncate text-[12.5px] text-muted">
-            {regionShort(item.region, item.region_name)} · {fmtSom(item.amount_som)}
-          </div>
-          {why && (
-            <div className="mt-0.5 line-clamp-2 text-[12.5px] font-medium leading-snug text-[#1d47b8]" lang="uz">
-              <span className="text-muted">{tr("Nega navbatda:")}</span> {why}
-            </div>
-          )}
-        </div>
-        {top && <FamilyIcon family={top.family} size={44} />}
-      </Link>
-    </li>
-  );
+export function TopQueueRow({ item, rank }: { item: QueueItem; rank: number; last?: boolean }) {
+  const score = item.score ?? item.points_total ?? null;
+  const points = score ?? 0;
+  const high = points >= 40;
+  const medium = points >= 25 && !high;
+  const label = high ? tr("Shoshilinch") : medium ? tr("Navbatda") : tr("Kuzatuvda");
+  const tone = high ? "bg-risk-high-soft text-risk-high-ink" : medium ? "bg-risk-med text-risk-med-fill-ink" : "bg-risk-low-soft text-risk-low-ink";
+  const customer = clean(item.customer) || tr("Buyurtmachi ko‘rsatilmagan");
+  const meta = [clean(item.title), regionShort(item.region, item.region_name)].filter(Boolean).join(" · ");
+  return <li><Link to={`/lot/${encodeURIComponent(item.lot_id)}`} className="grid min-h-[56px] grid-cols-[18px_minmax(0,1fr)_82px] items-center gap-2 px-1 py-2 hover:bg-surface-soft" aria-label={`${customer}, ${fmtSom(item.amount_som)}, ${score ?? ""} ${tr("ball")}`}>
+    <span className="text-[12px] font-semibold tabular text-muted">{rank}</span>
+    <span className="min-w-0"><span className="block truncate text-[12.5px] font-semibold text-ink" title={customer}>{customer}</span><span className="block truncate text-[11px] text-muted" title={meta}>{meta}</span></span>
+    <span className="flex min-w-0 flex-col items-end gap-1"><span className="truncate text-[11px] font-semibold tabular text-ink" title={fmtSom(item.amount_som)}>{fmtSom(item.amount_som)}</span>{score != null && <span className={`max-w-full truncate rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular ${tone}`} title={`${label} · ${score} ${tr("ball")}`}>{score} · {label}</span>}</span>
+  </Link></li>;
 }
 
 function CommissionBadge() {
@@ -137,7 +120,7 @@ export function QueueRow({ item, status }: { item: QueueItem; rank?: number; sta
   const region = regionShort(item.region, item.region_name);
   const href = `/lot/${encodeURIComponent(item.lot_id)}`;
   const reason = commission ? null : mainReason(item);
-  const st = status ?? (decided ? decided : null);
+  const st = status && decided ? decided : null;
 
   return (
     <li

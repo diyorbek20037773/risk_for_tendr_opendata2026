@@ -77,7 +77,7 @@ export function RegistryCompare({ registry, mode, strength }: { registry: Regist
                 <span
                   className={cx(
                     "absolute -right-[22px] top-1/2 z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border-2 border-white text-[15px] font-extrabold text-white shadow md:grid",
-                    insp ? "bg-[#f79009]" : "bg-primary",
+                    insp ? "bg-risk-high" : "bg-primary",
                   )}
                   aria-hidden
                 >
@@ -140,7 +140,7 @@ export function RegistryCompare({ registry, mode, strength }: { registry: Regist
             .filter((m) => m.match && m.detail_uz)
             .map((m) => (
               <li key={m.field} className="flex gap-2">
-                <span className={cx("mt-1.5 size-1.5 shrink-0 rounded-full", insp ? "bg-[#f79009]" : "bg-primary")} aria-hidden />
+                <span className={cx("mt-1.5 size-1.5 shrink-0 rounded-full", insp ? "bg-risk-high" : "bg-primary")} aria-hidden />
                 {maskText(uz(m.detail_uz))}
               </li>
             ))}

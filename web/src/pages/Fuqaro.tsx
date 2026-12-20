@@ -13,7 +13,7 @@ import { IconArrowRight, IconCheck, IconChevronDown, IconDoc, IconExternal, Icon
 
 type Sort = "points" | "amount" | "date";
 
-function Stat({ value, label, tone = "#1d5cff" }: { value: string; label: string; tone?: string }) {
+function Stat({ value, label, tone = "#0b4aa8" }: { value: string; label: string; tone?: string }) {
   return (
     <div className="min-w-0 rounded-2xl border border-white bg-white/75 px-4 py-3">
       <div className="font-display text-[26px] font-extrabold leading-tight tabular" style={{ color: tone }}>
@@ -196,7 +196,7 @@ export default function Fuqaro() {
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Stat value={data ? fmtInt(data.total_lots) : "—"} label={tr("lot tahlil qilindi")} />
-              <Stat value={data ? fmtInt(data.lots.length) : "—"} label={tr("tekshirishga arziydi")} tone="#f04438" />
+              <Stat value={data ? fmtInt(data.lots.length) : "—"} label={tr("tekshirishga arziydi")} tone="#F61718" />
               <Stat value={data ? fmtSom(totalAmount) : "—"} label={tr("shu lotlar summasi")} tone="#b54708" />
             </div>
           </div>

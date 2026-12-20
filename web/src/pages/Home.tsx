@@ -1,9 +1,8 @@
-import { Link } from "react-router";
 import { useRole } from "../context/RoleContext";
 import { getOverview, prefetchQueue } from "../api";
 import { useEffect, useState } from "react";
 import { useAsync } from "../lib/useAsync";
-import { fmtDate, fmtDec, fmtInt, fmtSom } from "../lib/format";
+import { fmtDate, fmtInt } from "../lib/format";
 import { ButtonLink, EmptyState, ErrorState, GlassCard, KpiCard, KpiGlyph, SkeletonRows } from "../components/ui";
 import { MapLegend, UzMap } from "../components/UzMap";
 import { TrendChart } from "../components/TrendChart";
@@ -16,24 +15,18 @@ import { AgentHomeCard } from "../components/AgentHomeCard";
 import { TeamSection } from "../components/TeamSection";
 import { useLocation } from "react-router";
 import { CommissionHome } from "./CommissionHome";
-import { IconArrowRight, IconChart } from "../components/Icons";
+import { IconArrowRight, IconBuilding, IconChart, IconClock, IconShield } from "../components/Icons";
 import { tr } from "../lib/i18n";
+import { getRoleLots } from "../lib/roleApi";
 
 export default function Home() {
   const { role } = useRole();
   return role === "commission" ? <CommissionHome /> : <InspectorHome />;
 }
 
-function KpiLink({ to, label, children }: { to: string; label: string; children: React.ReactNode }) {
-  return (
-    <Link to={to} aria-label={label} className="block h-full rounded-[22px] transition-transform hover:-translate-y-0.5">
-      {children}
-    </Link>
-  );
-}
-
 function InspectorHome() {
   const { data, loading, error, reload } = useAsync(() => getOverview("inspector"), []);
+  const { data: riskLots, loading: riskLoading } = useAsync(() => getRoleLots("antimonopoly", { limit: 1, level: "all" }), []);
   const loc = useLocation();
   const [methodOpen, setMethodOpen] = useState(false);
   useEffect(() => {
@@ -55,9 +48,6 @@ function InspectorHome() {
   // arcs: the map draws time-directed arcs from /api/map/events; overview arcs are only its offline fallback
   const [sel, setSel] = useState<string | null>(null);
   const selStat = sel ? data?.regions.find((r) => r.code === sel) : undefined;
-  const k = data?.kpis;
-  const kt = data?.kpi_trends;
-  const delta = k?.new_protocols_delta_pct;
 
   return (
     <div className="flex flex-col gap-5">
@@ -71,13 +61,13 @@ function InspectorHome() {
         <div className="relative z-10 max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/65 px-3 py-1.5 text-[12px] font-semibold text-primary shadow-sm backdrop-blur-xl">
             <span className="size-2 rounded-full bg-primary shadow-[0_0_0_4px_rgba(22,79,168,.12)]" />
-            {tr("Ochiq maâ€™lumotlar")}
+            {tr("Ochiq ma’lumotlar")}
           </div>
           <p className="font-display text-[38px] font-bold leading-[1.12] tracking-[-0.035em] text-ink xl:text-[44px]">{tr("Davlat xaridlaridagi xavf signallari")}</p>
-          <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-2">{tr("Ochiq maâ€™lumotlar asosida davlat xaridlari nazorati")}</p>
+          <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-2">{tr("Ochiq ma’lumotlar asosida davlat xaridlari nazorati")}</p>
           <div className="mt-6 flex items-center gap-3">
             <ButtonLink to="/navbat" className="h-11 px-5 shadow-[0_10px_24px_-12px_rgba(22,79,168,.8)]">{tr("Navbatni ochish")} <IconArrowRight size={17} /></ButtonLink>
-            {data?.data_as_of && <span className="rounded-full border border-white/80 bg-white/50 px-3.5 py-2 text-[12px] font-medium text-muted backdrop-blur-lg">{tr("Maâ€™lumot holati: {d}", { d: fmtDate(data.data_as_of) })}</span>}
+            {data?.data_as_of && <span className="rounded-full border border-white/80 bg-white/50 px-3.5 py-2 text-[12px] font-medium text-muted backdrop-blur-lg">{tr("Ma’lumot holati: {d}", { d: fmtDate(data.data_as_of) })}</span>}
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-0 right-[8%] top-0 hidden w-[30%] items-center justify-center lg:flex" aria-hidden>
@@ -93,63 +83,12 @@ function InspectorHome() {
         </div>
       </section>
 
-      {/* KPI row (below the map on phones) */}
+      {/* Risk levels and total lots come from the role API. */}
       <div className="order-2 grid grid-cols-2 items-stretch gap-3 sm:gap-4 lg:order-1 xl:grid-cols-4 xl:gap-5">
-        <KpiCard
-          icon={<KpiGlyph kind="doc" />}
-          title={tr("Bugun yangi bayonnomalar")}
-          value={k ? fmtInt(k.new_protocols_today) : "—"}
-          badge={
-            delta !== null && delta !== undefined ? (
-              <span className="whitespace-nowrap rounded-full bg-[#eef1f7] px-2 py-0.5 text-[13px] font-bold text-ink-2" title={tr("kechagiga nisbatan")}>
-                {delta >= 0 ? "↑ +" : "↓ "}
-                {fmtDec(delta, 1)}%
-              </span>
-            ) : undefined
-          }
-          sub={data ? (delta !== null && delta !== undefined ? tr("kechagiga nisbatan") : fmtDate(data.data_as_of)) : undefined}
-          spark={kt?.protocols ?? kt?.new_protocols}
-          sparkColor="#3f7bff"
-          loading={loading && !data}
-        />
-        <KpiLink to="/navbat" label={tr("Navbatni ochish")}>
-          <KpiCard
-            icon={<KpiGlyph kind="users" />}
-            title={tr("Navbatda")}
-            value={k ? fmtInt(k.queue_size) : "—"}
-            sub={tr("inspektorlar sig‘imi bo‘yicha")}
-            spark={kt?.queue}
-            sparkColor="#12b76a"
-            loading={loading && !data}
-          />
-        </KpiLink>
-        <KpiCard
-          icon={<KpiGlyph kind="coins" />}
-          title={tr("Kuzatuvdagi summa")}
-          value={k ? fmtSom(k.watch_amount_som) : "—"}
-          sub={data ? tr("{n} ta lotdan", { n: fmtInt(data.totals.lots) }) : undefined}
-          spark={kt?.watch_amount}
-          sparkColor="#9a6cf5"
-          loading={loading && !data}
-        />
-        <KpiLink to="/navbat?from_commission=1" label={tr("Komissiyadan kelgan lotlarni ko‘rish")}>
-          <KpiCard
-            icon={<KpiGlyph kind="bell" />}
-            title={tr("Komissiyadan xabarlar")}
-            value={k ? fmtInt(k.commission_reports) : "—"}
-            badge={
-              k && k.commission_reports > 0 ? (
-                <span className="whitespace-nowrap rounded-full bg-primary px-2 py-0.5 text-[12px] font-bold text-white shadow-[0_4px_10px_-3px_rgba(31,91,240,0.6)]">
-                  {tr("navbatda")}
-                </span>
-              ) : undefined
-            }
-            sub={tr("ovoz berishdan oldin yuborilgan")}
-            spark={kt?.commission ?? kt?.commission_reports}
-            sparkColor="#22b07d"
-            loading={loading && !data}
-          />
-        </KpiLink>
+        <KpiCard icon={<span className="grid size-11 place-items-center rounded-[14px] bg-risk-high-soft text-risk-high"><IconShield size={22} /></span>} title={tr("Shoshilinch")} value={riskLots ? fmtInt(riskLots.levels?.high ?? 0) : "?"} sub={tr("Ko‘rish kerak")} sparkColor="#ff5a4f" loading={riskLoading && !riskLots} />
+        <KpiCard icon={<span className="grid size-11 place-items-center rounded-[14px] bg-risk-mid-soft text-risk-mid"><IconClock size={22} /></span>} title={tr("Navbatda")} value={riskLots ? fmtInt(riskLots.levels?.medium ?? 0) : "?"} sub={tr("Keyingi ko‘rib chiqish")} sparkColor="#ffb020" loading={riskLoading && !riskLots} />
+        <KpiCard icon={<span className="grid size-11 place-items-center rounded-[14px] bg-risk-low-soft text-risk-low"><IconBuilding size={22} /></span>} title={tr("Kuzatuvda")} value={riskLots ? fmtInt(riskLots.levels?.low ?? 0) : "?"} sub={tr("Kuzatib borish")} sparkColor="#2ecc71" loading={riskLoading && !riskLots} />
+        <KpiCard icon={<KpiGlyph kind="doc" />} title={tr("Jami lotlar")} value={riskLots ? fmtInt(riskLots.total) : "?"} sub={riskLots?.data_as_of ? tr("Ma’lumot holati: {d}", { d: fmtDate(riskLots.data_as_of) }) : undefined} sparkColor="#4d8dff" loading={riskLoading && !riskLots} />
       </div>
 
       {error && !data && (
@@ -164,9 +103,9 @@ function InspectorHome() {
           <h2 id="map-title" className="sr-only">
             {tr("Viloyatlar xaritasi")}
           </h2>
-          <UzMap regions={data?.regions ?? []} arcs={data?.arcs ?? []} onSelect={(c) => setSel((s) => (s === c ? null : c))} selected={sel} />
+          <UzMap regions={data?.regions ?? []} arcs={[]} showArcs={false} onSelect={(c) => setSel((s) => (s === c ? null : c))} selected={sel} />
           <div className="mt-1 flex flex-col gap-1.5 px-1 sm:flex-row sm:items-end sm:justify-between">
-            <MapLegend regions={data?.regions ?? []} arcCount={data?.arcs.length ?? 0} />
+            <MapLegend regions={data?.regions ?? []} arcCount={0} />
             <div className="shrink-0 text-[10.5px] text-faint">{tr("Chegaralar: geoBoundaries · © OpenStreetMap (ODbL)")}</div>
           </div>
         </section>
@@ -182,11 +121,10 @@ function InspectorHome() {
             {loading && !data ? (
               <SkeletonRows n={5} h={58} />
             ) : data && data.queue_top.length > 0 ? (
-              <ul>
-                {data.queue_top.slice(0, 5).map((q, i, arr) => (
-                  <TopQueueRow key={q.lot_id} item={q} last={i === arr.length - 1} />
-                ))}
-              </ul>
+              <>
+                <div className="mb-1 grid grid-cols-[18px_minmax(0,1fr)_82px] gap-2 px-1 text-[10px] font-bold uppercase tracking-wide text-faint"><span>№</span><span>{tr("Buyurtmachi")}</span><span className="text-right">{tr("Miqdor / xavf")}</span></div>
+                <ol className="divide-y divide-line">{data.queue_top.slice(0, 5).map((q, i) => <TopQueueRow key={q.lot_id} item={q} rank={i + 1} />)}</ol>
+              </>
             ) : (
               <EmptyState title={tr("Bugun navbat bo‘sh")} hint={tr("Yangi bayonnomalar chiqqanda lotlar shu yerda paydo bo‘ladi.")} />
             )}
@@ -201,16 +139,13 @@ function InspectorHome() {
       {/* Automatic agent (NeoTech): last run in one line, opens /agent (no nav tab) */}
       <AgentHomeCard className="order-4 lg:order-3" />
 
-      {/* Trend */}
-      <DataFlowSection />
-
       <GlassCard className="order-5 px-5 pb-3 pt-4 sm:px-6">
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-10">
           <h2 className="flex items-center gap-2.5 font-display text-[20px] font-bold tracking-[-0.01em] text-ink">
             <span className="text-primary">
               <IconChart size={24} />
             </span>
-            {tr("Signallar dinamikasi (12 oy)")}
+            {tr("Riskli xaridlar dinamikasi")}
           </h2>
           <p className="text-[12.5px] text-muted md:ml-auto md:order-last">{tr("har oydagi lotlar ichida signal yongan ulush")}</p>
         </div>
@@ -224,6 +159,8 @@ function InspectorHome() {
           <EmptyState title={tr("Trend ma’lumoti yo‘q")} />
         )}
       </GlassCard>
+
+      <DataFlowSection />
 
       <KeyFactsSection onMethod={() => setMethodOpen(true)} />
       <MethodologyDialog open={methodOpen} onClose={() => setMethodOpen(false)} />

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
-import { ROLE_HINT, ROLE_LABEL, ROLE_SHORT, ROLES, useRole } from "../context/RoleContext";
+import { ROLE_HINT, ROLE_LABEL, ROLES, useRole } from "../context/RoleContext";
 import type { Role } from "../types";
 import { cx, DemoPill } from "./ui";
 import { search, type SearchResult } from "../api";
@@ -214,7 +214,7 @@ function SearchBox({ className }: { className?: string }) {
           }
         }}
         placeholder={tr("Lot, firma yoki STIR bo‘yicha qidirish")}
-        className="glass-pill h-12 w-full pl-11 pr-4 text-[14.5px] text-ink placeholder:text-muted focus:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="glass-pill h-10 w-full pl-11 pr-4 text-[14.5px] text-ink placeholder:text-muted focus:bg-white/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         enterKeyHint="search"
       />
       {showList && (
@@ -283,15 +283,12 @@ function RoleSwitcher() {
         aria-expanded={open}
         aria-label={`Rol: ${ROLE_LABEL[role]}. Almashtirish`}
         onClick={() => setOpen((o) => !o)}
-        className="glass-pill flex h-12 items-center gap-2 px-3.5 text-[14px] font-semibold text-ink hover:bg-white/90 sm:px-4"
+        className="glass-pill flex h-10 items-center gap-1.5 px-2.5 text-[14px] font-semibold text-ink hover:bg-white/90 sm:gap-2 sm:px-4"
       >
         <span className="text-primary">
           <IconUser size={19} />
         </span>
-        <span className="max-w-[9.5rem] truncate">
-          <span className="sm:hidden">{ROLE_SHORT[role]}</span>
-          <span className="hidden sm:inline">{ROLE_LABEL[role]}</span>
-        </span>
+        <span className="hidden max-w-[9.5rem] truncate sm:inline">{ROLE_LABEL[role]}</span>
         <IconChevronDown size={16} className={cx("text-muted transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -344,19 +341,53 @@ function RoleSwitcher() {
 function LangSwitch() {
   const lang = useLang();
   return (
-    <div className="glass-pill flex h-12 items-center p-1 text-[12.5px] font-bold" role="group" aria-label="Til / Язык">
+    <div className="glass-pill inline-flex h-10 shrink-0 items-center gap-0.5 p-1 text-[12.5px] font-bold" role="group" aria-label="Til / Язык">
       {(["uz", "ru"] as const).map((l) => (
         <button
           key={l}
           type="button"
           aria-pressed={lang === l}
           onClick={() => setLang(l)}
-          className={cx("h-full rounded-full px-2.5 uppercase transition-colors", lang === l ? "pill-active" : "text-ink-2 hover:text-ink")}
+          className={cx("grid h-8 min-w-8 place-items-center rounded-full px-2 uppercase transition-colors", lang === l ? "pill-active" : "text-ink-2 hover:text-ink")}
         >
           {l}
         </button>
       ))}
     </div>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<"dark" | "light">(() => (document.documentElement.dataset.theme === "light" ? "light" : "dark"));
+  const ref = useRef<HTMLButtonElement>(null);
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      setTheme(next);
+      window.dispatchEvent(new Event("risk-theme-change"));
+    };
+    try { localStorage.setItem("risk.theme", next); } catch { /* storage may be disabled */ }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const api = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const b = ref.current;
+    if (!reduced && api.startViewTransition && b) {
+      const r = b.getBoundingClientRect();
+      document.documentElement.style.setProperty("--theme-x", `${r.left + r.width / 2}px`);
+      document.documentElement.style.setProperty("--theme-y", `${r.top + r.height / 2}px`);
+      api.startViewTransition(apply);
+    } else apply();
+  };
+  const label = tr(theme === "dark" ? "Yorug‘ mavzuga o‘tish" : "Qorong‘i mavzuga o‘tish");
+  return (
+    <button ref={ref} type="button" onClick={toggle} aria-label={label} title={label}
+      className="glass-pill grid size-10 shrink-0 place-items-center text-accent transition-colors hover:text-ink">
+      <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        {theme === "dark"
+          ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>
+          : <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />}
+      </svg>
+    </button>
   );
 }
 
@@ -373,8 +404,9 @@ function TopBar() {
           <NavItems />
         </div>
         <SearchBox className="ml-auto hidden w-full max-w-[230px] min-[1440px]:block min-[1680px]:max-w-[380px]" />
-        <div className="ml-auto flex items-center gap-3 2xl:gap-5">
+        <div className="ml-auto flex items-center gap-2 2xl:gap-3">
           <RoleSwitcher />
+          <ThemeToggle />
           <LangSwitch />
         </div>
       </div>
@@ -383,8 +415,9 @@ function TopBar() {
         <div className="flex items-center gap-2">
           <Logo />
           <DemoPill />
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex min-w-0 items-center gap-1">
             <RoleSwitcher />
+            <ThemeToggle />
             <LangSwitch />
           </div>
         </div>
@@ -438,7 +471,7 @@ export function Layout() {
     if (!loc.hash) window.scrollTo(0, 0); // hash targets (e.g. /#malumot-oqimi) scroll themselves
   }, [loc.pathname, loc.hash]);
   return (
-    <div className="relative isolate flex min-h-dvh flex-col">
+    <div className="dark-app relative isolate flex min-h-dvh flex-col">
       <div className="bg-blobs" aria-hidden />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">
         {tr("Asosiy mazmunga o‘tish")}

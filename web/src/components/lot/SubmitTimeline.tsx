@@ -20,7 +20,7 @@ export function SubmitTimeline({ bids, letters, highlight }: { bids: Bid[]; lett
 
   let minI = 1;
   for (let i = 2; i < pts.length; i++) if (pts[i].m - pts[i - 1].m < pts[minI].m - pts[minI - 1].m) minI = i;
-  const color = highlight ? "#f04438" : "#1d5cff";
+  const color = highlight ? "#F61718" : "#4d8dff";
   const soft = highlight ? "#feeceb" : "#e7eeff";
   const ink = highlight ? "#b2392b" : "#1d47b8";
   const padX = Math.min(64, Math.max(44, width * 0.12));
@@ -87,7 +87,7 @@ export function SubmitTimeline({ bids, letters, highlight }: { bids: Bid[]; lett
                 <text x={cx} y={35} textAnchor="middle" fontSize="12" fill="#2b3a63" className="tabular">
                   {fmtTime(p.b.submitted_at)}
                 </text>
-                <circle cx={cx} cy={lineY} r="8" fill="#fff" stroke={near ? color : "#1d5cff"} strokeWidth="3" />
+                <circle cx={cx} cy={lineY} r="8" fill="#fff" stroke={near ? color : "#0b4aa8"} strokeWidth="3" />
                 <text x={cx} y={H - 6} textAnchor="middle" fontSize="11.5" fill="#5b6888" className="tabular">
                   {fmtDateDots(p.b.submitted_at)}
                 </text>

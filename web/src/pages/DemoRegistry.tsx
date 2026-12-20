@@ -20,8 +20,8 @@ const SAMPLE: Registry = {
 export default function DemoRegistry() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-4">
-      <GlassCard className="flex flex-wrap items-center gap-3 border-2 !border-[#f79009] px-5 py-4">
-        <span className="rounded-lg bg-[#f79009] px-3 py-1 font-display text-[18px] font-extrabold tracking-wide text-white">NAMUNA (to‘qima)</span>
+      <GlassCard className="flex flex-wrap items-center gap-3 border-2 !border-[#0b4aa8] px-5 py-4">
+        <span className="rounded-lg bg-[#0b4aa8] px-3 py-1 font-display text-[18px] font-extrabold tracking-wide text-white">NAMUNA (to‘qima)</span>
         <p className="text-[14.5px] text-ink-2">Bu sahifadagi firmalar va ma’lumotlar to‘qima. Komponent ko‘rinishini namoyish qilish uchun; real lot yoki firma bilan bog‘liq emas.</p>
       </GlassCard>
       <RegistryCompare registry={SAMPLE} mode="inspector" />

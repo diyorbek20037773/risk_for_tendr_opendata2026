@@ -39,9 +39,7 @@ import {
   IconDoc,
   IconExternal,
   IconLink,
-  IconPin,
   IconSearch,
-  IconShield,
   IconUsers,
   IconX,
 } from "../components/Icons";
@@ -52,9 +50,9 @@ const CUST_KEY = "risk.commission.customer";
 /* ---------------- static meta ---------------- */
 
 const LEVEL_META: Record<Level, { label: string; bg: string; ink: string; dot: string; bar: string }> = {
-  high: { label: "Yuqori xavf", bg: "#feeceb", ink: "#b42318", dot: "#f04438", bar: "#f04438" },
-  medium: { label: "O‘rta xavf", bg: "#fff4e0", ink: "#b54708", dot: "#f79009", bar: "#f79009" },
-  low: { label: "Past xavf", bg: "#e6f8ee", ink: "#067647", dot: "#12b76a", bar: "#12b76a" },
+  high: { label: "Yuqori xavf", bg: "var(--high-soft)", ink: "var(--high-ink)", dot: "var(--high)", bar: "var(--high)" },
+  medium: { label: "O‘rta xavf", bg: "var(--mid-soft)", ink: "var(--mid-ink)", dot: "var(--mid)", bar: "var(--risk-med-bar)" },
+  low: { label: "Past xavf", bg: "var(--low-soft)", ink: "var(--low-ink)", dot: "var(--low)", bar: "var(--low)" },
 };
 
 const ASPECTS: Aspect[] = ["requirements", "affiliation", "conflict"];
@@ -65,35 +63,14 @@ const ASPECT_META: Record<Aspect, { title: string; sub: string; icon: typeof Ico
 };
 
 const STATUS_META: Record<IndicatorStatus, { label: string; bg: string; ink: string }> = {
-  full: { label: "to‘liq", bg: "#e6f8ee", ink: "#067647" },
-  partial: { label: "qisman", bg: "#fff4e0", ink: "#b54708" },
-  integration: { label: "integratsiya", bg: "#eef3ff", ink: "#1d47b8" },
-  none: { label: "yo‘q", bg: "#eef1f7", ink: "#4b5878" },
-};
-
-const INTRO: Record<Role, string> = {
-  get agency() {
-    return tr("Agentlik vakolati doirasidagi lotlar: manfaatlar to‘qnashuvi, affillanganlik va korrupsiya xavfi belgilari. Har bir izoh agentlikning qaysi funksiyasiga taalluqli ekanini ko‘rsatadi.");
-  },
-  get inspector() {
-    return tr("Raqobat qo‘mitasi vakolati doirasidagi lotlar: VM-653 qarorining 25 indikatori bo‘yicha raqobatni cheklash belgilari. Har bir izohda qaysi band buzilgan bo‘lishi mumkinligi va nima uchunligi yozilgan.");
-  },
-  get commission() {
-    return tr("Tashkilotingiz nomidan qo‘yilgan lotlar uch jihat bo‘yicha: talablar raqobatni cheklamayaptimi, ishtirokchilar affillanganmi, manfaatlar to‘qnashuvi yoki tanish-bilishchilik bormi.");
-  },
+  full: { label: "to‘liq", bg: "var(--low-soft)", ink: "var(--low-ink)" },
+  partial: { label: "qisman", bg: "var(--mid-soft)", ink: "var(--mid-ink)" },
+  integration: { label: "integratsiya", bg: "var(--primary-soft)", ink: "var(--accent)" },
+  none: { label: "yo‘q", bg: "var(--surface-soft)", ink: "var(--muted)" },
 };
 
 /* ---------------- small pieces ---------------- */
 
-function LevelChip({ level }: { level: Level }) {
-  const m = LEVEL_META[level] ?? LEVEL_META.low;
-  return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-[5px] text-[12.5px] font-semibold leading-none" style={{ background: m.bg, color: m.ink }}>
-      <span className="size-1.5 rounded-full" style={{ background: m.dot }} aria-hidden />
-      {tr(m.label)}
-    </span>
-  );
-}
 
 function StatusChip({ status }: { status: IndicatorStatus }) {
   const m = STATUS_META[status];
@@ -354,6 +331,7 @@ function Cabinet({ role }: { role: Role }) {
           </div>
         </GlassCard>
       </div>
+      <p className="px-2 text-[11px] text-muted">{tr("Natijalar xavf signali, ayblov emas. Yakuniy qarorni inson qabul qiladi.")}</p>
     </div>
   );
 }
@@ -391,7 +369,7 @@ function TriageBar({
   const all = lv.high + lv.medium + lv.low;
   return (
     <section aria-label={tr("Xavf darajasi bo‘yicha saralash")}>
-      <div className="grid gap-3 sm:grid-cols-3" role="tablist">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3" role="tablist">
         {(["high", "medium", "low"] as Level[]).map((k) => {
           const m = LEVEL_META[k];
           const t = TRIAGE_META[k];
@@ -406,40 +384,34 @@ function TriageBar({
               aria-selected={on}
               disabled={n === 0}
               onClick={() => onPick(k)}
+              title={tr(t.hint)}
               className={cx(
-                "lift relative min-w-0 overflow-hidden rounded-[20px] border-2 bg-white/65 p-4 pl-5 text-left shadow-[inset_0_1px_0_#fff,0_14px_34px_-22px_rgba(16,36,94,0.3)] backdrop-blur-xl",
-                n === 0 ? "cursor-default opacity-50" : "hover:bg-white",
+                "lift relative min-w-0 overflow-hidden rounded-2xl border p-3 pl-4 text-left shadow-[0_14px_34px_-22px_var(--shadow)] backdrop-blur-xl sm:p-4 sm:pl-5",
+                on ? "border-[var(--accent)] bg-[var(--surface-hover)] ring-1 ring-[var(--accent)]" : "border-[var(--surface-border)] bg-[var(--surface)]",
+                n === 0 ? "cursor-default opacity-50" : !on && "hover:bg-[var(--surface-hover)]",
               )}
-              style={{ borderColor: on ? m.dot : "transparent" }}
             >
               <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: m.bar }} aria-hidden />
-              <span className="flex items-center gap-2 text-[13px] font-bold" style={{ color: m.ink }}>
+              <span className="flex items-center gap-1.5 text-[12px] font-bold sm:gap-2 sm:text-[13px]" style={{ color: m.ink }}>
                 <span className="size-2.5 rounded-full" style={{ background: m.dot }} aria-hidden />
                 {tr(t.title)}
-                <span className="font-semibold text-muted">· {tr(m.label)}</span>
+                <span className="sr-only">{tr(m.label)}</span>
               </span>
-              <span className="mt-1 block font-display text-[30px] font-extrabold leading-none tabular text-ink">{fmtInt(n)}</span>
-              <span className="mt-1.5 block text-[12.5px] leading-snug text-ink-2">{tr(t.hint)}</span>
-              {a > 0 && <span className="mt-1 block text-[12px] text-muted">{tr("shundan {n} tasi arxiv (12 oydan eski)", { n: fmtInt(a) })}</span>}
+              <span className="mt-1 block font-display text-[25px] font-bold leading-none tabular text-ink sm:text-[30px]">{fmtInt(n)}</span>
+              {a > 0 && <span className="mt-1 block text-[11px] text-muted" title={tr("shundan {n} tasi arxiv (12 oydan eski)", { n: fmtInt(a) })}>{tr("Arxiv {n}", { n: fmtInt(a) })}</span>}
             </button>
           );
         })}
       </div>
-      <p className="mt-2 text-[12.5px] text-muted">
+      <p className="mt-2 text-[11.5px] text-muted">
         {active === "all" ? (
-          <>
-            {tr("Barcha {n} ta lot rang tartibida ko‘rsatilmoqda.", { n: fmtInt(all) })}{" "}
-            <button type="button" onClick={() => onPick(lv.high ? "high" : lv.medium ? "medium" : "low")} className="font-semibold text-primary hover:underline">
-              {tr("Faqat bitta rangni ko‘rsatish")}
-            </button>
-          </>
+          <button type="button" onClick={() => onPick(lv.high ? "high" : lv.medium ? "medium" : "low")} className="font-semibold text-primary hover:underline">
+            {tr("Faqat bitta rangni ko‘rsatish")}
+          </button>
         ) : (
-          <>
-            {tr("Inspektor avval qizil, keyin sariq lotlarni ko‘radi; yashillar faqat kuzatuvda.")}{" "}
-            <button type="button" onClick={() => onPick("all")} className="font-semibold text-primary hover:underline">
-              {tr("Hammasini ko‘rsatish ({n})", { n: fmtInt(all) })}
-            </button>
-          </>
+          <button type="button" onClick={() => onPick("all")} className="font-semibold text-primary hover:underline">
+            {tr("Hammasini ko‘rsatish ({n})", { n: fmtInt(all) })}
+          </button>
         )}
       </p>
     </section>
@@ -449,153 +421,35 @@ function TriageBar({
 /* ---------------- header: body + legal basis ---------------- */
 
 function Header({ role, data, loading }: { role: Role; data: RoleLotsResponse | null; loading: boolean }) {
-  const body = data?.body;
+  const title = role === "agency" ? "Agentlik nazorati" : role === "commission" ? "Xarid komissiyasi" : "Raqobat qo\u02bbmitasi";
   return (
-    <GlassCard className="p-5 sm:p-7">
-      <p className="flex items-start gap-2 rounded-xl border border-[#fcd59b] bg-[#fff8ea] px-3 py-2 text-[13px] leading-snug text-[#7a4a06]">
-        <IconShield size={16} className="mt-0.5 shrink-0" />
-        <span lang={data?.disclaimer ? "uz" : undefined}>
-          {data?.disclaimer ? uz(data.disclaimer) : tr("Natijalar xavf signali, ayblov emas. Yakuniy qarorni inson qabul qiladi.")}
-        </span>
-      </p>
-      <p className="mt-4 inline-flex max-w-full items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-[12.5px] font-bold text-primary">
-        <IconBuilding size={15} className="shrink-0" /> <span className="truncate">{tr("Kabinet")} · {ROLE_LABEL[role]}</span>
-      </p>
+    <GlassCard className="p-4 sm:p-6">
       {loading ? (
-        <>
-          <div className="skeleton mt-3 h-9 w-full max-w-[520px]" />
-          <div className="skeleton mt-3 h-5 w-full max-w-[720px]" />
-          <div className="mt-4 flex flex-wrap gap-2">
-            <div className="skeleton h-8 w-48" />
-            <div className="skeleton h-8 w-40" />
-          </div>
-        </>
+        <div className="space-y-3">
+          <div className="skeleton h-7 w-56" />
+          <div className="skeleton h-4 w-full max-w-md" />
+        </div>
       ) : (
         <>
-          <h1 className="mt-3 font-display text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-ink [overflow-wrap:anywhere] sm:text-[32px]">
-            {body?.name ? <span lang="uz">{body.name}</span> : ROLE_LABEL[role]}
-          </h1>
-          <p className="mt-2 max-w-[80ch] text-[15px] leading-relaxed text-ink-2">{INTRO[role]}</p>
-          {body?.short && (
-            <p className="mt-1.5 max-w-[80ch] text-[14px] leading-relaxed text-muted" lang="uz">
-              {uz(body.short)}
-            </p>
-          )}
-          {body?.legal_basis && body.legal_basis.length > 0 && (
-            <div className="mt-4">
-              <h2 className="text-[12px] font-bold uppercase tracking-[0.06em] text-faint">{tr("Huquqiy asos")}</h2>
-              <ul className="mt-1.5 flex flex-wrap gap-2">
-                {body.legal_basis.map((b, i) => (
-                  <li key={`${b.title}-${i}`} className="min-w-0 max-w-full">
-                    <LegalChip title={b.title} number={b.number} date={b.date} url={b.url} verified={b.verified} />
-                  </li>
-                ))}
-              </ul>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[.14em] text-accent">{tr("Kabinet")} · {ROLE_LABEL[role]}</p>
+              <h1 className="mt-1 font-display text-[24px] font-bold leading-tight tracking-[-.02em] text-ink sm:text-[30px]">{tr(title)}</h1>
+              
             </div>
-          )}
-          {data?.data_as_of && <p className="mt-3 text-[12.5px] text-muted">{tr("Ma’lumot holati: {d}", { d: fmtDateDots(data.data_as_of) })}</p>}
+            {data?.data_as_of && <span className="text-[11.5px] text-muted">{tr("Ma’lumot holati: {d}", { d: fmtDateDots(data.data_as_of) })}</span>}
+          </div>
         </>
       )}
     </GlassCard>
   );
 }
 
-function LegalChip({ title, number, date, url, verified }: { title: string; number: string | null; date: string | null; url: string | null; verified: boolean }) {
-  const meta = [number ? `№ ${number}` : null, date ? fmtDateDots(date) : null].filter(Boolean).join(" · ");
-  const inner = (
-    <>
-      <IconDoc size={14} className="mt-[1px] shrink-0" />
-      <span className="min-w-0 [overflow-wrap:anywhere]" lang="uz">
-        <b className="font-semibold">{title}</b>
-        {meta && <span className="text-muted"> · {meta}</span>}
-      </span>
-      {url && <IconExternal size={13} className="mt-[2px] shrink-0" />}
-      {!verified && (
-        <span className="shrink-0 rounded-full bg-[#fff4e0] px-1.5 py-[1px] text-[11px] font-semibold text-[#b54708]" title={tr("Hujjat rekvizitlari hali rasmiy manbada tekshirilmagan")}>
-          {tr("tekshirilmagan")}
-        </span>
-      )}
-    </>
-  );
-  const cls = "inline-flex max-w-full items-start gap-1.5 rounded-xl border border-white bg-white/80 px-2.5 py-1.5 text-[12.5px] leading-snug text-ink-2";
-  return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={cx(cls, "hover:bg-white hover:text-ink")}>
-      {inner}
-    </a>
-  ) : (
-    <span className={cls}>{inner}</span>
-  );
-}
-
 /* ---------------- function tabs ---------------- */
 
 function FunctionTabs({ role, functions, loading, active, onPick }: { role: Role; functions: RoleFunction[] | null; loading: boolean; active: string; onPick: (id: string) => void }) {
-  if (loading)
-    return (
-      <div className="grid gap-3 md:grid-cols-3">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="skeleton h-[120px] !rounded-2xl" />
-        ))}
-      </div>
-    );
-  if (!functions || functions.length === 0) return null;
-  return (
-    <section aria-labelledby="fn-title">
-      <div className="mb-2 flex flex-wrap items-end justify-between gap-2 px-1">
-        <h2 id="fn-title" className="font-display text-[19px] font-bold text-ink">
-          {role === "commission" ? tr("Uch jihat") : tr("Vakolat va funksiyalar")}
-        </h2>
-        {active && (
-          <button type="button" onClick={() => onPick(active)} className="text-[13px] font-semibold text-primary hover:underline">
-            {tr("Hammasini ko‘rsatish")}
-          </button>
-        )}
-      </div>
-      <ul className={cx("grid gap-3", functions.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2")}>
-        {functions.map((f) => {
-          const on = f.id === active;
-          const Icon = role === "commission" && (ASPECTS as string[]).includes(f.id) ? ASPECT_META[f.id as Aspect].icon : IconShield;
-          return (
-            <li key={f.id} className="min-w-0">
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => onPick(f.id)}
-                className={cx(
-                  "flex h-full w-full min-w-0 flex-col rounded-2xl border p-4 text-left transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                  on ? "border-[#9fb9ff] bg-white shadow-[0_14px_30px_-20px_rgba(31,91,240,0.7)]" : "border-white bg-white/75 hover:bg-white",
-                )}
-              >
-                <span className="flex w-full items-start gap-3">
-                  <span className={cx("grid size-10 shrink-0 place-items-center rounded-xl", on ? "bg-primary text-white" : "bg-primary-soft text-primary")}>
-                    <Icon size={20} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display text-[16px] font-bold leading-snug text-ink [overflow-wrap:anywhere]" lang="uz">
-                      {f.title}
-                    </span>
-                    <span className="mt-0.5 block text-[12.5px] font-semibold text-primary">{tr("{n} ta lot", { n: fmtInt(f.n_lots ?? 0) })}</span>
-                  </span>
-                  {on && <IconCheck size={18} className="mt-1 shrink-0 text-primary" />}
-                </span>
-                {f.description && (
-                  <span className="mt-2 line-clamp-3 text-[13px] leading-snug text-ink-2 max-sm:hidden" lang="uz">
-                    {uz(f.description)}
-                  </span>
-                )}
-                {f.legal_ref && (
-                  <span className="mt-auto flex flex-wrap items-center gap-1.5 pt-2 text-[11.5px] text-muted" lang="uz">
-                    <span className="[overflow-wrap:anywhere]">§ {f.legal_ref}</span>
-                    {!f.verified && <span className="rounded-full bg-[#fff4e0] px-1.5 py-[1px] font-semibold text-[#b54708]">{tr("tekshirilmagan")}</span>}
-                  </span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
+  if (loading || !functions?.length) return null;
+  return <label className="glass-pill inline-flex h-9 max-w-full items-center gap-2 px-3 text-[12px] font-semibold text-ink-2"><span className="sr-only">{tr(role === "commission" ? "Uch jihat" : "Funksiya filtri")}</span><span>{tr("Funksiya")}</span><select value={active} onChange={(e) => onPick(e.target.value)} className="min-w-0 max-w-[190px] bg-transparent text-[12px] font-semibold text-ink outline-none"><option value="">{tr("Hammasi")}</option>{functions.map((f) => <option key={f.id} value={f.id}>{f.title}</option>)}</select></label>;
 }
 
 /* ---------------- filters ---------------- */
@@ -845,7 +699,7 @@ function CustomerPicker({ onPick, onCancel }: { onPick: (c: CustomerOption) => v
 
 function IndicatorPanel({ selected, onPick }: { selected: number | null; onPick: (n: number | null) => void }) {
   const { data, loading, error, reload } = useAsync(getVm653Indicators, []);
-  const [open, setOpen] = useState(() => (typeof window !== "undefined" ? !!window.matchMedia?.("(min-width: 1280px)").matches : true));
+  const [open, setOpen] = useState(false);
   const rows = useMemo(() => (data ?? []).map((r) => ({ ...r, st: indicatorStatus(r.status) })).sort((a, b) => a.n - b.n), [data]);
   const counts = useMemo(() => {
     const m = new Map<IndicatorStatus, number>();
@@ -929,99 +783,31 @@ function findingLabel(f: RoleFinding, who: Who): string {
 }
 
 function LotCard({ item, who }: { item: RoleItem; who: Who }) {
-  useMask(); // re-render on demo-mask toggle
+  useMask();
   const m = LEVEL_META[item.level] ?? LEVEL_META.low;
-  const showScore = who !== "commission" && item.score !== null && item.score !== undefined;
   const winner = item.winner ? maskName(clean(item.winner)) : null;
   const reserve = item.reserve ? maskName(clean(item.reserve)) : null;
-  return (
-    <li className="relative min-w-0 overflow-hidden rounded-[20px] border border-white/85 bg-white/75 p-4 pl-5 shadow-[inset_0_1px_0_#fff,0_14px_34px_-24px_rgba(16,36,94,0.3)]">
-      <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: m.bar }} aria-hidden />
-      <div className="flex flex-wrap items-center gap-2">
-        <LevelChip level={item.level} />
-        {showScore && (
-          <span className="rounded-full bg-[#eef2fb] px-2 py-[4px] text-[12px] font-bold tabular text-ink-2" title={tr("Xavf bali (faqat tartiblash uchun)")}>
-            {tr("{n} ball", { n: Math.round(item.score ?? 0) })}
-          </span>
-        )}
-        <span className="text-[12.5px] text-muted tabular">Lot {item.lot_id}</span>
-        {item.protocol_date && <span className="text-[12.5px] text-muted tabular">· {fmtDateDots(item.protocol_date)}</span>}
-        {item.archive && (
-          <span
-            className="rounded-full bg-[#eef1f7] px-2 py-[3px] text-[11.5px] font-semibold text-[#4b5878]"
-            title={tr("12 oydan eski lot: shartnoma allaqachon bajarilgan bo‘lishi mumkin. O‘z rangi ichida oxirida turadi.")}
-          >
-            {tr("Arxiv")}
-          </span>
-        )}
+  const title = clean(item.title) || `Lot ${item.lot_id}`;
+  const meta = [clean(item.customer), item.region_name, item.protocol_date ? fmtDateDots(item.protocol_date) : null].filter(Boolean).join(" · ");
+  return <li className="relative min-w-0 overflow-hidden rounded-2xl border border-line bg-surface px-3 py-2.5 pl-4 shadow-[0_8px_20px_-16px_var(--shadow)]">
+    <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: m.bar }} aria-hidden />
+    <Link to={`/lot/${encodeURIComponent(item.lot_id)}`} className="grid grid-cols-[36px_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-0.5" aria-label={title}>
+      <span className="row-span-2 grid size-9 place-items-center rounded-full text-[13px] font-extrabold tabular" style={{ background: m.bg, color: m.ink }}>{item.score != null ? Math.round(item.score) : "—"}</span>
+      <span className="min-w-0 truncate font-display text-[14px] font-bold leading-tight text-ink" title={title} lang="uz">{title}</span>
+      <span className="row-span-2 text-right text-[12px] font-bold tabular text-ink">{item.amount_som ? fmtSom(item.amount_som) : "—"}</span>
+      <span className="min-w-0 truncate text-[11.5px] text-muted" title={meta}>{meta || `Lot ${item.lot_id}`}</span>
+    </Link>
+    <details className="ml-[46px] mt-1.5 border-t border-line pt-1.5">
+      <summary className="w-fit cursor-pointer text-[11.5px] font-semibold text-primary">{tr("Batafsil")} ↓</summary>
+      <div className="mt-2">
+        {(winner || reserve) && <p className="mb-2 flex flex-wrap gap-x-3 text-[12px] text-ink-2">{winner && <span><span className="text-muted">{tr("G‘olib")}:</span> <b className="text-ink">{winner}</b></span>}{reserve && <span><span className="text-muted">{tr("2-o‘rin")}:</span> <b className="text-ink">{reserve}</b></span>}</p>}
+        {item.findings?.length > 0 && <div className="mb-2 flex flex-wrap gap-1">{item.findings.slice(0, 3).map((f, i) => <span key={f.code + i} className="rounded-full border border-line bg-primary-soft px-2 py-0.5 text-[10.5px] font-medium text-ink-2" title={f.explanation ? uz(f.explanation) : undefined}>{findingLabel(f, who)}</span>)}</div>}
+        {who === "commission" ? <AspectFindings findings={item.findings} urgent={item.level === "high"} /> : <FindingList findings={item.findings} who={who} urgent={item.level === "high"} />}
+        {item.etender_url && <a href={item.etender_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex text-[12px] font-semibold text-accent">etender.uzex.uz <IconExternal size={13} className="ml-1" /></a>}
+        <Link to={`/lot/${encodeURIComponent(item.lot_id)}`} className="pill-active mt-2 inline-flex h-8 items-center gap-1 rounded-full px-3 text-[11.5px] font-semibold">{tr("Lot sahifasi")} <IconArrowRight size={13} /></Link>
       </div>
-
-      <h3 className="mt-2 font-display text-[16.5px] font-bold leading-snug text-ink [overflow-wrap:anywhere]" lang="uz">
-        <Link to={`/lot/${encodeURIComponent(item.lot_id)}`} className="hover:text-primary hover:underline">
-          {clean(item.title) || `Lot ${item.lot_id}`}
-        </Link>
-      </h3>
-      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-ink-2">
-        {item.customer && (
-          <span className="inline-flex min-w-0 items-start gap-1">
-            <IconBuilding size={14} className="mt-[2px] shrink-0 text-muted" />
-            <span className="line-clamp-2 [overflow-wrap:anywhere]" lang="uz">
-              {clean(item.customer)}
-            </span>
-          </span>
-        )}
-        {item.region_name && (
-          <span className="inline-flex items-center gap-1">
-            <IconPin size={14} className="shrink-0 text-muted" />
-            <span lang="uz">{item.region_name}</span>
-          </span>
-        )}
-      </p>
-      <p className="mt-1 text-[13px] text-muted">
-        <b className="font-bold tabular text-ink">{item.amount_som ? fmtSom(item.amount_som) : "—"}</b>
-        {item.n_participants ? <> · {tr("{n} ta ishtirokchi", { n: item.n_participants })}</> : null}
-      </p>
-      {(winner || reserve) && (
-        <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[13px] text-ink-2">
-          {winner && (
-            <span className="min-w-0 [overflow-wrap:anywhere]">
-              <span className="text-muted">{tr("G‘olib")}:</span> <b className="font-semibold text-ink">{winner}</b>
-            </span>
-          )}
-          {reserve && (
-            <span className="min-w-0 [overflow-wrap:anywhere]">
-              <span className="text-muted">{tr("2-o‘rin")}:</span> <b className="font-semibold text-ink">{reserve}</b>
-            </span>
-          )}
-        </p>
-      )}
-
-      <div className="mt-3">{who === "commission" ? (
-          <AspectFindings findings={item.findings} urgent={item.level === "high"} />
-        ) : (
-          <FindingList findings={item.findings} who={who} urgent={item.level === "high"} />
-        )}</div>
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Link
-          to={`/lot/${encodeURIComponent(item.lot_id)}`}
-          className="pill-active inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold hover:bg-primary-600"
-        >
-          {tr("Lot sahifasi")} <IconArrowRight size={15} />
-        </Link>
-        {item.etender_url && (
-          <a
-            href={item.etender_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-tile inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold text-primary hover:bg-white"
-          >
-            etender.uzex.uz <IconExternal size={14} />
-          </a>
-        )}
-      </div>
-    </li>
-  );
+    </details>
+  </li>;
 }
 
 function FindingList({ findings, who, urgent }: { findings: RoleFinding[]; who: Who; urgent: boolean }) {

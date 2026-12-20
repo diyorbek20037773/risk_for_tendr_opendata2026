@@ -63,7 +63,7 @@ export function QueuePulses({
         const open = !p.status || p.status === "open";
         const s = Math.max(0.8, k);
         const r = (3.3 + Math.min(1, (p.score ?? 0) / 60) * 1.8) * s;
-        const color = p.from_commission ? "#2f6bff" : !open ? "#8a96b3" : p.source === "agent" ? "#7c5cf0" : "#ef5d4c";
+        const color = p.from_commission ? "#0b4aa8" : !open ? "#8a96b3" : p.source === "agent" ? "#7c5cf0" : "#ef5d4c";
         const hot = hover === p.lot_id;
         return (
           <g

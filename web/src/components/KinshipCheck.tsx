@@ -18,7 +18,7 @@ const SAMPLE_B = [
 
 const LEVEL: Record<KinLevel, { label: string; cls: string }> = {
   high: { label: "Yuqori ehtimol", cls: "bg-coral/15 text-coral" },
-  medium: { label: "O‘rta ehtimol", cls: "bg-amber-100 text-amber-700" },
+  medium: { label: "O‘rta ehtimol", cls: "bg-risk-mid-soft text-risk-mid-ink" },
   low: { label: "Past ehtimol", cls: "bg-slate-100 text-slate-600" },
 };
 

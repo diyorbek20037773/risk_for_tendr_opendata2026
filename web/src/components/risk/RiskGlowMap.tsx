@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { geoMercator, geoPath, type GeoStream, type GeoStreamWrapper } from "d3-geo";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import type { Arc, RegionStat } from "../../types";
-import { trafficColor as mapColor, trafficWall as wallColor } from "../../lib/risk";
+import { mapColor, wallColor, useThemeTick } from "../../lib/risk";
 import { BAND_META, pointsBand } from "../PointsPill";
 import { regionMeta } from "../../lib/regions";
 import { fmtInt, fmtPct, fmtSom } from "../../lib/format";
@@ -93,6 +93,7 @@ export function RiskGlowMap({
   onPick: (id: string) => void;
   onRegion: (code: string) => void;
 }) {
+  useThemeTick();
   const [wrapRef, width] = useElementWidth<HTMLDivElement>();
   const [geo, setGeo] = useState<FC | null>(null);
   const [geoErr, setGeoErr] = useState(false);
@@ -263,8 +264,8 @@ export function RiskGlowMap({
               ))}
             </clipPath>
             <linearGradient id={P("sheen")} x1="0" y1="0" x2="0.35" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-              <stop offset=".45" stopColor="#fff" stopOpacity=".12" />
+              <stop offset="0" stopColor="#fff" stopOpacity=".16" />
+              <stop offset=".45" stopColor="#fff" stopOpacity=".04" />
               <stop offset="1" stopColor="#2a3f7a" stopOpacity=".08" />
             </linearGradient>
             <filter id={P("shadow")} x="-10%" y="-10%" width="120%" height="140%">
@@ -277,9 +278,9 @@ export function RiskGlowMap({
               <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#1d2f6b" floodOpacity=".28" />
             </filter>
             <radialGradient id={P("base")} cx="50%" cy="50%" r="50%">
-              <stop offset="0" stopColor="#ffffff" stopOpacity=".95" />
-              <stop offset=".55" stopColor="#e9f0ff" stopOpacity=".55" />
-              <stop offset="1" stopColor="#e9f0ff" stopOpacity="0" />
+              <stop offset="0" stopColor="#4d8dff" stopOpacity=".16" />
+              <stop offset=".6" stopColor="#4d8dff" stopOpacity=".06" />
+              <stop offset="1" stopColor="#4d8dff" stopOpacity="0" />
             </radialGradient>
           </defs>
           <ellipse cx={width / 2} cy={height * 0.6} rx={width * 0.5} ry={height * 0.42} fill={`url(#${P("base")})`} pointerEvents="none" />
@@ -291,14 +292,14 @@ export function RiskGlowMap({
           </g>
           <g transform={`translate(0 ${depth + (compact ? 6 : 16)})`} opacity=".42" filter={`url(#${P("shadow")})`} pointerEvents="none">
             {geom.feats.map((f) => (
-              <use key={f.code} href={`#${P(f.code)}`} fill="#6d83c4" />
+              <use key={f.code} href={`#${P(f.code)}`} fill="#031a45" />
             ))}
           </g>
           {Array.from({ length: depth }, (_, li) => depth - li).map((dy) => (
             <g key={dy} transform={`translate(0 ${dy})`} pointerEvents="none">
               {geom.feats.map((f) => {
                 const t = tOf(f.code);
-                return <use key={f.code} href={`#${P(f.code)}`} fill={t < 0 ? "#b9c6dc" : wallColor(t)} />;
+                return <use key={f.code} href={`#${P(f.code)}`} fill={t < 0 ? "var(--map-neutral)" : wallColor(t)} />;
               })}
             </g>
           ))}
@@ -311,8 +312,8 @@ export function RiskGlowMap({
                   key={f.code}
                   href={`#${P(f.code)}`}
                   className="map-region cursor-pointer"
-                  fill={t < 0 ? "#dfe6f2" : mapColor(t)}
-                  stroke="#fff"
+                  fill={t < 0 ? "var(--map-neutral)" : mapColor(t)}
+                  stroke="rgba(255,255,255,.5)"
                   strokeOpacity=".95"
                   strokeWidth={compact ? 0.9 : 1.4}
                   strokeLinejoin="round"
@@ -335,7 +336,7 @@ export function RiskGlowMap({
           <rect x="0" y="0" width={width} height={height} fill={`url(#${P("sheen")})`} clipPath={`url(#${P("land")})`} pointerEvents="none" />
           {liftFeat && (
             <g pointerEvents="none" transform="translate(0 -4)" filter={`url(#${P("lift")})`}>
-              <use href={`#${P(liftFeat.code)}`} fill={tOf(liftFeat.code) < 0 ? "#e8eef8" : mapColor(tOf(liftFeat.code))} stroke="#fff" strokeWidth="2.4" />
+              <use href={`#${P(liftFeat.code)}`} fill={tOf(liftFeat.code) < 0 ? "var(--map-neutral)" : mapColor(tOf(liftFeat.code))} stroke="#fff" strokeWidth="2.4" />
               <use href={`#${P(liftFeat.code)}`} fill="#fff" fillOpacity=".16" />
             </g>
           )}
@@ -472,13 +473,13 @@ export function RiskGlowMap({
               const h = (label ? (compact ? 28 : 36) : 18) * s1;
               return (
                 <g key={f.code} transform={`translate(${(x + (f.code === "UZ-TO" ? 30 * Math.max(0.8, k) : 0)).toFixed(1)} ${(cy - (f.code === "UZ-TO" ? 14 * Math.max(0.8, k) : 0)).toFixed(1)})`}>
-                  <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={9 * s1} fill="#fff" fillOpacity=".88" stroke="#d9e2f2" strokeWidth={0.8} />
+                  <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={9 * s1} fill="var(--map-label)" fillOpacity=".96" stroke="var(--surface-border)" strokeWidth={0.8} />
                   {label && (
-                    <text y={(n ? -3 : 4) * s1} textAnchor="middle" fontSize={fs} fontWeight={700} fill="#0f1e45" style={{ fontFamily: "var(--font-display)" }}>
+                    <text y={(n ? -3 : 4) * s1} textAnchor="middle" fontSize={fs} fontWeight={700} fill="var(--map-label-ink)" style={{ fontFamily: "var(--font-display)" }}>
                       {label}
                     </text>
                   )}
-                  <text y={(label ? 12 : 4.5) * s1} textAnchor="middle" fontSize={(compact ? 11 : 14) * s1} fontWeight={800} fill={n ? "#0f1e45" : "#9aa6c2"} style={{ fontFamily: "var(--font-display)" }}>
+                  <text y={(label ? 12 : 4.5) * s1} textAnchor="middle" fontSize={(compact ? 11 : 14) * s1} fontWeight={800} fill={n ? "var(--map-label-ink)" : "var(--muted)"} style={{ fontFamily: "var(--font-display)" }}>
                     {n}
                   </text>
                 </g>

@@ -92,7 +92,7 @@ export function FamilyTiles({ d, families, neutral, onPick }: { d: LotDetail; fa
           >
             <span
               className="grid size-10 shrink-0 place-items-center self-start rounded-2xl border border-white shadow-[0_8px_18px_-10px_rgba(31,90,224,0.4),inset_0_1px_0_#fff] sm:size-12 sm:self-center"
-              style={{ color: needsLink ? "#8a95b0" : neutral ? "#1d5cff" : meta.color, background: `linear-gradient(150deg, #fff, ${needsLink ? "#eef1f7" : meta.soft})` }}
+              style={{ color: needsLink ? "#8a95b0" : neutral ? "#0b4aa8" : meta.color, background: `linear-gradient(150deg, #fff, ${needsLink ? "#eef1f7" : meta.soft})` }}
             >
               <FamilyGlyph family={f} size={24} />
             </span>
@@ -129,7 +129,7 @@ export function SignalDetails({ d, families, open, setOpen, inspector, hideText 
         return (
           <section key={f} id={`sig-${f}`} className="glass scroll-mt-24 overflow-hidden !rounded-[18px]">
             <button type="button" aria-expanded={isOpen} onClick={() => setOpen(f, !isOpen)} className="flex w-full items-center gap-3 px-4 py-3 text-left sm:px-5">
-              <span style={{ color: inspector ? meta.color : "#1d5cff" }}>
+              <span style={{ color: inspector ? meta.color : "#0b4aa8" }}>
                 <FamilyGlyph family={f} size={18} />
               </span>
               <span className="font-display text-[15.5px] font-bold text-ink">{meta.label}</span>
@@ -233,7 +233,7 @@ export function PairFacts({ pair, letters, reserveStat, inspector }: { pair: Pai
                 key={`${h.lot_id}-${i}`}
                 title={`${h.date ? fmtDateDots(h.date) + " · " : ""}${lostHere ? `${label(lose)} yutqazgan` : `${label(lose)} yutgan`}`}
                 className="size-6 rounded-[7px] border-2 border-white shadow-sm"
-                style={{ background: lostHere ? (inspector ? "#f04438" : "#5b8cff") : "#dfe6f2" }}
+                style={{ background: lostHere ? (inspector ? "#F61718" : "#5b8cff") : "var(--map-neutral)" }}
               />
             );
           })}

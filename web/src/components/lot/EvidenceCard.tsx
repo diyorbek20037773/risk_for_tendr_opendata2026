@@ -70,7 +70,7 @@ export function PointsBadge({ total }: { total: number }) {
   return (
     <div
       className="flex shrink-0 items-center gap-2.5 rounded-2xl border bg-white/90 py-2 pl-3 pr-3.5"
-      style={{ borderColor: m?.ring ?? "#e1e7f2", boxShadow: m ? `0 10px 24px -16px ${m.dot}` : undefined }}
+      style={{ borderColor: m?.ring ?? "var(--line)", boxShadow: m ? `0 10px 24px -16px ${m.dot}` : undefined }}
       role="img"
       aria-label={`${total} ball${m ? `, ${tr(m.label)}` : ""}`}
     >
@@ -299,7 +299,7 @@ export function EvidenceCard({ d, letters }: { d: LotDetail; letters: Map<string
       {/* total */}
       <div
         className="mt-3 flex flex-col gap-1 rounded-2xl px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-        style={{ background: m ? m.bg : "#f1f4fa", boxShadow: m ? `inset 0 0 0 1px ${m.ring}` : "inset 0 0 0 1px #e1e7f2" }}
+        style={{ background: m ? m.bg : "var(--surface-soft)", boxShadow: m ? `inset 0 0 0 1px ${m.ring}` : "inset 0 0 0 1px var(--line)" }}
       >
         <p className="font-display text-[17px] font-extrabold text-ink sm:text-[18px]">
           {tr("Jami")}: <span className="tabular">{p.total}</span> {tr("ball")} →{" "}
@@ -315,9 +315,7 @@ export function EvidenceCard({ d, letters }: { d: LotDetail; letters: Map<string
             <p className="min-w-0 text-[14px] leading-snug text-ink-2">
               <b className="text-ink">{tr("Keyingi qadam:")}</b> {tr(p.next_step.text)}
             </p>
-          ) : (
-            <span />
-          )}
+          ) : null}
           {p.net_pair && (
             <Link
               to={withFrom(p.net_pair.url, d.lot_id)}

@@ -566,7 +566,8 @@ function PairPanel({
     [st.state, netA, netB],
   );
   const link = src.data;
-  const facts = st.state === "mos" ? regFacts({ fields: st.fields, cross_dir: link?.cross_dir ?? null }, link && String(link.source) === netB ? b?.letter ?? "B" : a?.letter ?? "A", link && String(link.source) === netB ? a?.letter ?? "A" : b?.letter ?? "B") : [];
+  const sourceIsB = !!link && String(link.source) === netB;
+  const facts = st.state === "mos" && link ? regFacts({ fields: st.fields, cross_dir: link.cross_dir ?? null }, sourceIsB ? (b?.letter ?? "B") : (a?.letter ?? "A"), sourceIsB ? (a?.letter ?? "A") : (b?.letter ?? "B")) : [];
   return (
     <GlassCard className="min-w-0 p-5" aria-label={tr("Tanlangan juftlik")}>
       <div className="flex items-start justify-between gap-3">

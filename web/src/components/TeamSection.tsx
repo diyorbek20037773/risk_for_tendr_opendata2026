@@ -36,7 +36,7 @@ const MEMBERS: Member[] = [
     photo: "/team/diyorbek.jpg",
     initials: "DI",
     linkedin: "https://www.linkedin.com/in/diyorbek-ibragimov-757830338/",
-    tint: "#1d5cff",
+    tint: "#0b4aa8",
   },
   {
     name: "Musayev Eldor",
@@ -45,7 +45,7 @@ const MEMBERS: Member[] = [
     photo: "/team/eldor.jpg",
     initials: "EM",
     linkedin: "https://www.linkedin.com/in/eldor-musayev-366884331/",
-    tint: "#12b76a",
+    tint: "var(--risk-low)",
   },
 ];
 

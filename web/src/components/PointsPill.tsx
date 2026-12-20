@@ -14,9 +14,9 @@ export function pointsBand(total: number | null | undefined): PointsBand {
 }
 
 export const BAND_META: Record<"review" | "queue" | "watch", { label: string; bg: string; ink: string; dot: string; ring: string }> = {
-  review: { label: "Ko‘rish kerak", bg: "#feeceb", ink: "#b42318", dot: "#f04438", ring: "#fbbab4" },
-  queue: { label: "Navbatda", bg: "#fff4e0", ink: "#b54708", dot: "#f79009", ring: "#fcd59b" },
-  watch: { label: "Kuzatuv", bg: "#e6f8ee", ink: "#067647", dot: "#12b76a", ring: "#a6e7c3" },
+  review: { label: "Ko‘rish kerak", bg: "var(--risk-high-soft)", ink: "var(--risk-high-ink)", dot: "#F61718", ring: "color-mix(in srgb, #F61718 45%, transparent)" },
+  queue: { label: "Navbatda", bg: "var(--risk-med-soft)", ink: "var(--risk-med-ink)", dot: "#F7F700", ring: "color-mix(in srgb, #E6D800 60%, transparent)" },
+  watch: { label: "Kuzatuv", bg: "var(--risk-low-soft)", ink: "var(--risk-low-ink)", dot: "#22C55E", ring: "color-mix(in srgb, #22C55E 45%, transparent)" },
 };
 
 /** "Ko‘rish kerak · 90 ball" (band first) — compact pill for lists (risk cards, queue rows). */
@@ -31,7 +31,7 @@ export function PointsPill({ total, className, size = "md" }: { total: number | 
         size === "sm" ? "px-2 py-[4px] text-[11.5px]" : "px-2.5 py-[5px] text-[12.5px]",
         className,
       )}
-      style={m ? { background: m.bg, color: m.ink, boxShadow: `inset 0 0 0 1px ${m.ring}` } : { background: "#eef1f7", color: "#5b6785" }}
+      style={m ? { background: m.bg, color: m.ink, boxShadow: `inset 0 0 0 1px ${m.ring}` } : { background: "var(--surface-soft)", color: "var(--muted)" }}
       title={tr("Ochiq ball: g‘olib va 2-o‘rindagi firma juftligi bo‘yicha (maks. 100)")}
     >
       {m && <span className="size-1.5 rounded-full" style={{ background: m.dot }} aria-hidden />}
@@ -56,7 +56,7 @@ export function PointsStack({ total }: { total: number | null | undefined }) {
   return (
     <span
       className="flex w-[74px] flex-col items-center rounded-2xl px-1 py-1.5 text-center leading-none"
-      style={m ? { background: m.bg, color: m.ink, boxShadow: `inset 0 0 0 1px ${m.ring}` } : { background: "#eef1f7", color: "#5b6785" }}
+      style={m ? { background: m.bg, color: m.ink, boxShadow: `inset 0 0 0 1px ${m.ring}` } : { background: "var(--surface-soft)", color: "var(--muted)" }}
       aria-label={`${m ? `${tr(m.label)} · ` : ""}${total} ball`}
     >
       {m && <span className="mb-1 text-[10.5px] font-bold leading-tight">{tr(m.label)}</span>}

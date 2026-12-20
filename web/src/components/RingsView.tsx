@@ -80,7 +80,7 @@ function MiniRing({ ids, edges }: { ids: string[]; edges: { from: string; to: st
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tr("Sxema: harflar — firmalar, strelka — lot kimdan kimga o‘tgan")} className="mx-auto shrink-0">
       <defs>
         <marker id="rv-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0,0 L10,5 L0,10 Z" fill="#2f6bff" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="#0b4aa8" />
         </marker>
       </defs>
       {arcs.map((e, i) => {
@@ -97,7 +97,7 @@ function MiniRing({ ids, edges }: { ids: string[]; edges: { from: string; to: st
             key={i}
             d={`M${p[0] + (dx / l) * 13},${p[1] + (dy / l) * 13} Q${mx},${my} ${q[0] - (dx / l) * 14},${q[1] - (dy / l) * 14}`}
             fill="none"
-            stroke="#2f6bff"
+            stroke="#0b4aa8"
             strokeWidth={Math.min(3.4, 1.4 + e.lots * 0.3)}
             markerEnd="url(#rv-arrow)"
             opacity=".85"
@@ -253,7 +253,7 @@ export function RingsView({ selected, onSelect, onShowInGraph }: { selected: str
           </p>
           <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5">
             {[["", tr("Hammasi"), data?.length ?? 0] as const, ...kinds.map(([k, n]) => [k, KIND_LABEL[k] ?? k, n] as const)].map(([k, label, n]) => {
-              const I = k ? KIND_ICON[k] ?? IconUsers : null;
+              const I = k ? KIND_ICON[k] : null;
               const on = kind === k;
               return (
                 <button
@@ -350,7 +350,7 @@ function RingRow({ g, info, on, onClick }: { g: GroupSummary; info?: RingInfo; o
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-1 font-display text-[14.5px] font-bold text-ink tabular">
-          <IconCoins size={15} className="text-amber" /> {fmtSom(g.amount_som)}
+          <IconCoins size={15} className="text-risk-mid-ink" /> {fmtSom(g.amount_som)}
         </span>
       </button>
     </li>

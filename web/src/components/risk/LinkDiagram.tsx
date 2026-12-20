@@ -113,7 +113,7 @@ export function LinkDiagram({ d, winnerName, reserveName, customer }: { d: RiskD
             />
           ))}
       </svg>
-      <div className="rk-pop mx-auto w-full max-w-[340px] rounded-[16px] bg-ink px-4 py-2.5 text-center text-white shadow-[0_14px_30px_-16px_rgba(19,35,75,0.9)]" style={{ animationDelay: `${lineDelay + 300}ms` }}>
+      <div className="rk-pop mx-auto w-full max-w-[340px] rounded-[16px] bg-primary px-4 py-2.5 text-center text-white shadow-[0_14px_30px_-16px_rgba(19,35,75,0.9)]" style={{ animationDelay: `${lineDelay + 300}ms` }}>
         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-white/60">
           {tr("Lot")} №{d.trade_id ?? d.lot_id}
         </div>

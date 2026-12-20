@@ -12,7 +12,7 @@ export type ColorMode = "cluster" | "risk";
 /** Three signal levels used across the app (red / amber / green). Derived only from real node fields:
  *  qizil = risk_level "qizil"; sariq = has high-signal lots but below the node threshold; yashil = no high-signal lots. */
 export type Sig3 = "qizil" | "sariq" | "yashil";
-export const SIG3_COLOR: Record<Sig3, string> = { qizil: "#f04438", sariq: "#f79009", yashil: "#12b76a" };
+export const SIG3_COLOR: Record<Sig3, string> = { qizil: "#F61718", sariq: "#F7F700", yashil: "#22C55E" };
 export function sig3(n: { risk_level?: string | null; red_lots?: number | null }): Sig3 {
   if (n.risk_level === "qizil") return "qizil";
   return (n.red_lots ?? 0) > 0 ? "sariq" : "yashil";
@@ -212,19 +212,19 @@ export async function netGet<T>(path: string): Promise<T> {
 }
 
 export const NET_COLORS = {
-  ink: "#13234b",
-  muted: "#4b5878",
-  faint: "#75819f",
-  primary: "#1d5cff",
-  red: "#f04438",
-  registry: "#5b21b6",
-  cobid: "#75819f",
-  handoff: "#1d5cff",
-  green: "#12b76a",
-  bg: "rgba(247,249,254,0.55)",
-  labelBg: "rgba(255,255,255,0.88)",
-  edge: "rgba(117,129,159,0.45)",
-  clusters: ["#2f6bff", "#8b5cf6", "#1fae74", "#f2a52a", "#0ea5c6", "#e8618c", "#5b6ee1", "#b7791f", "#14b8a6", "#7c8aa5"],
+  get ink() { return getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#eaf0ff"; },
+  get muted() { return getComputedStyle(document.documentElement).getPropertyValue("--muted").trim() || "#a6b3cf"; },
+  get faint() { return getComputedStyle(document.documentElement).getPropertyValue("--faint").trim() || "#8a97b5"; },
+  primary: "#4d8dff",
+  red: "#F61718",
+  registry: "#b18aff",
+  cobid: "#95a6c4",
+  handoff: "#4d8dff",
+  green: "#39d98a",
+  get bg() { return getComputedStyle(document.documentElement).getPropertyValue("--surface-soft").trim() || "rgba(255,255,255,0.05)"; },
+  get labelBg() { return getComputedStyle(document.documentElement).getPropertyValue("--surface-strong").trim() || "rgba(10,25,53,0.94)"; },
+  get edge() { return getComputedStyle(document.documentElement).getPropertyValue("--line").trim() || "rgba(170,195,235,0.22)"; },
+  clusters: ["#4d8dff", "#b18aff", "#39d98a", "#ffb020", "#32c5e8", "#ff7897", "#7d92ff", "#e68d41", "#42d4bd", "#a6b3cf"],
 };
 
 export const EDGE_LABEL: Record<NetEdgeKind, string> = {
@@ -391,6 +391,12 @@ export default function NetCanvas({
   const fgRef = useRef<ForceGraphMethods<N, L> | undefined>(undefined);
   const { ref, w, h } = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<string | null>(null);
+  const [, setThemeTick] = useState(0);
+  useEffect(() => {
+    const refresh = () => setThemeTick((n) => n + 1);
+    window.addEventListener("risk-theme-change", refresh);
+    return () => window.removeEventListener("risk-theme-change", refresh);
+  }, []);
 
   const graphData = useMemo(() => {
     if (rich && pair && data.nodes.some((n) => n.id === pair[0]) && data.nodes.some((n) => n.id === pair[1])) {
@@ -547,12 +553,12 @@ export default function NetCanvas({
         }
         placed.push(box);
         roundRect(ctx, box[0], box[1], w, h, Math.min(h / 2, 6 / scale));
-        ctx.fillStyle = strong ? "rgba(255,255,255,0.97)" : "rgba(255,255,255,0.86)";
+        ctx.fillStyle = strong ? "rgba(18,35,62,0.98)" : "rgba(13,27,49,0.94)";
         ctx.fill();
         ctx.lineWidth = 1 / scale;
-        ctx.strokeStyle = strong ? withAlpha(NET_COLORS.primary, 0.35) : "rgba(19,35,75,0.08)";
+        ctx.strokeStyle = strong ? withAlpha(NET_COLORS.primary, 0.55) : "rgba(151,181,229,0.22)";
         ctx.stroke();
-        ctx.fillStyle = strong ? NET_COLORS.ink : "#2b3a63";
+        ctx.fillStyle = strong ? NET_COLORS.ink : "#d8e4fa";
         ctx.fillText(label, box[0] + px, box[1] + py + 0.5 / scale);
       }
       ctx.restore();
@@ -656,7 +662,7 @@ export default function NetCanvas({
         ctx.stroke();
       }
       ctx.save();
-      ctx.shadowColor = reg ? "rgba(91,33,182,0.28)" : "rgba(29,92,255,0.22)";
+      ctx.shadowColor = reg ? "rgba(177,138,255,0.42)" : "rgba(77,141,255,0.38)";
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 3;
       if (n.type === "customer") roundRect(ctx, n.x - r * 1.25, n.y - r, r * 2.5, r * 2, 7);
@@ -665,13 +671,13 @@ export default function NetCanvas({
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
       }
       const g = ctx.createRadialGradient(n.x - r * 0.35, n.y - r * 0.45, r * 0.1, n.x, n.y, r * 1.3);
-      g.addColorStop(0, "#ffffff");
-      g.addColorStop(1, reg ? "#e9e2fd" : "#dfe8ff");
+      g.addColorStop(0, reg ? "#5c4386" : "#285394");
+      g.addColorStop(1, reg ? "#241b39" : "#102744");
       ctx.fillStyle = g;
       ctx.fill();
       ctx.restore();
       ctx.lineWidth = reg ? 2 : 1.4;
-      ctx.strokeStyle = reg ? "rgba(91,33,182,0.75)" : "#ffffff";
+      ctx.strokeStyle = reg ? "rgba(196,164,255,0.9)" : "rgba(120,169,255,0.78)";
       ctx.stroke();
       const ic = reg ? NET_COLORS.registry : NET_COLORS.primary;
       if (n.type === "customer") drawBank(ctx, n.x, n.y - 1, r * 0.75, ic);
@@ -684,9 +690,12 @@ export default function NetCanvas({
       const label = n.label.length > 26 ? `${n.label.slice(0, 24)}…` : n.label;
       const tw = ctx.measureText(label).width;
       const ty = n.y + (n.type === "customer" ? r : r) + 5;
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.fillStyle = "rgba(8,19,39,0.88)";
       roundRect(ctx, n.x - tw / 2 - 4, ty - 2, tw + 8, fs + 5, 4);
       ctx.fill();
+      ctx.strokeStyle = "rgba(169,197,244,0.16)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
       ctx.fillStyle = NET_COLORS.ink;
       ctx.fillText(label, n.x, ty);
       ctx.globalAlpha = 1;
@@ -766,12 +775,12 @@ export default function NetCanvas({
         ctx.shadowColor = "rgba(25,45,110,0.18)";
         ctx.shadowBlur = 6;
         roundRect(ctx, mx - w / 2, my - h / 2, w, h, h / 2);
-        ctx.fillStyle = l.type === "registry" ? NET_COLORS.registry : "rgba(255,255,255,0.96)";
+        ctx.fillStyle = l.type === "registry" ? "rgba(89,58,137,0.98)" : "rgba(12,25,46,0.96)";
         ctx.fill();
         ctx.restore();
         if (l.type !== "registry") {
           ctx.lineWidth = 0.8;
-          ctx.strokeStyle = l.type === "handoff" ? "rgba(29,92,255,0.45)" : "rgba(117,129,159,0.45)";
+          ctx.strokeStyle = l.type === "handoff" ? "rgba(77,141,255,0.65)" : "rgba(151,181,229,0.32)";
           ctx.stroke();
         } else {
           // document glyph: page outline with a folded corner
@@ -793,7 +802,7 @@ export default function NetCanvas({
           ctx.stroke();
           ctx.restore();
         }
-        ctx.fillStyle = l.type === "registry" ? "#ffffff" : l.type === "handoff" ? "#0f3dc0" : "#3d4866";
+        ctx.fillStyle = "#eef3ff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(text, mx + icon / 2, my + 0.5);
@@ -814,7 +823,7 @@ export default function NetCanvas({
       if (inRing) {
         drawShape(ctx, n.type, n.x, n.y, r + 4 / scale + 3);
         ctx.lineWidth = 3.2 / scale;
-        ctx.strokeStyle = "#f79009";
+        ctx.strokeStyle = "#ffb020";
         ctx.stroke();
       }
       if (n.id === selected || n.id === centerId) {
@@ -830,7 +839,7 @@ export default function NetCanvas({
         ctx.strokeStyle = SIG3_COLOR[sig3(n)];
       } else {
         ctx.lineWidth = 1 / scale;
-        ctx.strokeStyle = "#ffffff";
+        ctx.strokeStyle = "rgba(120,169,255,0.78)";
       }
       ctx.stroke();
       ctx.globalAlpha = 1;

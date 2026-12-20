@@ -4,7 +4,7 @@ import { fmtSom } from "../../lib/format";
 import { regionShort } from "../../lib/regions";
 import { tr } from "../../lib/i18n";
 import { cx } from "../ui";
-import { CHIP_META, chipsOf, MATCH_META, RED, RED_SOFT, shortTitle, type ChipKey } from "./meta";
+import { CHIP_META, chipsOf, MATCH_META, RED, shortTitle, type ChipKey } from "./meta";
 import type { MatchField, RiskLot } from "./riskApi";
 import { RIcon } from "./RiskIcons";
 import { PointsPill } from "../PointsPill";
@@ -14,10 +14,9 @@ export function GroupChip({ k }: { k: ChipKey }) {
   const np = k === "new_pair";
   return (
     <span
-      className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-semibold"
-      style={np ? { background: "#fff3e0", color: "#a4520b" } : { background: RED_SOFT, color: "#b4231c" }}
+      className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[12px] font-semibold text-ink-2"
     >
-      <RIcon k={m.icon} size={13} />
+      <span style={{ color: np ? "var(--accent)" : "var(--risk-high-ink)" }}><RIcon k={m.icon} size={13} /></span>
       {tr(m.label)}
     </span>
   );
@@ -26,22 +25,22 @@ export function GroupChip({ k }: { k: ChipKey }) {
 export function MatchChip({ field }: { field: MatchField }) {
   const m = MATCH_META[field];
   return (
-    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-semibold" style={{ background: RED_SOFT, color: "#b4231c" }}>
-      <RIcon k={m.icon} size={13} />
+    <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[12px] font-semibold text-ink-2">
+      <span style={{ color: "var(--risk-high-ink)" }}><RIcon k={m.icon} size={13} /></span>
       {tr(m.label)}
     </span>
   );
 }
 
 export const WeekendBadge = () => (
-  <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#eef1f7] px-2 py-0.5 text-[11.5px] font-semibold text-muted" title={tr("kontekst: ballga alohida ta’sir qilmaydi")}>
+  <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[var(--surface-border)] bg-[var(--surface-soft)] px-2 py-0.5 text-[11.5px] font-semibold text-muted" title={tr("kontekst: ballga alohida ta’sir qilmaydi")}>
     <RIcon k="calendar" size={12} /> {tr("dam olish kuni")}
   </span>
 );
 
 export const OriginBadge = ({ origin }: { origin: RiskLot["origin"] }) =>
   origin === "agent" ? (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-white" title={tr("Risk AI agent: NeoTech")}>
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white" title={tr("Risk AI agent: NeoTech")}>
       <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
       Agent
     </span>
@@ -72,19 +71,19 @@ export const RiskCard = forwardRef<HTMLLIElement, CardProps>(function RiskCard({
         onClick={() => (onPick ? onPick(lot.lot_id) : onOpen(lot.lot_id))}
         aria-pressed={onPick ? !!selected : undefined}
         className={cx(
-          "relative block w-full rounded-[18px] border bg-white/75 px-4 py-3 text-left transition-all duration-200",
-          active ? "border-transparent bg-white" : "border-white/80 hover:bg-white hover:shadow-[0_10px_26px_-18px_rgba(25,45,110,0.55)]",
+          "relative block w-full rounded-[18px] border px-4 py-3 text-left transition-all duration-200",
+          active ? "border-transparent bg-[var(--surface-hover)]" : "border-[var(--surface-border)] bg-[var(--surface-soft)] hover:bg-[var(--surface-hover)] hover:shadow-[0_10px_26px_-18px_var(--shadow)]",
         )}
-        style={active ? { boxShadow: `0 0 0 2px ${RED}, 0 12px 30px -16px rgba(224,65,58,0.7)` } : undefined}
+        style={active ? { boxShadow: `0 0 0 2px ${RED}, 0 12px 30px -16px rgba(246,23,24,0.6)` } : undefined}
       >
         <div className="flex items-start gap-3">
           <span
             aria-hidden
             className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-[14px]"
-            style={{ background: lot.has_link ? RED_SOFT : "#fff3e0", boxShadow: both ? `inset 0 0 0 2px #f08a24` : "inset 0 1px 0 #fff" }}
+            style={{ background: lot.has_link ? "var(--risk-high-soft)" : "var(--primary-soft)", boxShadow: both ? "inset 0 0 0 1.5px var(--risk-high)" : "inset 0 0 0 1px var(--surface-border)" }}
             title={tr("dalil soni: {n}", { n: lot.evidence })}
           >
-            <span style={{ color: lot.has_link ? "#b4231c" : "#a4520b" }}>
+            <span style={{ color: lot.has_link ? "var(--risk-high-ink)" : "var(--accent)" }}>
               <RIcon k={lot.has_link ? "building" : "new"} size={20} />
             </span>
           </span>
@@ -110,7 +109,7 @@ export const RiskCard = forwardRef<HTMLLIElement, CardProps>(function RiskCard({
                   </span>
                 )}
               </span>
-              {lot.in_window && <span className="shrink-0 font-semibold text-[#0f7a4f]">● {tr("faol")}</span>}
+              {lot.in_window && <span className="shrink-0 font-semibold text-risk-low-ink">● {tr("faol")}</span>}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <PointsPill total={lot.points_total} size="sm" />
@@ -130,7 +129,7 @@ export const RiskCard = forwardRef<HTMLLIElement, CardProps>(function RiskCard({
           <button
             type="button"
             onClick={() => onOpen(lot.lot_id)}
-            className="inline-flex h-9 items-center rounded-full bg-white/90 px-3 text-[13px] font-semibold text-primary shadow-sm hover:bg-white"
+            className="glass-pill inline-flex h-9 items-center px-3 text-[13px] font-semibold text-accent hover:text-ink"
           >
             {tr("Qisqa kartochka")}
           </button>

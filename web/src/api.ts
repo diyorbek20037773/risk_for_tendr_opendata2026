@@ -366,7 +366,7 @@ export async function search(q: string, r: Role, signal?: AbortSignal): Promise<
       if (res.ok && (res.headers.get("content-type") ?? "").includes("json")) {
         const j = (await res.json()) as Partial<SearchResult> | SearchLot[];
         if (Array.isArray(j)) return { lots: j, firms: [] };
-        return { lots: j.lots ?? [], firms: role === "inspector" ? j.firms ?? [] : [] };
+        return { lots: j.lots ?? [], firms: role === "inspector" ? (j.firms ?? []) : [] };
       }
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") throw e;

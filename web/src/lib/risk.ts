@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Family } from "../types";
 import { getLang } from "./i18n";
 
@@ -20,53 +21,32 @@ function ramp(stops: [number, string][], t: number): string {
   return stops[stops.length - 1][1];
 }
 
-/** Calm-to-warm map fill: pale teal → mint → soft yellow → amber → coral. */
-const MAP_STOPS: [number, string][] = [
-  [0, "#8fd0ec"],
-  [0.2, "#84dccb"],
-  [0.4, "#b3e3a2"],
-  [0.58, "#fcd862"],
-  [0.78, "#f7a562"],
-  [1, "#f6675c"],
-];
-export const mapColor = (t: number) => ramp(MAP_STOPS, t);
+/** Map regions keep a navy base with a subtle risk tint; markers use the vivid tokens. */
+const token = (name: string, fallback: string) => typeof document === "undefined" ? fallback : getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+const trafficStops = (): [number,string][] => [[0,token("--risk-low","#22C55E")],[0.5,token("--risk-med","#F7F700")],[1,token("--risk-high","#F61718")]];
+export const trafficColor = (t: number) => ramp(trafficStops(),t);
+export const mapColor = (t: number) => { const base=hex(token("--map-neutral","#162947")); const tint=hex(token("--map-tint","#0b4aa8")); const a=.03+Math.max(0,Math.min(1,t))*.17; return toHex([0,1,2].map(i=>base[i]*(1-a)+tint[i]*a) as RGB); };
+export const trafficWall = (t:number) => toHex(hex(mapColor(t)).map(v=>v*.68) as RGB);
+export const wallColor = trafficWall;
 
-/** Darker tone of the same scale for the extruded side walls. */
-const WALL_STOPS: [number, string][] = [
-  [0, "#62a6c8"],
-  [0.2, "#5db3a5"],
-  [0.4, "#88b97a"],
-  [0.58, "#cdb35a"],
-  [0.78, "#d88445"],
-  [1, "#cc4c40"],
-];
-export const wallColor = (t: number) => ramp(WALL_STOPS, t);
-
-/** Traffic-light map fill for the risk map: green (few risky lots) → yellow → red (many). Vivid but light enough for dark labels. */
-const TRAFFIC_STOPS: [number, string][] = [
-  [0, "#b5edc9"],
-  [0.3, "#7fd99f"],
-  [0.55, "#fcd862"],
-  [0.78, "#fda55a"],
-  [1, "#f6675c"],
-];
-export const trafficColor = (t: number) => ramp(TRAFFIC_STOPS, t);
-const TRAFFIC_WALL_STOPS: [number, string][] = [
-  [0, "#7cc99a"],
-  [0.3, "#47b673"],
-  [0.55, "#dcb437"],
-  [0.78, "#e3812d"],
-  [1, "#d4433a"],
-];
-export const trafficWall = (t: number) => ramp(TRAFFIC_WALL_STOPS, t);
-
-export const RISK = { teal: "#12b76a", amber: "#f79009", coral: "#f04438" };
+export const RISK = { teal: "#22C55E", amber: "#F7F700", coral: "#F61718" };
 
 export const FAMILY: Record<Family, { label: string; color: string; soft: string; ink: string }> = {
-  narx: { get label() { return getLang() === "ru" ? "Цена" : "Narx"; }, color: "#f2a52a", soft: "#fff4e0", ink: "#8a5300" },
-  ishtirok: { get label() { return getLang() === "ru" ? "Участие" : "Ishtirok"; }, color: "#2f6bff", soft: "#e6eeff", ink: "#1d47b8" },
-  vaqt: { get label() { return getLang() === "ru" ? "Время" : "Vaqt"; }, color: "#8b5cf6", soft: "#f0eaff", ink: "#5b34c4" },
-  boglanish: { get label() { return getLang() === "ru" ? "Связи" : "Bog‘liqlik"; }, color: "#1fae74", soft: "#e2f7ee", ink: "#0f7a4f" },
+  narx: { get label() { return getLang() === "ru" ? "Цена" : "Narx"; }, color: "#ffb020", soft: "rgba(255,176,32,.14)", ink: "#ffd081" },
+  ishtirok: { get label() { return getLang() === "ru" ? "Участие" : "Ishtirok"; }, color: "#4d8dff", soft: "rgba(77,141,255,.15)", ink: "#a9c8ff" },
+  vaqt: { get label() { return getLang() === "ru" ? "Время" : "Vaqt"; }, color: "#b18aff", soft: "rgba(177,138,255,.14)", ink: "#d2baff" },
+  boglanish: { get label() { return getLang() === "ru" ? "Связи" : "Bog‘liqlik"; }, color: "#39d98a", soft: "rgba(57,217,138,.14)", ink: "#83efb6" },
 };
 
 export const FAMILIES: Family[] = ["narx", "ishtirok", "vaqt", "boglanish"];
+
+/** Re-render on theme switch: map colours are read from CSS tokens at render time. */
+export function useThemeTick() {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const on = () => setT((x) => x + 1);
+    window.addEventListener("risk-theme-change", on);
+    return () => window.removeEventListener("risk-theme-change", on);
+  }, []);
+  return t;
+}

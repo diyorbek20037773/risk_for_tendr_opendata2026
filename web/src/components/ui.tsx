@@ -44,9 +44,9 @@ export function ButtonLink({ variant = "primary", className, ...rest }: LinkProp
 /* ---------------- RiskRing ---------------- */
 /** Honest score bands (score is for ordering only): 0-30 past, 30-50 o'rta, 50+ yuqori. */
 export function scoreBand(s: number) {
-  if (s >= 50) return { key: "high", label: "yuqori", color: "#f04438", light: "#f6a58f" };
-  if (s >= 30) return { key: "mid", label: "o‘rta", color: "#f79009", light: "#f7cd83" };
-  return { key: "low", label: "past", color: "#12b76a", light: "#86d8d3" };
+  if (s >= 50) return { key: "high", label: "yuqori", color: "#F61718", light: "#ff8a8c" };
+  if (s >= 30) return { key: "mid", label: "o‘rta", color: "#F7F700", light: "#fbf77a" };
+  return { key: "low", label: "past", color: "#22C55E", light: "#86f0ad" };
 }
 
 export function RiskRing({ score, size = 52, stroke = 5 }: { score: number | null | undefined; size?: number; stroke?: number }) {
@@ -87,7 +87,7 @@ export function FamilyGlyph({ family, size = 16 }: { family: Family; size?: numb
 }
 
 /** Large soft gradient tile with a bold icon (mockup style). */
-export function IconTile({ children, from = "#f6f9ff", to = "#e6eeff", color = "#1d5cff", size = 46, round = false }: { children: ReactNode; from?: string; to?: string; color?: string; size?: number; round?: boolean }) {
+export function IconTile({ children, from = "#f6f9ff", to = "#e6eeff", color = "#0b4aa8", size = 46, round = false }: { children: ReactNode; from?: string; to?: string; color?: string; size?: number; round?: boolean }) {
   return (
     <span
       className={cx("grid shrink-0 place-items-center border border-white/90 shadow-[inset_0_1px_0_#fff,0_4px_12px_-8px_rgba(31,90,224,0.35)]", round ? "rounded-full" : "rounded-[14px]")}

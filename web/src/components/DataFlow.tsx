@@ -4,6 +4,7 @@ import { tr } from "../lib/i18n";
 import { cx, ErrorState, GlassCard } from "./ui";
 import { IconShield, IconX } from "./Icons";
 import { ArchitectureFlow } from "./ArchitectureFlow";
+import { DomainFlow } from "./DomainFlow";
 
 /*
  * "Bizning tahlil sxemasi" on Bosh sahifa: OUR pipeline and which external data it takes.
@@ -307,7 +308,7 @@ function StatusChip({ st, soon }: { st: Status; soon?: boolean }) {
   if (st === "ulanmagan" && soon)
     return (
       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e7eeff] px-1.5 py-px text-[10.5px] font-bold text-[#1d47b8]">
-        <span className="size-1.5 rounded-full border border-[#2f6bff]" aria-hidden />
+        <span className="size-1.5 rounded-full border border-[#0b4aa8]" aria-hidden />
         {tr("Ochiq — qo‘shiladi")}
       </span>
     );
@@ -351,17 +352,21 @@ function buildItems(cat: Catalog) {
   return { items, later, covered, nWork, nOff };
 }
 
-type View = "arxitektura" | "manbalar";
+type View = "qanday" | "arxitektura" | "manbalar";
+/** Catalog sources that are not connected yet (planned government registries). */
+const PLANNED = Object.entries(PLAIN).filter(([id]) => !WORKING.has(id)).map(([, p]) => p.name);
 const VIEWS: [View, string][] = [
+  ["qanday", "Qanday ishlaydi"],
   ["arxitektura", "Arxitektura"],
   ["manbalar", "Manbalar katalogi"],
 ];
+
 
 export function DataFlowSection() {
   const { data: cat, error, reload } = useAsync(() => loadCatalog(), []);
   const [open, setOpen] = useState<Source | null>(null);
   const [laterOpen, setLaterOpen] = useState(false);
-  const [view, setView] = useState<View>("arxitektura");
+  const [view, setView] = useState<View>("qanday");
   const built = useMemo(() => (cat ? buildItems(cat) : null), [cat]);
 
   return (
@@ -370,10 +375,12 @@ export function DataFlowSection() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h2 id="oqim-title" className="font-display text-[22px] font-extrabold tracking-[-0.01em] text-ink sm:text-[24px]">
-              {view === "arxitektura" ? tr("Ma’lumot oqimi: qayerdan olinadi, qayerga boradi") : tr("Bizning tahlil sxemasi: qayerdan nima olamiz")}
+              {view === "qanday" ? tr("Qanday ishlaydi: ma’lumotdan xulosagacha") : view === "arxitektura" ? tr("Ma’lumot oqimi: qayerdan olinadi, qayerga boradi") : tr("Bizning tahlil sxemasi: qayerdan nima olamiz")}
             </h2>
             <p className="text-[14px] text-ink-2">
-              {view === "arxitektura"
+              {view === "qanday"
+                ? tr("Qayerdan olinadi → lot 6 tomondan tekshiriladi → ball → natija va kim nima qiladi.")
+                : view === "arxitektura"
                 ? tr("Ochiq saytlar → pipeline (oflayn) → data/ → FastAPI → kabinetlar, fuqarolar va ochiq API.")
                 : tr("etender bayonnoma → orginfo reestr → solishtirish → xavf. Manbani bosing — nima berishini ko‘rasiz.")}
             </p>
@@ -395,10 +402,10 @@ export function DataFlowSection() {
             </div>
             {built && view === "manbalar" && (
               <div className="flex flex-wrap gap-1.5 text-[13px] font-semibold lg:justify-end">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e2f7ee] px-2.5 py-1 text-[#0f7a4f]">
-                  <span className="size-2 rounded-full bg-[#1fae74]" aria-hidden /> {tr("Ishlayapti")}: {built.nWork}
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-risk-low-soft px-2.5 py-1 text-risk-low-ink">
+                  <span className="size-2 rounded-full bg-risk-low" aria-hidden /> {tr("Ishlayapti")}: {built.nWork}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef1f7] px-2.5 py-1 text-[#4b5878]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-soft)] px-2.5 py-1 text-ink-2">
                   <span className="size-2 rounded-full border border-[#9aa6c0]" aria-hidden /> {tr("Ulanmagan")}: {built.nOff}
                 </span>
               </div>
@@ -406,7 +413,9 @@ export function DataFlowSection() {
           </div>
         </div>
 
-        {view === "arxitektura" ? (
+        {view === "qanday" ? (
+          <DomainFlow planned={PLANNED} />
+        ) : view === "arxitektura" ? (
           <ArchitectureFlow />
         ) : error && !cat ? (
           <ErrorState message={error.message} onRetry={reload} />
@@ -726,7 +735,7 @@ function Hub({ items, onOpen, onLater }: { items: Item[]; onOpen: (s: Source) =>
                   </g>
                 );
               })}
-              <circle ref={coreRing} cx={cx0} cy={cy0} r={coreR} fill="none" stroke="#2f6bff" strokeWidth="2" opacity="0" style={{ transformOrigin: `${cx0}px ${cy0}px` }} />
+              <circle ref={coreRing} cx={cx0} cy={cy0} r={coreR} fill="none" stroke="#0b4aa8" strokeWidth="2" opacity="0" style={{ transformOrigin: `${cx0}px ${cy0}px` }} />
               <circle cx={cx0} cy={cy0} r={coreR} fill="url(#df-core)" stroke="#fff" strokeWidth="3" />
               <g transform={`translate(${cx0 - 18} ${cy0 - 30})`}>
                 <svg width="36" height="40" viewBox="0 0 34 38" aria-hidden>

@@ -2056,7 +2056,7 @@ function TarmoqInspector() {
                 step={1}
                 value={minWeight}
                 onChange={(e) => set({ vazn: e.target.value === "1" ? null : e.target.value })}
-                className="w-24 accent-[#1d5cff]"
+                className="w-24 accent-[#0b4aa8]"
                 aria-valuetext={`${minWeight}`}
               />
               <span className="w-5 text-right tabular text-ink">{minWeight}</span>
@@ -2166,7 +2166,7 @@ function TarmoqInspector() {
   const linkCard = pickedLink && graph && (
     <div className="rounded-2xl border border-white bg-white/95 p-3 shadow-[0_12px_30px_-12px_rgba(25,45,110,0.5)]" role="status" aria-live="polite">
       <div className="flex items-start gap-2">
-        <span aria-hidden className={cx("mt-2 h-[5px] w-6 shrink-0 rounded-full", pickedLink.link.type === "registry" ? "bg-[#5b21b6]" : pickedLink.link.type === "handoff" ? "bg-[#1d5cff]" : "bg-[#75819f]")} />
+        <span aria-hidden className={cx("mt-2 h-[5px] w-6 shrink-0 rounded-full", pickedLink.link.type === "registry" ? "bg-[#5b21b6]" : pickedLink.link.type === "handoff" ? "bg-[#0b4aa8]" : "bg-[#75819f]")} />
         <div className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-full border border-[#dfe5f2] bg-white px-2 py-px text-[12px] font-bold text-ink">{tr(EDGE_KIND[pickedLink.link.type].tag)}</span>

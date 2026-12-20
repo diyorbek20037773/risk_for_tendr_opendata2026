@@ -14,9 +14,9 @@ export type StepStatus = "done" | "missing" | "error" | "skipped";
 
 /** One of four plain statuses instead of a green tick everywhere. */
 export const STEP_STATUS: Record<StepStatus, { label: string; tile: string; chip: string; text: string }> = {
-  done: { label: "Bajarildi", tile: "bg-[#e2f5f2] text-[#16857b] ring-[#12b76a]/30", chip: "bg-[#e2f5f2] text-[#11665e]", text: "text-ink-2" },
-  missing: { label: "Ma’lumot yetishmadi", tile: "bg-[#fff4e0] text-[#b54708] ring-[#f79009]/35", chip: "bg-[#fff4e0] text-[#8a4d08]", text: "text-ink-2" },
-  error: { label: "Xato", tile: "bg-[#fdeceb] text-[#c2412f] ring-[#f04438]/35", chip: "bg-[#fdeceb] text-[#a8361f]", text: "text-[#a8361f]" },
+  done: { label: "Bajarildi", tile: "bg-[#e2f5f2] text-[#16857b] ring-risk-low/30", chip: "bg-[#e2f5f2] text-[#11665e]", text: "text-ink-2" },
+  missing: { label: "Ma’lumot yetishmadi", tile: "bg-risk-med-soft text-risk-mid-ink ring-risk-med/35", chip: "bg-risk-med-soft text-risk-mid-ink", text: "text-ink-2" },
+  error: { label: "Xato", tile: "bg-risk-high-soft text-risk-high-ink ring-risk-high/35", chip: "bg-risk-high-soft text-risk-high-ink", text: "text-risk-high-ink" },
   skipped: { label: "O‘tkazib yuborildi", tile: "bg-[#eef1f7] text-[#5b6785] ring-[#9aa6c2]/30", chip: "bg-[#eef1f7] text-[#4a5675]", text: "text-muted" },
 };
 

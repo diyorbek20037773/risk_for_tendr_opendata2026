@@ -384,7 +384,7 @@ function AgentJurnalInspector() {
 }
 
 /* ---------------- parts ---------------- */
-function SummaryCard({ label, value, hint, accent = "#1d5cff", action }: { label: string; value: number; hint: string; accent?: string; action?: ReactNode }) {
+function SummaryCard({ label, value, hint, accent = "#0b4aa8", action }: { label: string; value: number; hint: string; accent?: string; action?: ReactNode }) {
   return (
     <GlassCard className="flex flex-col gap-1 px-5 py-4">
       <div className="text-[13px] font-semibold text-muted">{label}</div>

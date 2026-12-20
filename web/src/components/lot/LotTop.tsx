@@ -103,7 +103,7 @@ export function StickyDecisionBar({
         type="button"
         onClick={onInvestigate}
         disabled={busy}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-b from-[#f2675a] to-[#d63a2c] px-3 text-[15px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(214,58,44,0.8),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
+        className="inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-b from-risk-high to-risk-high px-3 text-[15px] font-bold text-white shadow-[0_10px_22px_-10px_color-mix(in_srgb,var(--risk-high)_65%,transparent),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all active:translate-y-px disabled:pointer-events-none disabled:opacity-50"
       >
         <IconShield size={18} /> {tr(DECISION_LABEL.investigate)}
       </button>
@@ -121,5 +121,5 @@ export function StickyDecisionBar({
 
 /** Red primary action (same look as the sticky bar) for the desktop header. */
 export const redBtn =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-b from-[#f2675a] to-[#d63a2c] px-4 font-semibold text-white shadow-[0_10px_22px_-10px_rgba(214,58,44,0.8),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all hover:brightness-105 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-b from-risk-high to-risk-high px-4 font-semibold text-white shadow-[0_10px_22px_-10px_color-mix(in_srgb,var(--risk-high)_65%,transparent),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all hover:brightness-105 active:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 
